@@ -25,7 +25,7 @@
           text-align: center; font-style: italic; color: var(--dim); font-size: 14px; pointer-events: none;
           text-shadow: 0 1px 8px rgba(0,0,0,.6); padding: 0 16px; transition: opacity .6s; }
   #load { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity 1s; }
-  #load div { width: min(320px, 70vw); text-align: center; color: var(--dim); font-style: italic; }
+  #load div { width: min(220px, 50vw); }
   #bar { height: 2px; background: rgba(243,241,236,.15); margin-top: 10px; }
   #bar i { display: block; height: 100%; width: 0; background: var(--paper); }
   #info { position: fixed; right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top));
@@ -41,46 +41,59 @@
   #about.open { display: block; }
   #about a { color: #b9c6ff; }
   #about p { margin: 0 0 9px; }
+  #still { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 60%; opacity: 1;
+           transition: opacity 10s ease-in-out; pointer-events: none; }
+  #still.gone { opacity: 0; }
+  #load { align-items: end !important; padding-bottom: 76px; box-sizing: border-box; }
+  #steps button { opacity: .75; }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<img id="still" src="still.jpg" alt="">
 <div id="title"><h1>Boundless Bounty</h1></div>
 <button id="info" aria-label="About">i</button>
 <button id="snd" aria-label="Sound" title="Sound">∿</button>
 <div id="about">
-  <p>Crumpled paper towels carrying a year of writing, sculpted in Blender. The family and the outcrop are Gaussian splat scans from Nahant.</p>
-  <p>Drag to look around · pinch or scroll to move closer · two fingers or right-drag to slide.</p>
-  <p><a href="data/scene.spz" download>scene.spz</a> · <a href="https://github.com/samuelling/boundless-bounty">source</a></p>
+  <p>Crumpled paper towels carrying a year of writing, one piece a day, sculpted in Blender. The family and the outcrop are Gaussian splat scans from Nahant. The heap grows to 365 pieces, in the shape of the granite.</p>
+  <p>It circles by itself. Drag to look around, pinch or scroll to move closer, two fingers or right-drag to slide. “Drift” lets go again.</p>
+  <p><a href="data/scene.spz" download>merged .spz</a> · <a href="sculpt/boundless_bounty_heap.blend" download>.blend</a> · <a href="https://github.com/samuelling/boundless-bounty">source</a></p>
 </div>
-<div id="steps">
-  <button data-step="witness"><span class="n">1</span>Where I stood</button>
-  <button data-step="around"><span class="n">2</span>Step around her</button>
-  <button data-step="heap"><span class="n">3</span>The heap</button>
-  <button data-step="wander"><span class="n">4</span>Wander</button>
-</div>
-<div id="load"><div><span id="loadtxt">gathering the paper…</span><div id="bar"><i></i></div></div></div>
+<div id="steps"><button id="mode">move around</button></div>
+<div id="load"><div><div id="bar"><i></i></div></div></div>
 
 <script id="sortworker" type="text/js-worker">
-// depth sort: 16-bit counting sort, front to back
-let pos = null, n = 0, lastView = null;
+// depth sort (16-bit counting sort, front to back) on the positions as they are right now:
+// the seed heap scaled about its pivot, each mountain wad inflated about its own centre.
+let pos = null, meta = null, wads = null, n = 0;
 onmessage = (e) => {
-  if (e.data.pos) { pos = e.data.pos; n = pos.length / 3; return; }
-  const v = e.data.view;            // camera forward (world) + eye
-  const fx = v[0], fy = v[1], fz = v[2];
-  let mn = Infinity, mx = -Infinity;
+  if (e.data.pos) { pos = e.data.pos; meta = e.data.meta; wads = e.data.wads; n = pos.length / 3; return; }
+  const v = e.data.view, g = e.data.grow;          // g: [seed, grow, w, px, py, pz, lam, size]
+  const fx = v[0], fy = v[1], fz = v[2], off = v[3];
   const depth = new Float32Array(n);
+  let mx = -Infinity;
   for (let i = 0; i < n; i++) {
-    const d = fx * pos[3 * i] + fy * pos[3 * i + 1] + fz * pos[3 * i + 2];
-    depth[i] = d; if (d < mn) mn = d; if (d > mx) mx = d;
+    let x = pos[3 * i], y = pos[3 * i + 1], z = pos[3 * i + 2];
+    const m = meta[i];
+    if (m >= 3072) {                                // paper, ink, filler
+      const w = m & 1023;
+      if (w === 0) { x = g[3] + (x - g[3]) * g[0]; y = g[4] + (y - g[4]) * g[0]; z = g[5] + (z - g[5]) * g[0]; }
+      else {
+        let t = (g[1] - wads[4 * w + 3]) / g[2]; t = t < 0 ? 0 : t > 1 ? 1 : t; t = t * t * (3 - 2 * t);
+        if (t <= 0) { depth[i] = -1e9; continue; }
+        t *= g[7] * (1 + 0.3 * (1 - g[6]));
+        const cx = wads[4 * w], cy = wads[4 * w + 1], cz = wads[4 * w + 2];
+        x = g[3] + g[6] * (cx - g[3]) + (x - cx) * t; y = g[4] + g[6] * (cy - g[4]) + (y - cy) * t; z = g[5] + g[6] * (cz - g[5]) + (z - cz) * t;
+      }
+    }
+    const d = fx * x + fy * y + fz * z - off;
+    depth[i] = d; if (d > mx) mx = d;
   }
-  // compress range with a log-ish curve so near splats get more buckets
   const B = 65536, counts = new Uint32Array(B), key = new Uint16Array(n);
-  const off = v[3];
-  const lo = Math.max(mn - off, 0.05), hi = Math.max(mx - off, lo + 1e-3);
+  const lo = 0.05, hi = Math.max(mx, lo + 1e-3);
   const llo = Math.log(lo), inv = (B - 1) / (Math.log(hi) - llo);
   for (let i = 0; i < n; i++) {
-    const z = depth[i] - off;
+    const z = depth[i];
     const k = z <= lo ? 0 : Math.min(B - 1, ((Math.log(z) - llo) * inv) | 0);
     key[i] = k; counts[k]++;
   }
@@ -95,7 +108,7 @@ onmessage = (e) => {
 const $ = (s) => document.querySelector(s);
 const canvas = $('#c');
 const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, alpha: true });
-if (!gl) { $('#loadtxt').textContent = 'This needs WebGL2.'; throw new Error('no webgl2'); }
+if (!gl) { document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;bottom:120px;left:0;right:0;text-align:center">This needs WebGL2.</p>'); throw new Error('no webgl2'); }
 
 // ------------------------------------------------------------------ data
 async function fetchGz(url, onProgress) {
@@ -161,7 +174,7 @@ function toHalf(v) {
   return sign | (e << 10) | ((m + 0x1000) >>> 13);
 }
 
-function buildTexture(S, layers) {
+function buildTexture(S, meta) {
   const n = S.n, texW = 2048, texH = Math.ceil((2 * n) / texW);
   const data = new Uint32Array(texW * texH * 4);
   const fbuf = new Float32Array(data.buffer);
@@ -170,7 +183,7 @@ function buildTexture(S, layers) {
     const p = 8 * i;
     fbuf[p] = S.pos[3 * i]; fbuf[p + 1] = S.pos[3 * i + 1]; fbuf[p + 2] = S.pos[3 * i + 2];
     let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
-    data[p + 3] = (layers[i] << 24) | (h & 0xffffff);
+    data[p + 3] = (((meta[i] >> 10) << 29) | ((meta[i] & 1023) << 19) | (h & 0x7ffff)) >>> 0;
     let qx = S.quat[4 * i], qy = S.quat[4 * i + 1], qz = S.quat[4 * i + 2], qw = S.quat[4 * i + 3];
     const ql = Math.hypot(qx, qy, qz, qw) || 1; qx /= ql; qy /= ql; qz /= ql; qw /= ql;
     const sx = S.scale[3 * i], sy = S.scale[3 * i + 1], sz = S.scale[3 * i + 2];
@@ -202,6 +215,8 @@ uniform mat4 u_view;            // world -> camera (x right, y down, z forward)
 uniform vec2 u_focal, u_vp;
 uniform vec3 u_eye, u_emma, u_wdir;
 uniform float u_time, u_coh;    // u_coh: how much the memory holds from here (1 = where it was seen)
+uniform sampler2D u_wads;        // per wad: centre xyz, birth on the growth clock
+uniform vec3 u_pivot; uniform float u_seed, u_grow, u_w, u_lam, u_size;
 in vec2 a_corner; in uint a_index;
 out vec4 v_col; out vec2 v_p;
 float h1(uint h, uint k) { h ^= k * 0x9e3779b9u; h *= 0x85ebca6bu; h ^= h >> 13; h *= 0xc2b2ae35u; h ^= h >> 16; return float(h & 0xffffu) / 65535.0; }
@@ -211,11 +226,23 @@ void main() {
   uvec4 A = texelFetch(u_tex, t0, 0);
   uvec4 B = texelFetch(u_tex, t0 + ivec2(1, 0), 0);
   vec3 P = uintBitsToFloat(A.xyz);
-  uint layer = A.w >> 24; uint rnd = A.w & 0xffffffu;
+  uint layer = A.w >> 29; uint wad = (A.w >> 19) & 1023u; uint rnd = A.w & 0x7ffffu;
   vec4 col = vec4(float(B.w & 255u), float((B.w >> 8) & 255u), float((B.w >> 16) & 255u), float(B.w >> 24)) / 255.0;
   vec2 c1 = unpackHalf2x16(B.x), c2 = unpackHalf2x16(B.y), c3 = unpackHalf2x16(B.z);
   mat3 S = mat3(c1.x, c1.y, c2.x,  c1.y, c2.y, c3.x,  c2.x, c3.x, c3.y) * (1.0 / 64.0);
 
+  if (layer >= 3u) {               // paper: the photographed heap swells about its foot; every later piece inflates in place
+    float g;
+    vec3 C;
+    if (wad == 0u) { g = u_seed; C = u_pivot; }
+    else {
+      vec4 wd = texelFetch(u_wads, ivec2(int(wad), 0), 0);
+      g = smoothstep(0.0, 1.0, (u_grow - wd.w) / u_w) * u_size * (1.0 + 0.3 * (1.0 - u_lam)); C = wd.xyz;
+      if (g <= 0.0) { gl_Position = vec4(0, 0, 2, 1); return; }
+      P = P - C + u_pivot + u_lam * (C - u_pivot); C = u_pivot + u_lam * (C - u_pivot);   // the whole form is a smaller copy of itself, swelling from the heap
+    }
+    P = C + (P - C) * g; S *= g * g;
+  }
   if (layer == 1u) {               // her: holds near the witness arc, comes apart into ink away from it
     float d = 1.0 - u_coh;
     float r = h1(rnd, 1u);
@@ -237,6 +264,7 @@ void main() {
 
   vec4 c = u_view * vec4(P, 1.0);
   if (c.z < 0.05) { gl_Position = vec4(0, 0, 2, 1); return; }
+  if (layer <= 2u) col.a *= smoothstep(0.25, 1.3, c.z);      // scan chaff right at the lens fades instead of smearing
   vec2 px = vec2(u_focal.x * c.x / c.z, u_focal.y * c.y / c.z) + 0.5 * u_vp;
   if (abs(px.x - 0.5 * u_vp.x) > 0.75 * u_vp.x + 64.0 || abs(px.y - 0.5 * u_vp.y) > 0.75 * u_vp.y + 64.0) { gl_Position = vec4(0, 0, 2, 1); return; }
   mat3 W = mat3(u_view);
@@ -254,6 +282,7 @@ void main() {
   vec2 e1 = abs(b) > 1e-8 ? normalize(vec2(b, l1 - a)) : (a >= d2 ? vec2(1, 0) : vec2(0, 1));
   vec2 e2 = vec2(-e1.y, e1.x);
   float r1 = min(3.0 * sqrt(l1), 2048.0), r2 = min(3.0 * sqrt(l2), 2048.0);
+  if (r1 > 900.0 && r2 < 4.0) { gl_Position = vec4(0, 0, 2, 1); return; }      // needle-thin giant: a streak, not a surface
   vec2 off = a_corner.x * r1 * e1 + a_corner.y * r2 * e2;
   vec2 q = px + off;
   gl_Position = vec4(2.0 * q.x / u_vp.x - 1.0, 1.0 - 2.0 * q.y / u_vp.y, 0.0, 1.0);
@@ -280,7 +309,7 @@ gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, comp
 gl.linkProgram(prog);
 if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
 gl.useProgram(prog);
-const U = {}; for (const k of ['u_tex', 'u_view', 'u_focal', 'u_vp', 'u_eye', 'u_emma', 'u_wdir', 'u_time', 'u_coh']) U[k] = gl.getUniformLocation(prog, k);
+const U = {}; for (const k of ['u_tex', 'u_view', 'u_focal', 'u_vp', 'u_eye', 'u_emma', 'u_wdir', 'u_time', 'u_coh', 'u_wads', 'u_pivot', 'u_seed', 'u_grow', 'u_w', 'u_lam', 'u_size']) U[k] = gl.getUniformLocation(prog, k);
 
 const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
 const cornerBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cornerBuf);
@@ -325,66 +354,64 @@ function viewMatrix(eye, target) {
     -V3.dot(r, eye), -V3.dot(d, eye), -V3.dot(f, eye), 1]);
 }
 
-// ------------------------------------------------------------------ interaction
-let flight = null, autoOrbit = null, lastInput = 0;
+// ------------------------------------------------------------------ the film: clock, growth, the camera that circles by itself
+let CFG = null, T0 = null;                       // T0: performance.now() when the still starts to lift
+const qs = new URLSearchParams(location.search);
+const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+const TL = { seedA: 10, seedB: 46, growA: 38, growLen: 150, turn: 160 };
+function clock(now) { return T0 === null ? 0 : (now - T0) / 1000 + (+qs.get('t') || 0); }
+function growth(T) {
+  const N0 = CFG.seed_wads, N1 = N0 + CFG.n_wads, k = Math.log(N1 / N0);
+  const tau = Math.max(0, (T - TL.growA) / TL.growLen);
+  const pieces = N0 * Math.exp(k * Math.min(tau, 1));                 // 41 -> 365, exponentially: out of control
+  const rate = pieces * k / CFG.n_wads / TL.growLen;                  // clock units per second
+  let u = (pieces - N0) / CFG.n_wads; if (tau > 1) u += (tau - 1) * TL.growLen * rate;
+  const sq = Math.sqrt(Math.max(0, Math.min(1, u))), lam = 0.35 * sq / (1 - 0.65 * sq);      // size of the form so far; pieces swell with it
+  return { seed: CFG.seed_min + (1 - CFG.seed_min) * ease((T - TL.seedA) / (TL.seedB - TL.seedA)), u: Math.min(u, 1.4), w: 6.5 * rate, pieces, lam, size: 0.35 + 0.65 * lam };
+}
+function autoCam(T, G) {
+  const p = CFG.pivot, ea = ease((T - TL.seedA) / (TL.seedB - TL.seedA)), u = Math.max(0, Math.min(1, G.u));
+  const c0 = V3.add(p, CFG.look_rel), c1 = V3.add(p, [0.25, 0.95, 0]);
+  const f = G.lam, R = f * CFG.rmax;
+  const mc = [CFG.mtn_center[0], 3.0, CFG.mtn_center[2]];
+  let target = V3.lerp(c0, c1, ea); target = V3.lerp(target, V3.lerp(c1, mc, 0.85), f);
+  const e0 = V3.sub(CFG.eye_rel, CFG.look_rel), d0 = Math.hypot(...e0);
+  const dist = d0 + (5.6 - d0) * ea + 1.3 * R;
+  const pitch = Math.asin(e0[1] / d0) * (1 - ea) + 0.2 * ea + 0.1 * Math.sin(Math.PI * Math.min(1, f * 1.6)) * 0.6 + 0.05 * f;
+  const tt = Math.max(0, T - 8), yaw = Math.atan2(e0[0], e0[2]) + (2 * Math.PI / TL.turn) * (tt * tt / (tt + 6));
+  return { target, dist, pitch, yaw };
+}
+
+// ------------------------------------------------------------------ taking over: drag to move around, "drift" to let go
+let manual = false, blend = null;                 // blend: easing back from the hand-held view to the drifting one
 const pointers = new Map(); let pinch0 = null;
-canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); flight = null; autoOrbit = null; markWander(); });
+function takeOver() { if (!manual) { manual = true; blend = null; $('#mode').textContent = 'drift'; } }
+function letGo() { if (manual) { blend = { t0: performance.now(), eye: eyeOf(cam), target: cam.target.slice() }; manual = false; $('#mode').textContent = 'move around'; } }
+$('#mode').addEventListener('click', () => (manual ? letGo() : takeOver()));
+canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); takeOver(); });
 canvas.addEventListener('pointerup', (e) => { pointers.delete(e.pointerId); pinch0 = null; });
 canvas.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); pinch0 = null; });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointermove', (e) => {
   const p = pointers.get(e.pointerId); if (!p) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  lastInput = performance.now();
   if (pointers.size === 1 && p.b !== 2 && !e.shiftKey) {
-    cam.yaw -= dx * 0.005; cam.pitch = Math.max(-0.2, Math.min(1.35, cam.pitch + dy * 0.004));
+    cam.yaw -= dx * 0.005; cam.pitch = Math.max(-0.1, Math.min(1.4, cam.pitch + dy * 0.004));
   } else if (pointers.size === 1) { pan(dx, dy); }
   else if (pointers.size === 2) {
     const [a, b] = [...pointers.values()];
     const dd = Math.hypot(a.x - b.x, a.y - b.y);
-    if (pinch0) { cam.dist = Math.max(0.6, Math.min(40, cam.dist * pinch0 / dd)); }
+    if (pinch0) { cam.dist = Math.max(0.4, Math.min(90, cam.dist * pinch0 / dd)); }
     pinch0 = dd; pan(dx / 2, dy / 2);
   }
 });
-canvas.addEventListener('wheel', (e) => { e.preventDefault(); flight = null; autoOrbit = null; markWander(); cam.dist = Math.max(0.6, Math.min(40, cam.dist * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); takeOver(); cam.dist = Math.max(0.4, Math.min(90, cam.dist * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
 function pan(dx, dy) {
   const eye = eyeOf(cam); const f = V3.norm(V3.sub(cam.target, eye)); const r = V3.norm(V3.cross(f, [0, 1, 0]));
   const s = cam.dist * 0.0016;
   cam.target = V3.add(cam.target, V3.add(V3.mul(r, -dx * s), [0, dy * s, 0]));
 }
-
-// ------------------------------------------------------------------ steps
-let CFG = null;
-const notes = {
-  witness: 'This is where the phone was. From here she holds.',
-  around: 'Step around her. No one stood here; the memory doesn’t know this side of her.',
-  heap: 'The heap, at the granite. Whole from every side, legible from none.',
-  wander: '',
-};
-function showNote(k) {}
-function markStep(k) { document.querySelectorAll('#steps button').forEach((b) => b.classList.toggle('on', b.dataset.step === k)); }
-function markWander() { markStep('wander'); }
-function flyTo(eye, look, ms = 2600, then) {
-  const c0 = { ...cam, target: cam.target.slice() };
-  const c1 = {}; { const d = V3.sub(eye, look); c1.target = look.slice(); c1.dist = Math.hypot(...d); c1.yaw = Math.atan2(d[0], d[2]); c1.pitch = Math.asin(d[1] / c1.dist); }
-  let dy = c1.yaw - c0.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
-  flight = { t0: performance.now(), ms, c0, c1, dy, then };
-}
-function step(k) {
-  autoOrbit = null; markStep(k); showNote(k);
-  const pr = CFG.presets;
-  if (k === 'witness') flyTo(pr.witness.eye, pr.witness.look);
-  if (k === 'heap') flyTo(pr.heap.eye, pr.heap.look, 3200);
-  if (k === 'around') {
-    const E = CFG.emma, look = [E[0], E[1], E[2]];
-    const w = CFG.witness_dir, start = V3.add(look, [w[0] * 2.7, 0.45, w[2] * 2.7]);
-    flyTo(start, look, 1800, () => { autoOrbit = { t0: performance.now(), yaw0: cam.yaw, span: 2.3, ms: 14000 }; });
-  }
-  if (k === 'wander') flyTo(pr.overview.eye, pr.overview.look, 3200);
-}
-document.querySelectorAll('#steps button').forEach((b) => b.addEventListener('click', () => step(b.dataset.step)));
 $('#info').addEventListener('click', () => $('#about').classList.toggle('open'));
-
 
 // ------------------------------------------------------------------ sound: wind and distant waves (generated, no files)
 const snd = { ctx: null, on: true, started: false, master: null, windGain: null };
@@ -463,30 +490,31 @@ document.addEventListener('visibilitychange', () => {
 
 // ------------------------------------------------------------------ main
 const worker = new Worker(URL.createObjectURL(new Blob([$('#sortworker').textContent], { type: 'text/javascript' })));
-let count = 0, sortPending = false, lastSortKey = '', ready = false;
+let count = 0, sortPending = false, lastSortKey = '', ready = false, resScale = 1, slow = 0, lastNow = 0;
 worker.onmessage = (e) => {
   gl.bindBuffer(gl.ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ARRAY_BUFFER, e.data.idx, gl.DYNAMIC_DRAW);
-  count = e.data.idx.length; sortPending = false; window.__bb = { count, sorts: (window.__bb?.sorts || 0) + 1 };
+  count = e.data.idx.length; sortPending = false;
 };
 
 function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2) * resScale;
   const w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 }
 
 function frame(now) {
+  // if the device can't keep up, give up pixels rather than smoothness
+  if (lastNow && count) { const dt = now - lastNow; slow = dt > 55 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40 && resScale > 0.45) { resScale *= 0.8; slow = 0; } }
+  lastNow = now;
   resize();
-  if (flight) {
-    let t = Math.min(1, (now - flight.t0) / flight.ms); const s = t * t * (3 - 2 * t);
-    cam.target = V3.lerp(flight.c0.target, flight.c1.target, s);
-    cam.dist = flight.c0.dist + (flight.c1.dist - flight.c0.dist) * s;
-    cam.yaw = flight.c0.yaw + flight.dy * s; cam.pitch = flight.c0.pitch + (flight.c1.pitch - flight.c0.pitch) * s;
-    if (t >= 1) { const th = flight.then; flight = null; th && th(); }
-  } else if (autoOrbit) {
-    const t = Math.min(1, (now - autoOrbit.t0) / autoOrbit.ms); const s = 0.5 - 0.5 * Math.cos(Math.PI * t);
-    cam.yaw = autoOrbit.yaw0 + autoOrbit.span * s;
-    if (t >= 1) autoOrbit = null;
+  const T = clock(now), G = growth(T);
+  if (!manual) {
+    const a = autoCam(T, G);
+    if (blend) {
+      const k = ease((now - blend.t0) / 3500);
+      const ae = eyeOf(a); setFromEyeLook(V3.lerp(blend.eye, ae, k), V3.lerp(blend.target, a.target, k));
+      if (k >= 1) blend = null;
+    } else { cam.target = a.target; cam.dist = a.dist; cam.pitch = a.pitch; cam.yaw = a.yaw; }
   }
   const eye = eyeOf(cam);
   const W = canvas.width, H = canvas.height;
@@ -495,7 +523,6 @@ function frame(now) {
   gl.viewport(0, 0, W, H);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   if (ready) {
-    // how much she holds from here: angle around her from the witness arc, and height off eye level
     const E = CFG.emma, wd = CFG.witness_dir;
     const v = [eye[0] - E[0], 0, eye[2] - E[2]]; const hl = Math.hypot(v[0], v[2]) || 1;
     const cosA = (v[0] * wd[0] + v[2] * wd[2]) / hl;
@@ -505,33 +532,44 @@ function frame(now) {
     gl.uniform2f(U.u_focal, fy, fy); gl.uniform2f(U.u_vp, W, H);
     gl.uniform3fv(U.u_eye, eye); gl.uniform3fv(U.u_emma, E); gl.uniform3fv(U.u_wdir, wd);
     gl.uniform1f(U.u_time, now / 1000); gl.uniform1f(U.u_coh, coh);
-    if (snd.windGain) snd.windGain.gain.setTargetAtTime(0.45 + 0.12 * Math.max(0, Math.min(4, eye[1] - 1.2)), snd.ctx.currentTime, 0.8);
+    gl.uniform3fv(U.u_pivot, CFG.pivot); gl.uniform1f(U.u_seed, G.seed); gl.uniform1f(U.u_grow, G.u); gl.uniform1f(U.u_w, G.w); gl.uniform1f(U.u_lam, G.lam); gl.uniform1f(U.u_size, G.size);
+    if (snd.windGain) snd.windGain.gain.setTargetAtTime(0.45 + 0.1 * Math.max(0, Math.min(5, eye[1] - 1.2)), snd.ctx.currentTime, 0.8);
     gl.bindVertexArray(vao);
     if (count) gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0, count);
     const f = V3.norm(V3.sub(cam.target, eye));
-    const key = f.map((x) => x.toFixed(3)).join() + eye.map((x) => x.toFixed(2)).join();
-    if (!sortPending && key !== lastSortKey) { sortPending = true; lastSortKey = key; worker.postMessage({ view: [f[0], f[1], f[2], V3.dot(f, eye)] }); }
+    const key = f.map((x) => x.toFixed(3)).join() + eye.map((x) => x.toFixed(2)).join() + G.seed.toFixed(3) + G.u.toFixed(4);
+    if (!sortPending && key !== lastSortKey) {
+      sortPending = true; lastSortKey = key;
+      worker.postMessage({ view: [f[0], f[1], f[2], V3.dot(f, eye)], grow: [G.seed, G.u, G.w, CFG.pivot[0], CFG.pivot[1], CFG.pivot[2], G.lam, G.size] });
+    }
+    window.__bb = { T: +T.toFixed(1), pieces: Math.round(G.pieces), count, resScale };
   }
   requestAnimationFrame(frame);
 }
 
 (async () => {
   CFG = await (await fetch('data/scene.json')).json();
-  setFromEyeLook(CFG.presets.witness.eye, CFG.presets.witness.look);
   const bar = $('#bar i');
-  const raw = await fetchGz('data/scene.spz', (g, t) => { bar.style.width = (t ? 100 * g / t : Math.min(95, g / 2.8e5)) + '%'; });
-  $('#loadtxt').textContent = 'smoothing it out…';
-  await new Promise((r) => setTimeout(r, 30));
-  const layers = await fetchGz('data/layers.bin.gz');
+  const raw = await fetchGz('data/scene.spz', (g, t) => { bar.style.width = (t ? 100 * g / t : Math.min(95, g / 3.7e5)) + '%'; });
+  const meta = new Uint16Array((await fetchGz('data/meta.bin.gz')).buffer);
+  const wadsF = new Float32Array((await fetchGz('data/wads.bin.gz')).buffer);
   const S = decodeSpz(raw);
-  const tex = buildTexture(S, layers);
+  const tex = buildTexture(S, meta);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U.u_tex, 0);
-  worker.postMessage({ pos: S.pos });
+  const wt = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, wt);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  const wpad = new Float32Array(1024 * 4); wpad.set(wadsF);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 1024, 1, 0, gl.RGBA, gl.FLOAT, wpad);
+  gl.uniform1i(U.u_wads, 1); gl.activeTexture(gl.TEXTURE0);
+  worker.postMessage({ pos: S.pos, meta, wads: wpad });
   ready = true;
   $('#load').style.opacity = 0;
-  markStep('witness'); showNote('witness');
   requestAnimationFrame(frame);
-})().catch((e) => { $('#loadtxt').textContent = 'Could not load: ' + e.message; console.error(e); });
+  // hold on the photograph a moment, then let it lift
+  const skip = qs.has('t');
+  if (skip) $('#still').style.transition = 'none';
+  setTimeout(() => { T0 = performance.now(); $('#still').classList.add('gone'); }, skip ? 0 : 3500);
+})().catch((e) => { console.error(e); const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:120px;text-align:center;font-style:italic'; d.textContent = 'Could not load: ' + e.message; document.body.appendChild(d); });
 </script>
 </body>
 </html>

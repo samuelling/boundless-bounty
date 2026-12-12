@@ -2,18 +2,27 @@
 
 Live at **https://linglab.org/boundless-bounty/**
 
-A heap of crumpled paper towels carrying a year of writing, sculpted in Blender, set on the Nahant headland beside a Gaussian splat scan of the family and a scan of a Nahant granite outcrop. In the viewer, the family holds together from where the phone was. Step around her and she comes apart into ink. Sound is wind and distant surf, generated live in the browser.
+A heap of crumpled paper towels carrying a year of writing, one piece a day, sculpted in Blender and set on the Nahant headland beside a Gaussian splat scan of the family and a scan of a Nahant granite outcrop.
+
+The page plays as a slow film (about three and a half minutes):
+
+1. It opens on the Blender still of the heap as photographed, which dissolves into the same heap, life size, in the grass at Nahant.
+2. The heap swells, then multiplies exponentially from its 41 pieces to 365, forming a mountain of crumpled paper in the shape of the scanned outcrop (enlarged 4.2×). It is a complete, smaller copy of that form at every moment.
+3. The camera circles by itself and backs away as the mountain grows. Drag to take over; "drift" hands it back.
+
+The family holds together from where the phone was. Away from that arc she comes apart into ink. Sound is wind and distant surf, generated live in the browser.
 
 ## What's here
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The viewer: a WebGL2 splat renderer with no dependencies, guided steps, orbit/pinch controls, and generated wind and wave sound |
-| `data/scene.spz` | The merged scene for the web (colour only, no view-dependent shading), about 1.86M splats |
-| `data/layers.bin.gz` | One byte per splat: 0 family, 1 her, 2 outcrop, 3 paper, 4 ink |
-| `data/scene.json` | Camera vantages, her position and the witness direction |
-| `downloads/boundless-bounty-merged.spz` | The same merge, keeping the family scan's view-dependent colour, for SuperSplat, Scaniverse, etc. |
-| `sculpt/` | The Blender file (textures packed) and a still render of the heap as photographed |
+| `index.html` | The viewer: a WebGL2 splat renderer with no dependencies, the film's clock and camera, and the generated sound. Add `?t=120` to jump to that second |
+| `still.jpg` | The Blender still the film opens on |
+| `data/scene.spz` | The merged scene, about 2.54M splats, colour only (no view-dependent shading). Opens in SuperSplat etc., where it shows the mountain fully grown |
+| `data/meta.bin.gz` | Two bytes per splat: layer (0 family, 1 her, 2 outcrop, 3 paper, 4 ink, 5 filler) and piece id (0 = the photographed heap) |
+| `data/wads.bin.gz` | Per piece: centre and its place in the joining order |
+| `data/scene.json` | Pivot, opening camera, her position and the witness direction |
+| `sculpt/` | The Blender file (textures packed) and the still render |
 | `pipeline/` | Everything that built the heap and the merge (below) |
 
 ## Pipeline
@@ -22,7 +31,7 @@ A heap of crumpled paper towels carrying a year of writing, sculpted in Blender,
 2. `hand.py`: generates pseudo-cursive pen lines per sheet (not real words) and draws the ink masks (`tex/ink_*.png`, `tex/strokes.pkl`).
 3. `build.py`: Blender (`pip install bpy`) builds the heap in a kraft bag against the found painting, then renders and saves the .blend. Usage: `python3 build.py out.blend out.png [samples] [width]`. It also writes `pile.npz` with the wad transforms.
 4. `heap2splat.py`: turns the same wads, layout and pen lines into gaussians: one flat splat per paper quad, plus thin ink splats laid along every stroke. They're lit for the low afternoon sun read from the shadows in the family scan.
-5. `merge.py`: places the heap (3.5× scale) and the cropped outcrop on the headland, in the family scan's frame, and tags her splats.
+5. `merge2.py`: places the heap and the cropped outcrop on the headland in the family scan's frame, builds the 324-piece paper mountain on the outcrop's enlarged height field, pushes the scan's near sky out to a distant dome, and tags her splats.
 6. `spz.py` is a minimal .spz reader/writer. `splatrender.c` is a CPU splat renderer used for previews.
 
 The original two scans aren't in the repo on their own. They're only inside the merged files.
