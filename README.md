@@ -19,6 +19,7 @@ The family holds together from where the phone was. Away from that arc she comes
 | `index.html` | The viewer: a WebGL2 splat renderer with no dependencies, the film's clock and camera, and the generated sound. Add `?t=120` to jump to that second |
 | `still.jpg` | The Blender still the film opens on |
 | `data/scene.spz` | The merged scene, about 2.54M splats, colour only (no view-dependent shading). Opens in SuperSplat etc., where it shows the mountain fully grown |
+| `data/paper.spz`, `data/paper_meta.bin.gz` | The paper alone (about 1.23M splats), used by the bare version: add `?bare` to the address to see just the growing mountain, without the Nahant scans |
 | `data/meta.bin.gz` | Two bytes per splat: layer (0 family, 1 her, 2 outcrop, 3 paper, 4 ink, 5 filler) and piece id (0 = the photographed heap) |
 | `data/wads.bin.gz` | Per piece: centre and its place in the joining order |
 | `data/scene.json` | Pivot, opening camera, her position and the witness direction |

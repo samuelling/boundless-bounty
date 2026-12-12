@@ -46,6 +46,7 @@
   #still.gone { opacity: 0; }
   #load { align-items: end !important; padding-bottom: 76px; box-sizing: border-box; }
   #steps button { opacity: .75; }
+  body.bare { background: radial-gradient(120% 90% at 50% 62%, #3a3f47 0%, #1b1e24 55%, #0c0d10 100%); }
 </style>
 </head>
 <body>
@@ -357,6 +358,8 @@ function viewMatrix(eye, target) {
 // ------------------------------------------------------------------ the film: clock, growth, the camera that circles by itself
 let CFG = null, T0 = null;                       // T0: performance.now() when the still starts to lift
 const qs = new URLSearchParams(location.search);
+const BARE = qs.has('bare');                    // just the paper: no Nahant scans, the mountain alone
+if (BARE) document.body.classList.add('bare');
 const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const TL = { seedA: 10, seedB: 46, growA: 38, growLen: 150, turn: 160 };
 function clock(now) { return T0 === null ? 0 : (now - T0) / 1000 + (+qs.get('t') || 0); }
@@ -550,8 +553,8 @@ function frame(now) {
 (async () => {
   CFG = await (await fetch('data/scene.json')).json();
   const bar = $('#bar i');
-  const raw = await fetchGz('data/scene.spz', (g, t) => { bar.style.width = (t ? 100 * g / t : Math.min(95, g / 3.7e5)) + '%'; });
-  const meta = new Uint16Array((await fetchGz('data/meta.bin.gz')).buffer);
+  const raw = await fetchGz(BARE ? 'data/paper.spz' : 'data/scene.spz', (g, t) => { bar.style.width = (t ? 100 * g / t : Math.min(95, g / (BARE ? 2e5 : 3.7e5))) + '%'; });
+  const meta = new Uint16Array((await fetchGz(BARE ? 'data/paper_meta.bin.gz' : 'data/meta.bin.gz')).buffer);
   const wadsF = new Float32Array((await fetchGz('data/wads.bin.gz')).buffer);
   const S = decodeSpz(raw);
   const tex = buildTexture(S, meta);
