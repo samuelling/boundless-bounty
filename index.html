@@ -56,9 +56,9 @@
 <button id="info" aria-label="About">i</button>
 <button id="snd" aria-label="Sound" title="Sound">∿</button>
 <div id="about">
-  <p>Crumpled paper towels carrying a year of writing, one piece a day, sculpted in Blender. The family and the outcrop are Gaussian splat scans from Nahant. The heap grows to 365 pieces, in the shape of the granite.</p>
+  <p>Crumpled paper towels carrying a year of writing, one piece a day, sculpted in Blender. The heap grows to 365 pieces.</p>
   <p>It circles by itself. Drag to look around, pinch or scroll to move closer, two fingers or right-drag to slide. “Drift” lets go again.</p>
-  <p><a href="data/scene.spz" download>merged .spz</a> · <a href="sculpt/boundless_bounty_heap.blend" download>.blend</a> · <a href="https://github.com/samuelling/boundless-bounty">source</a></p>
+  <p><a id="alt" href="?nahant">at Nahant</a> · <a id="dl" href="data/paper.spz" download>.spz</a> · <a href="sculpt/boundless_bounty_heap.blend" download>.blend</a> · <a href="https://github.com/samuelling/boundless-bounty">source</a></p>
 </div>
 <div id="steps"><button id="mode">move around</button></div>
 <div id="load"><div><div id="bar"><i></i></div></div></div>
@@ -78,11 +78,12 @@ onmessage = (e) => {
     const m = meta[i];
     if (m >= 3072) {                                // paper, ink, filler
       const w = m & 1023;
-      if (w === 0) { x = g[3] + (x - g[3]) * g[0]; y = g[4] + (y - g[4]) * g[0]; z = g[5] + (z - g[5]) * g[0]; }
+      if (m >= 6144) { if (g[6] <= 0) { depth[i] = -1e9; continue; } x = g[3] + (x - g[3]) * g[6]; y = g[4] + (y - g[4]) * g[6]; z = g[5] + (z - g[5]) * g[6]; }
+      else if (w === 0) { x = g[3] + (x - g[3]) * g[0]; y = g[4] + (y - g[4]) * g[0]; z = g[5] + (z - g[5]) * g[0]; }
       else {
         let t = (g[1] - wads[4 * w + 3]) / g[2]; t = t < 0 ? 0 : t > 1 ? 1 : t; t = t * t * (3 - 2 * t);
         if (t <= 0) { depth[i] = -1e9; continue; }
-        t *= g[7] * (1 + 0.3 * (1 - g[6]));
+        t *= g[7] * (1 + 0.5 * (1 - g[6]));
         const cx = wads[4 * w], cy = wads[4 * w + 1], cz = wads[4 * w + 2];
         x = g[3] + g[6] * (cx - g[3]) + (x - cx) * t; y = g[4] + g[6] * (cy - g[4]) + (y - cy) * t; z = g[5] + g[6] * (cz - g[5]) + (z - cz) * t;
       }
@@ -232,13 +233,17 @@ void main() {
   vec2 c1 = unpackHalf2x16(B.x), c2 = unpackHalf2x16(B.y), c3 = unpackHalf2x16(B.z);
   mat3 S = mat3(c1.x, c1.y, c2.x,  c1.y, c2.y, c3.x,  c2.x, c3.x, c3.y) * (1.0 / 64.0);
 
-  if (layer >= 3u) {               // paper: the photographed heap swells about its foot; every later piece inflates in place
+  if (layer == 6u) {               // the solid body under the pieces: a smaller copy of the whole form, swelling from the heap
+    if (u_lam <= 0.0) { gl_Position = vec4(0, 0, 2, 1); return; }
+    P = u_pivot + u_lam * (P - u_pivot); S *= u_lam * u_lam;
+    col.a *= smoothstep(0.0, 0.02, u_grow);
+  } else if (layer >= 3u) {        // paper: the photographed heap swells about its foot; every later piece inflates in place
     float g;
     vec3 C;
     if (wad == 0u) { g = u_seed; C = u_pivot; }
     else {
       vec4 wd = texelFetch(u_wads, ivec2(int(wad), 0), 0);
-      g = smoothstep(0.0, 1.0, (u_grow - wd.w) / u_w) * u_size * (1.0 + 0.3 * (1.0 - u_lam)); C = wd.xyz;
+      g = smoothstep(0.0, 1.0, (u_grow - wd.w) / u_w) * u_size * (1.0 + 0.5 * (1.0 - u_lam)); C = wd.xyz;
       if (g <= 0.0) { gl_Position = vec4(0, 0, 2, 1); return; }
       P = P - C + u_pivot + u_lam * (C - u_pivot); C = u_pivot + u_lam * (C - u_pivot);   // the whole form is a smaller copy of itself, swelling from the heap
     }
@@ -358,8 +363,9 @@ function viewMatrix(eye, target) {
 // ------------------------------------------------------------------ the film: clock, growth, the camera that circles by itself
 let CFG = null, T0 = null;                       // T0: performance.now() when the still starts to lift
 const qs = new URLSearchParams(location.search);
-const BARE = qs.has('bare');                    // just the paper: no Nahant scans, the mountain alone
+const BARE = !qs.has('nahant');                // the main piece is the paper alone; ?nahant sets it on the headland with the scans
 if (BARE) document.body.classList.add('bare');
+else { $('#alt').textContent = 'paper alone'; $('#alt').href = './'; $('#dl').href = 'data/scene.spz'; }
 const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const TL = { seedA: 10, seedB: 46, growA: 38, growLen: 150, turn: 160 };
 function clock(now) { return T0 === null ? 0 : (now - T0) / 1000 + (+qs.get('t') || 0); }

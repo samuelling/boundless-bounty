@@ -156,7 +156,11 @@ centers = np.array(centers)[keepw]; wscale = np.array(wscale)[keepw]; cells = [c
 nW = len(centers)
 dist = np.linalg.norm(centers - (pivot + [0.5, 0.8, -0.5]), axis=1)
 dist = np.linalg.norm(centers - pivot, axis=1)
-ordr = nrng.permutation(nW); centers, wscale, dist = centers[ordr], wscale[ordr], dist[ordr]; cells = [cells[k] for k in ordr]   # joining order spread evenly over the form
+# joining order: farthest-point sampling, so at every stage the pieces so far are spread evenly over the whole form
+ordr = [int(dist.argmin())]; dmin = np.linalg.norm(centers - centers[ordr[0]], axis=1)
+for _ in range(nW - 1):
+    k = int(dmin.argmax()); ordr.append(k); dmin = np.minimum(dmin, np.linalg.norm(centers - centers[k], axis=1))
+ordr = np.array(ordr); centers, wscale, dist = centers[ordr], wscale[ordr], dist[ordr]; cells = [cells[k] for k in ordr]
 birth = (np.arange(nW) + 0.5) / nW                 # rank on the growth clock; the clock itself runs exponentially
 print('mountain wads', nW, 'gap', round(lo, 3), 'max dist from seed', float(dist.max()))
 
@@ -188,16 +192,33 @@ nF = len(fp)
 fill = dict(pos=fp, scale=np.tile([0.75, 0.55, 0.75], (nF, 1)), quat=np.tile([0, 0, 0, 1.0], (nF, 1)),
             rgb=np.tile([0.47, 0.46, 0.45], (nF, 1)), alpha=np.full(nF, 0.93))
 print('mountain splats', len(mt['pos']), 'filler', nF)
+# core: a solid body just under the shell of pieces, so the form is never hollow. It swells with the form (layer 6).
+inner = cv2.erode(ok.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
+cj, ci = np.nonzero(inner)
+top_y = surf[cj, ci, 1] - 1.15
+cp, cn = [], []
+for j, i, ty in zip(cj, ci, top_y):
+    y = g_mtn + 0.15
+    while y < ty:
+        cp.append([surf[j, i, 0], y, surf[j, i, 2]]); cn.append(nrm[j, i]); y += 0.42
+    if ty > g_mtn + 0.15:
+        cp.append([surf[j, i, 0], ty, surf[j, i, 2]]); cn.append(nrm[j, i])
+cp = np.array(cp); cn = np.array(cn); nC = len(cp)
+shade = 0.46 + 0.26 * np.clip(cn @ (L_scan / np.linalg.norm(L_scan)), 0, 1) + nrng.uniform(-0.05, 0.05, nC)
+core = dict(pos=cp, scale=np.tile([0.30, 0.27, 0.30], (nC, 1)), quat=np.tile([0, 0, 0, 1.0], (nC, 1)),
+            rgb=shade[:, None] * np.array([1.0, 0.985, 0.96])[None], alpha=np.full(nC, 0.96))
+print('core splats', nC)
+
 
 # ------------------------------------------------------------------ assemble
 E = np.array(P['emma']); fp_ = fam['pos']
 gE = ground_at(E[0], E[2]) or 0.0
 emma = (np.hypot(fp_[:, 0] - E[0], fp_[:, 2] - E[2]) < 0.62) & (fp_[:, 1] > gE + 0.04) & (fp_[:, 1] < 2.1)
-parts = [fam, oc, seed, mt, fill]
+parts = [fam, oc, seed, mt, core]
 M = {k: np.concatenate([q[k] for q in parts]).astype(np.float32) for k in ('pos', 'scale', 'quat', 'rgb', 'alpha')}
 layer = np.concatenate([np.where(emma, 1, 0), np.full(len(oc['pos']), 2), np.where(seed['kind'] == 1, 4, 3),
-                        np.where(mt['kind'] == 1, 4, 3), np.full(nF, 5)]).astype(np.uint16)
-wad = np.concatenate([np.zeros(len(fam['pos']) + len(oc['pos']) + len(seed['pos'])), mt['wad'] + 1, fw + 1]).astype(np.uint16)
+                        np.where(mt['kind'] == 1, 4, 3), np.full(nC, 6)]).astype(np.uint16)
+wad = np.concatenate([np.zeros(len(fam['pos']) + len(oc['pos']) + len(seed['pos'])), mt['wad'] + 1, np.zeros(nC)]).astype(np.uint16)
 assert wad.max() < 1024
 M['meta'] = (layer << 10) | wad
 wt = np.zeros((nW + 1, 4), np.float32); wt[0, :3] = pivot; wt[1:, :3] = centers; wt[1:, 3] = birth

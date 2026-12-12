@@ -2,15 +2,17 @@
 
 Live at **https://linglab.org/boundless-bounty/**
 
-A heap of crumpled paper towels carrying a year of writing, one piece a day, sculpted in Blender and set on the Nahant headland beside a Gaussian splat scan of the family and a scan of a Nahant granite outcrop.
+A heap of crumpled paper towels carrying a year of writing, one piece a day, sculpted in Blender.
 
 The page plays as a slow film (about three and a half minutes):
 
-1. It opens on the Blender still of the heap as photographed, which dissolves into the same heap, life size, in the grass at Nahant.
-2. The heap swells, then multiplies exponentially from its 41 pieces to 365, forming a mountain of crumpled paper in the shape of the scanned outcrop (enlarged 4.2×). It is a complete, smaller copy of that form at every moment.
+1. It opens on the Blender still of the heap as photographed, which dissolves into the same heap alone, life size.
+2. The heap swells, then multiplies exponentially from its 41 pieces to 365, forming a mountain of crumpled paper in the shape of a scanned Nahant granite outcrop (enlarged 4.2×). At every moment it is a complete, solid, smaller copy of that form: pieces join in an order that keeps them evenly spread, over a body that swells with them.
 3. The camera circles by itself and backs away as the mountain grows. Drag to take over; "drift" hands it back.
 
-The family holds together from where the phone was. Away from that arc she comes apart into ink. Sound is wind and distant surf, generated live in the browser.
+Sound is wind and distant surf, generated live in the browser.
+
+**At Nahant:** add `?nahant` to the address for the version set on the headland, with the Gaussian splat scans of the family and the outcrop. There the family holds together from where the phone was, and away from that arc she comes apart into ink.
 
 ## What's here
 
@@ -18,9 +20,9 @@ The family holds together from where the phone was. Away from that arc she comes
 | --- | --- |
 | `index.html` | The viewer: a WebGL2 splat renderer with no dependencies, the film's clock and camera, and the generated sound. Add `?t=120` to jump to that second |
 | `still.jpg` | The Blender still the film opens on |
-| `data/scene.spz` | The merged scene, about 2.54M splats, colour only (no view-dependent shading). Opens in SuperSplat etc., where it shows the mountain fully grown |
-| `data/paper.spz`, `data/paper_meta.bin.gz` | The paper alone (about 1.23M splats), used by the bare version: add `?bare` to the address to see just the growing mountain, without the Nahant scans |
-| `data/meta.bin.gz` | Two bytes per splat: layer (0 family, 1 her, 2 outcrop, 3 paper, 4 ink, 5 filler) and piece id (0 = the photographed heap) |
+| `data/scene.spz` | The scene with the Nahant scans (`?nahant`), about 2.56M splats, colour only. Opens in SuperSplat etc., where it shows the mountain fully grown |
+| `data/paper.spz`, `data/paper_meta.bin.gz` | The paper alone (about 1.25M splats): what the main page loads |
+| `data/meta.bin.gz` | Two bytes per splat: layer (0 family, 1 her, 2 outcrop, 3 paper, 4 ink, 6 the solid body) and piece id (0 = the photographed heap) |
 | `data/wads.bin.gz` | Per piece: centre and its place in the joining order |
 | `data/scene.json` | Pivot, opening camera, her position and the witness direction |
 | `sculpt/` | The Blender file (textures packed) and the still render |
