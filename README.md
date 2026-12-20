@@ -2,11 +2,19 @@
 
 Live at **https://linglab.org/boundless-bounty/**
 
-A roll of 365 paper-towel sheets, one written a day. Tap the roll to tear a sheet off: it comes up to your hand to read. Tap again and it crumples and is thrown on the pile, which builds into a wave about 1.1 m tall, modelled on the photographed heap. Tap any piece in the pile to open it back up. "Auto" tears and throws for you at a speed you set, and the scrubber jumps to any number of sheets. Sound is the sea, generated live in the browser.
+A roll of 365 paper-towel sheets, one written a day. Tap the roll to tear a sheet off: it comes up to your hand to read. Tap again and it is gathered into the fist, kneaded into a ball and thrown at the foot of a leaning canvas, where it lands, rolls and settles under real physics. The pile heaps up against the canvas as in the photographed heap, and pieces can tumble when something lands on them or is pulled out. Tap any piece in the pile to pick it up and open it again. "Auto" tears and throws for you at a speed you set, and the scrubber jumps to any number of sheets. Sound is the sea, generated live in the browser.
+
+**One view** makes the pile perspective-bound: it holds together only from where you first stood. Move around it and every piece comes apart into scraps flung along the sight lines from that spot; ⌂ flies you back to where it holds.
+
+The painting on the canvas is invented (worked up from the slivers visible in the photo), not a copy of the real one.
 
 ## The writing
 
-The text is placeholder nonsense for now. It lives in **`data/pages.txt`**: plain text, one page per day in order, pages separated by a line containing only `---`. Line breaks inside a page are kept (poems stay as lines; long lines wrap). Replace that file with the real pages and nothing else needs to change. If there are fewer than 365 pages they repeat.
+The **text** button chooses what is written on the sheets:
+
+- **Placeholder nonsense** (the default): **`data/pages.txt`**, plain text, one page per day in order, pages separated by a line containing only `---`. Line breaks inside a page are kept (poems stay as lines; long lines wrap). Replace that file with the real pages and nothing else needs to change. If there are fewer than 365 pages they repeat.
+- **Ling Lab papers**: `data/pages-papers.txt`, short passages from 51 of the lab's papers (2004 to 2026, oldest first, about seven sheets a paper, each signed with its authors and year). `?text=papers` opens with it. Built by `pipeline/roll/papers_pages.py` from the PDFs linked on the lab's publications page.
+- **Your own text**: any visitor can pick or drop a plain text file. It is read in their browser, cut into sheets (at `---` lines if it has them, otherwise about 80 words a sheet) and never leaves their device. Nothing is uploaded or shared.
 
 ## The drop box (for collecting the real pages)
 
@@ -25,13 +33,14 @@ Then run the workflow (`gh workflow run drop.yml -R samuelling/boundless-bounty`
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The piece: a WebGL2 renderer with no dependencies. `?n=200` starts with 200 sheets torn; `?auto=0.8` starts in auto at that speed (0 to 1) |
-| `data/pages.txt` | The writing (see above) |
-| `data/frames.bin.gz` | Crumple animations for 12 sheets: 14 keyframes each, from flat to wad, from a cloth simulation |
-| `data/layout.json` | Where each day's piece lands, its shape, pen colour and when it gets buried |
+| `index.html` | The piece: a WebGL2 renderer with no dependencies. `?n=200` starts with 200 sheets torn; `?auto=0.8` starts in auto at that speed (0 to 1); `?persp` starts in one view; `?text=papers` starts with the lab papers |
+| `data/pages.txt`, `data/pages-papers.txt` | The writing (see above) |
+| `painting.jpg` | The invented painting on the canvas |
+| `data/frames.bin.gz` | Crumple animations for 12 sheets: 19 keyframes each, from flat to wad, from a cloth simulation of a hand grabbing the middle, gathering and kneading |
+| `data/layout.json` | Each day's wad shape, size and pen colour. Where it lands is not stored: the page throws it and lets physics decide |
 | `fonts/` | Caveat, the handwriting font (SIL Open Font License) |
 | `drop/` | The drop box Worker (above) |
-| `pipeline/roll/` | `crumple_frames.c` (the simulation, parameters in `jobs.txt`) and `layout.py` (packs the keyframes, deposits the 365 pieces into the wave, writes the placeholder pages) |
+| `pipeline/roll/` | `crumple_hand.c` (the crumple simulation, parameters in `jobs.txt`), `layout.py` (packs the keyframes, writes the placeholder pages), `papers_pages.py` and `papers.tsv` (the lab-papers pages) |
 | `film.html` | The earlier version: a self-running film of the heap growing into a paper mountain (`film.html?nahant` sets it on the Nahant headland with the splat scans). Its files are `still.jpg`, `data/scene.spz`, `data/paper.spz`, `data/*meta.bin.gz`, `data/wads.bin.gz`, `data/scene.json` |
 | `sculpt/` | The Blender file and still render of the heap as photographed |
 

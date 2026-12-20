@@ -1,0 +1,1561 @@
+Attention alters appearance
+
+At any given moment, our visual system is confronted with far more information than it can process effectively. The high energy cost of neuronal activity involved in cortical computation severely limits our capacity to process this information. However, many situations call for one to attend to an area in the periphery without actually directing gaze toward it.
+
+— Carrasco, Ling & Read, 2004
+---
+Contrast, a basic dimension of vision, is a natural candidate for understanding the relationship between attention and appearance. The effects of covert attention on contrast sensitivity are documented across a wide range of psychophysical and neurophysiological tasks. The peripheral cue had equal probability of appearing on the left or right hand side, and was not predictive of the stimulus contrast or orientation.
+
+— Carrasco, Ling & Read, 2004
+---
+A nested hypothesis test (Weibull with separate fits for each condition vs. one fit for both conditions collapsed together) revealed highly significant differences between the two conditions (P < 0.0001). The data from individual observers were consistent with the averaged data. The filled circles represent when the standard was cued, and empty circles represent when the test was cued.
+
+— Carrasco, Ling & Read, 2004
+---
+Data are shown for the neutral and peripheral conditions (test cued & standard cued). The horizontal line intersecting both fits indicates the contrasts necessary for the test and standard stimuli to attain subjective equality (50%). (b) Psychometric functions for control experiment 2. When transient attention is extinguished via a longer timing interval, there are no differences between when the test is cued and the neutral cue.
+
+— Carrasco, Ling & Read, 2004
+---
+The shallower slopes in the 4-cpd condition for the cued test stimulus are likely to result from the reduced range at the upper bounds of the psychometric function. Although comparisons between neurophysiological and psychophysical studies should be made with caution, the present psychophysical results showed a shift in the psychometric function with attention that is consistent with a contrast gain change.
+
+— Carrasco, Ling & Read, 2004
+---
+To avoid any adaptation effects, in a given trial, the spatial frequency of both stimuli was either 2 or 4 cpd. The stimuli and design were the same in control experiment 1 except that the standard’s contrast was 8%. We sampled more intervals than in experiment 1 to get a more precise psychometric function.
+
+— Carrasco, Ling & Read, 2004
+---
+Covert attention accelerates the rate of visual information processing. The contribution of covert attention to the set–size and eccentricity effects in visual search. Covert attention enhances letter identification without affecting channel tuning. Spatial covert attention increases contrast sensitivity along the CSF: support for signal enhancement. Covert attention affects the psychometric function of contrast sensitivity.
+
+— Carrasco, Ling & Read, 2004
+---
+Sustained and transient covert attention enhance the signal via different contrast response functions
+
+However, whereas some suggest that the preparatory control signals of sustained and transient attention are mediated by partially segregated networks, others have found no difference in the brain networks mediating these systems. The goal of this study is to compare sustained and transient covert attention psychophysically. Specifically, we tested whether a signal enhancement mechanism underlies both types of attention.
+
+— Ling & Carrasco, 2006
+---
+An attentional benefit with sustained attention in the absence of noise would be direct empirical evidence for signal enhancement. 1.2. Contrast response functions: contrast gain and response gain What neural mechanism underlies signal enhancement? Neuronal firing rate increases as a function of stimulus contrast, resulting in a contrast response function.
+
+— Ling & Carrasco, 2006
+---
+To capture full psychometric functions, we used the method of constant stimuli; in each trial the contrast of the Gabor was randomly sampled from a set of contrasts ranging from 9 to 62% in 14 log increments. To manipulate attention, one of three types of cues preceded the target display: peripheral, central, or neutral.
+
+— Ling & Carrasco, 2006
+---
+Within each block the Gabor contrast, orientation, location and cue type (peripheral or central vs. neutral) were randomly selected from trial to trial. To fit the data to each condition (sustained, transient, and their respective neutral conditions), we allowed threshold (C50), slope (n) and asymptote (Rmax) to vary freely.
+
+— Ling & Carrasco, 2006
+---
+Taken together, these results suggest that whereas sustained attention operates via a strict contrast gain model, transient attention operates via a mix of both contrast and response gain. 5.1. Uncertainty Signal enhancement and external noise reduction explanations propose that attention improves discriminability via changes to the actual perceptual signal.
+
+— Ling & Carrasco, 2006
+---
+However, they have attributed sustained attention effects only to an external noise reduction mechanism. With regard to transient attention, the current and previous findings are in agreement; under low external noise conditions, it operates via signal enhancement. However, the current results regarding sustained attention are inconsistent with those reported previously.
+
+— Ling & Carrasco, 2006
+---
+Dual task paradigms do not control the deployment of attention very well and make it difficult to isolate the source of possible processing differences. Another difference arising from their use of a dual task is that the Ôfull attentionÕ condition, where observers did not perform the RSVP task, is more analogous to the neutral condition in our study.
+
+— Ling & Carrasco, 2006
+---
+Emotion facilitates perception and boosts the perceptual benefits of attention
+
+Attending to information in the environment could play an even more substantial role when that information is emotionally arousing—providing information critical for reacting to changes in the environment. For instance, the sudden appearance of a fearful face in the periphery probably indicates an impending threat or danger, warranting immediate attention.
+
+— Phelps, Ling & Carrasco, 2006
+---
+In contrast, it is well established that attention enhances perception at early visual levels. Attention can be allocated to a relevant location either by overtly moving the eyes or by covertly deploying attention to that location. Covert attention allows the observer to monitor the environment and informs subsequent eye movements.
+
+— Phelps, Ling & Carrasco, 2006
+---
+In total, Experiment 1 involved four face conditions: fear, neutral, and their respective upside-down counterparts. Procedure Observers viewed the display binocularly at a distance of 57 cm from the monitor, with their heads stabilized by a chin rest. The 165-ms interval between cue onset and stimulus offset was chosen to preclude eye movements, thus ensuring that the observers performed the task under conditions of covert attention.
+
+— Phelps, Ling & Carrasco, 2006
+---
+Five of these observers were naive as to the purpose of the experiment. Contrast psychometric functions from Experiment 1: observers’ average accuracy as a function of the stimulus contrast level for trials with upright faces as cues (top) and trials with upside-down faces as cues (bottom). The averaged functions reflect the general performance of all observers.
+
+— Phelps, Ling & Carrasco, 2006
+---
+Whereas the face was always presented at the center of the display in Experiment 1, Experiment 2 utilized a set of distributed cues as a baseline condition. The central cue and distributed cues are equivalent; it has been shown that the performance difference between peripheral-cue and central-cue conditions is comparable to the difference between peripheralcue and distributed-cue conditions for both contrast sensitivity and spatial resolution.
+
+— Phelps, Ling & Carrasco, 2006
+---
+A ratio of 1 would indicate no effect of the fearful face on contrast sensitivity, and ratios higher than 1 indicate an increase in contrast sensitivity with fearful faces. All 6 observers showed the same pattern of results: Emotion increased contrast sensitivity. A pure effect of emotion on perception—regardless of attention—would be indicated if the effect of emotion were identical in the peripheral- and distributed-cue conditions.
+
+— Phelps, Ling & Carrasco, 2006
+---
+Fearful faces in particular may indicate an ambiguous threat in the environment. Fear in another person suggests the presence of a potential threat, but the source of the threat is unclear. Although we have clearly demonstrated that emotion facilitates perception and potentiates attention, the magnitude of these effects might vary depending on the type of emotion cue (e.g., anger, happiness) and the type of attention manipulated.
+
+— Phelps, Ling & Carrasco, 2006
+---
+When sustained attention impairs perception
+
+We assessed the time course of attention’s effects on contrast sensitivity, reasoning that if attention does indeed boost stimulus strength, the strengthened representation could result in stronger adaptation over time. We found that attention initially enhances contrast sensitivity, but that over time sustained attention can actually impair sensitivity to an attended stimulus.
+
+— Ling & Carrasco, 2006
+---
+Contrast thresholds for the target stimulus were obtained at 75% accuracy using a staircase procedure. To ensure observers’ uninterrupted fixation, eye movements were monitored by infrared camera. We discarded those (rare) trials in which breaks from fixation were detected (o1%). Neurophysiological studies have shown that sustained attention amplifies the contrast gain of neural responses in early visual cortex, supporting the notion that attention enhances the representation of a stimulus in a manner akin to boosting its physical contrast.
+
+— Ling & Carrasco, 2006
+---
+Attention aside, it is established that contrast sensitivity decreases as a function of presentation time, owing to contrast adaptation. Selective adaptation is the decreased sensitivity following prolonged exposure to a stimulus. Neurophysiologically, this reduced sensitivity has been attributed to a contrast gain control mechanism, whereby adaptation decreases the gain of detectors tuned to the adapter stimulus.
+
+— Ling & Carrasco, 2006
+---
+In the present study, we characterized the time course of attention and its effects on contrast sensitivity. We hypothesized that attention first enhances contrast sensitivity (consistent with previous studies3–5), and over time—due to prolonged adaptation to an attention-amplified stimulus—diminishes sensitivity more than when attention is absent. In the neutral condition (dashed line), thresholds increased with time due to contrast adaptation.
+
+— Ling & Carrasco, 2006
+---
+The adapter gratings were followed by a slightly tilted test grating, at one of the four locations. Observers reported whether the test grating was tilted to the right or to the left. Performance on this orientation discrimination task depends on contrast sensitivity. In the sustained attention condition, there was an initial benefit: thresholds were lowered in the attended condition.
+
+— Ling & Carrasco, 2006
+---
+Note that an uncertainty reduction explanation of attention cannot account for an attentional impairment. For all three observers, the difference between attended and neutral conditions diminished by 16 s. Points falling on the line y 1⁄4 1 indicate no effect of attention, points above this line indicate a benefit, and those below it indicate a cost.
+
+— Ling & Carrasco, 2006
+---
+We propose that this fading can be explained within the framework of attentional enhancement, as follows: because attention boosts the strength of a signal, adaptation increases over time, thus impairing contrast sensitivity. Liu and all the members of the Carrasco lab for helpful discussions. The 300 ms was representative of durations in the first experiment when attentional benefits were observed, and are typically observed.
+
+— Ling & Carrasco, 2006
+---
+Transient covert attention does alter appearance
+
+Our results replicated our previous findings—they showed an increase in apparent contrast to a high-contrast stimulus when it was precued. Moreover, we found that the black cue and the white cue had the same effect, thus ruling out the alternative explanation proposed by Schneider. Attention is the mechanism that allows us to selectively process the vast amount of information that we receive, and to guide our behavior.
+
+— Ling & Carrasco, 2007
+---
+With this gaze cue, Schneid­er reported a small effect near threshold, and no effect at higher contrasts. On the basis of these results, he suggests that the results of our previous study are due to sensory characteristics of the cue and not to the effects of attention.
+
+— Ling & Carrasco, 2007
+---
+These spatial and temporal parameters ruled out a sensory explanation of the enhanced stimulus-evoked response brought about by transient attention. Schneider used three types of cues: white or black abrupt onsets and a central-gaze direction cue located remotely from the targets. The black and white cues were rings surrounding the upcoming stimulus location.
+
+— Ling & Carrasco, 2007
+---
+There were four types of cues: white or black neutral and white or black peripheral. The neutral cue was a white or black dot presented at fixation. From trial to trial, the stimuli randomly varied (with equal probability) in orientation and contrast. Observers viewed the display binocularly at a distance of 114 cm from the monitor with their heads stabilized by a chinrest.
+
+— Ling & Carrasco, 2007
+---
+Moreover, the magnitude of attentional effects that we observed in this study is virtually identical to what was found in that study (~6% boost in apparent contrast). Schneider predicts that changing the luminance polarity of the peripheral cue should affect the magnitude of the appearance effect. However, in the present experiment, note that this attentional effect occurred whether the cue was black or white, and the magnitude of effects for the two cue luminances was identical.
+
+— Ling & Carrasco, 2007
+---
+Indeed, it has been shown that masks with characteristics similar to Schneider’s precue can lead to similar differential effects depending on the luminance of the mask, with white rings increasing apparent brightness more than black rings. We tested Schneider’s prediction—which arises from his proposal that the cue effect found by Carrasco, Ling, and Read was due to sensory ­contamination—that white and black cues should have differential effects on perceived Michelson contrast.
+
+— Ling & Carrasco, 2007
+---
+A number of studies have found attentional effects with contrast stimuli well above detection threshold. Moreover, we have been able to show that some attentional effects, such as increased apparent spatial frequency or increased perceived flicker rate, are not mediated by increased apparent contrast. Direct Versus Indirect Judgments of Appearance Another difference between Schneider’s study and our study lies in the way that appearance was measured.
+
+— Ling & Carrasco, 2007
+---
+Transient attention does increase perceived contrast of suprathreshold stimuli
+
+Consistent with our previous studies, the present data support the claim that attention does alter the contrast appearance of suprathreshold stimuli. Attention and Appearance Psychologists, physiologists, and philosophers alike have debated the phenomenology of attention for over a century: Does attention alter our subjective experience of the visual world?
+
+— Carrasco, Fuller & Ling, 2008
+---
+In science, the methods employed by a researcher are repeated in an effort to confirm or disconfirm the findings ob­ tained. . . . An important distinction: replication refers to repeating the experiment, not to confirming the orig­ inal findings. . . . Unfortunately, there is a tendency for some to say that they “failed to replicate an experi­ ment,” which literally means that they failed to repeat the original methodology.
+
+— Carrasco, Fuller & Ling, 2008
+---
+This manipu­ lation can be used to distinguish between attentional and decisional effects. We used the same apparatus, stimuli, and procedure as those used in studies of appearance of perceived contrast. The stimuli were created on a G4 Power Macintosh using MATLAB and the Psychophysics Toolbox. Black neutral cues were used in Phase 1; black and white cues were used and randomly interleaved during Phase 2.
+
+— Carrasco, Fuller & Ling, 2008
+---
+We performed within-subjects ANOVAs to check for cue polarity effects. This is con­ sistent with the finding that the cuing effects are not due to sensory interactions. Because cue polarity made no difference, the data were collapsed across cue polarity for refitting and further analysis. Precuing the test stimulus reduced the test contrast required to match the standard.
+
+— Carrasco, Fuller & Ling, 2008
+---
+Improvements in such performance-based tasks indicate that exogenous attention has been successfully engaged to a peripheral location. Because cue location and stimulus orientation are uncorrelated, concurrent improvements at the cued locations and impairments at the uncued locations further show that the appearance results are not due to response bias.
+
+— Carrasco, Fuller & Ling, 2008
+---
+Prinzmetal et al. also cite a study by Cameron et al. as further evidence for a location uncertainty explanation of the effects of transient attention. This study assessed the effects of transient attention by comparing the stimulus contrast necessary for observers to perform an orientation discrimination task, with or without the aid of transient attention.
+
+— Carrasco, Fuller & Ling, 2008
+---
+Carrasco, Ling, and Read asked observ­ ers to make an orientation judgment, contingent on rela­ tive appearance. The design emphasized to observers the orientation judgment, when in reality we were interested in their contrast judgments. In addition, assessing orienta­ tion discrimination meant there was an objective index of the effectiveness of the attention manipulation.
+
+— Carrasco, Fuller & Ling, 2008
+---
+How spatial and feature-based attention affect the gain and tuning of population responses
+
+Motion is a fundamental visual dimension mediated by directionally tuned cortical neurons. Neurophysiological investigations of visual motion processing provide critical constraints for modeling the link between behavior and physiology. External noise was manipulated by changing the variance of the distribution of local motion directions. In the spatial attention experiment a precue appeared near fixation, directing observers to deploy their covert attention to one of the four upcoming stimulus locations.
+
+— Ling, Liu & Carrasco, 2009
+---
+The attentional precue was a small line appearing adjacent to fixation pointing towards the upcoming target location (100% valid), accompanied by a brief auditory tone. The neutral precue was simply the auditory tone, informing observers of the upcoming stimuli, but not of the impending target location. The stimulus display consisted of four stochastic random dot cinematograms (diameter: 8°), appearing equidistant from fixation centered at 11° eccentricity, which appeared simultaneous with a response cue.
+
+— Ling, Liu & Carrasco, 2009
+---
+The timing of events was identical between the spatial and feature-based attention experiment – only the display differed. Observers were told to either attend to the precued location (spatial attention experiment) or the precued direction (feature-based attention experiment). The response cue appeared simultaneously with the stimuli, and in the spatial-attention experiment it informed observers for which of the four stimuli to report the direction of motion.
+
+— Ling, Liu & Carrasco, 2009
+---
+We assume that area MT spatially integrates responses across multiple local motion inputs from earlier cortical areas, such as V1. However, this spatial integration is imperfect, and as information is transmitted downstream, there is a loss of local motion information from earlier cortical areas to MT. Threshold versus noise (TvN) functions under the peripheral, feature-based attention condition.
+
+— Ling, Liu & Carrasco, 2009
+---
+To avoid negative gain, the tuning filter is half-wave rectified (denoted by b:::c), which clips any potential negative gain to zero. Although it is likely that tuning is physiologically realized in a less-linear fashion, this model for tuning allows us to describe the width of the tuning function with one scaling coefficient, ATj .
+
+— Ling, Liu & Carrasco, 2009
+---
+For instance, it is likely that spatial attention is better suited for filtering out information in the spatial domain, rather than direction. Neurophysiologically, this spatial tuning could reveal itself through a shrinking of receptive field size, which has been shown with spatial attention in macaque area MT.
+
+— Ling, Liu & Carrasco, 2009
+---
+This could be due to the difference in visual dimensions being studied (orientation vs. direction), or perhaps due to the different methods used to obtain the tuning curves (critical-band masking vs. equivalent noise). The finding that spatial attention is strictly mediated by a gain mechanism supports neurophysiological and psychophysical studies showing that attention increases the gain of a signal.
+
+— Ling, Liu & Carrasco, 2009
+---
+A population-coding model of attention's influence on contrast response
+
+The fundamental problem of linking neural response to behavior has been approached from a number of angles. One popular approach has been to predict the behavior of a monkey based on the activity of individual cells, using models such as choice-probability. However, this approach is limited by the heterogeneity of single-unit responses: whereas the expected performance computed from some neurons match behavior well, other neurons fail to predict behavior.
+
+— Pestilli, Ling & Carrasco, 2009
+---
+The model assumes that neurons’ responses are signal-correlated, such that response correlation varies as a function of tuning similarity. Thus, we represent this pooling as the product of each neuron’s tuning function, weighted by its natural log, which in this case is the optimal weighting function. We assume that observers make a comparison of the probability that the response could have arisen from the two stimulus alternatives, which we can represent as a likelihood ratio.
+
+— Pestilli, Ling & Carrasco, 2009
+---
+The third column explains the parameters of the contrast-response function. The fixed parameter values are based on previous neurophysiological findings. Endogenous attention psychometric functions, data and model predictions from Ling & Carrasco. Black lines and squares represent the neutral-attention condition, red lines and triangles represent the endogenous attention condition.
+
+— Pestilli, Ling & Carrasco, 2009
+---
+For the present results we used parameters based on those found in V1. Models were fit to the accuracy data using non-linear regression, and then transformed to d . Note that although the value of the parameters changes the population of interest and the raw quantitative output of the model, their choice would not have any qualitative influence on potential differential attentional effects on the pCRF.
+
+— Pestilli, Ling & Carrasco, 2009
+---
+Discussion We implemented a population-coding model based on Poisson dynamics, which predicts changes in the contrast-response properties of a neural population given psychophysical performance. We assumed the tuning bandwidth and the correlation parameter values reported for V1 data. With these few biologically-plausible assumptions, the model properly describes human psychophysical performance and estimates changes in contrast response in a neural population with only two free parameters: threshold and asymptote of the contrast-response function.
+
+— Pestilli, Ling & Carrasco, 2009
+---
+Psychometric functions, data and model predictions from Ling & Carrasco. Black lines and squares represent the neutral-attention condition, red lines and triangles represent the exogenous attention condition. The best model for exogenous attention is response gain; the effect of attention on the pCRF increases with contrast (b) and the difference in population response is highest at high contrast (c).
+
+— Pestilli, Ling & Carrasco, 2009
+---
+The best model for endogenous attention is contrast gain; attention shifts the pCRF horizontally towards lower contrast. Shaded areas in (b) show model parameters’ (C50 and Rmax) variability obtained by fitting the model to each one of the bootstrapped samples within the 95% C.I. in (a). A high-contrast stimulus evokes high amounts of local background input, which wash out the influence of the distal attention-modulated background input.
+
+— Pestilli, Ling & Carrasco, 2009
+---
+Dissociation of neural mechanisms underlying orientation processing in humans
+
+However, much remains unknown about the neural substrates of this basic building block of perception, and what is known primarily stems from animal physiology studies. To probe the neural concomitants of orientation processing in humans, we employed repetitive transcranial magnetic stimulation (rTMS), which can significantly attenuate neuronal spiking activity, hemodynamic responses, and local field potentials within a focused cortical region.
+
+— Ling, Pearson & Blake, 2009
+---
+Nor can the invariant tuning estimates be attributed to a weakening of the effective noise mask contrast by rTMS, because tuning has been shown to be invariant with noise contrast. In each trial, a grating was embedded within one of the two noise patches. Observers reported whether the grating was in the upper or lower region of the noise, and we obtained contrast thresholds based on their performance in this task.
+
+— Ling, Pearson & Blake, 2009
+---
+Some have proposed that the neural underpinnings of this robust perceptual effect involve the interplay between orientation-selective responses within visual cortex. In particular, this class of illusions has been attributed to competitive interactions through local lateral connections in early visual cortex. Does rTMS impact those mechanisms involved in contextual interactions?
+
+— Ling, Pearson & Blake, 2009
+---
+However, under TMS, the magnitude of this illusion weakened. Nor was the tilt repulsion weaker simply because, after rTMS, observers failed to see the stimulus on a fraction of trials. How rTMS specifically might impact these processes remains unknown, although single-cell recording studies using TMS provide tantalizing hints.
+
+— Ling, Pearson & Blake, 2009
+---
+Still, the results of experiment 1 revealed no broadening whatsoever in orientation tuning assessed with a noise-masking procedure. So whatever neural mechanisms govern orientation tuning, those mechanisms are not influenced by reductions in neural activity within early visual cortex, or by reductions in activity within the thalamic inputs to visual cortex.
+
+— Ling, Pearson & Blake, 2009
+---
+The fidelity with which sensory signals are encoded is partially determined by the bandwidth of neural selectivity, with some models predicting that the broader the tuning, the less precise the perceptual representation. Some have proposed that perceptual performance can be affected by top-down feedback signals that dynamically alter sensory tuning.
+
+— Ling, Pearson & Blake, 2009
+---
+Throughout the experiment, observers fixated on a dot in the center of the display. From trial-to-trial, the test Gabor location alternated predictably between the left and right side of fixation, allowing us to simultaneously measure the tilt illusion at the TMS location and the no-TMS location in one block.
+
+— Ling, Pearson & Blake, 2009
+---
+Suppression during binocular rivalry broadens orientation tuning
+
+One way a noisy representation would manifest itself is through shallow psychometric functions, as the slope of a psychometric function reveals the precision with which an observer makes a perceptual judgment. Stimuli were generated on a G4 Power Macintosh running MATLAB and the Psychophysics Toolbox. Observers viewed the display in a darkened room on a gamma-corrected CRT (21-in.
+
+— Ling & Blake, 2009
+---
+The filter was smoothed in the Fourier domain to reduce Gibbs ringing artifacts that can arise from the presence of sharp boundaries in the Fourier representation of the stimulus. Two competing stimuli were viewed dichoptically: a bull’s-eye and a stimulus consisting of bandpass-filtered noise. To quantify this difference, we fit the psychometric functions with a cumulative Gaussian function from which we derived estimates of the slope (s) of those functions; greater values of s indicate shallower slopes.
+
+— Ling & Blake, 2009
+---
+The bar graph (b) presents estimates of the slopes of the psychometric functions for all 4 observers. Shallower slopes (greater values of s) imply a noisier representation of the probe orientation. The slope of a psychometric function presumably reflects the precision of the sensory representation of a stimulus.
+
+— Ling & Blake, 2009
+---
+With noise masking, the more similar the features of a noise mask are to an embedded target stimulus, the greater the loss in sensitivity for detecting the target. In Experiment 2, our target stimulus was a vertically oriented Gabor patch, which was embedded in noise that varied in orientation content, ranging from the same orientation as the target to the orthogonal orientation.
+
+— Ling & Blake, 2009
+---
+Results As is typically observed with noise masking, contrast thresholds were highest for noise that was most similar in orientation content to the probe (01), tapering off as the difference in orientation between the probe and noise increased. To obtain perceptual tuning functions, we used an orientation-bandpass noise-masking procedure (a) in which the noise patch and Gabor probe ranged from being identical in orientation (01) to being orthogonal in orientation (901).
+
+— Ling & Blake, 2009
+---
+The noisemasking paradigm was used to measure orientation tuning curves for conditions in which the noise contrast was that of the original experiment (15%) and in which the noise contrast was halved (7.5%). If the contrast of the noise influenced tuning, one would expect tuning to be broadened in the latter condition.
+
+— Ling & Blake, 2009
+---
+These findings may be related to ours, as some aspects of dichoptic masking are shared with rivalry. One potential source could be a broadened tuning of individual detectors in cortical areas such as V1. Thus, it is possible that feedback from cortical areas to the LGN causes a change in the spatial arrangement of the thalamocortical inputs, broadening tuning at the individual neural level.
+
+— Ling & Blake, 2009
+---
+Detecting changes in invisible patterns during binocular rivalry
+
+In a second experiment, we found a similar pattern of results for contrast change detection in complex images of faces as well. Introduction The phenomenon of binocular rivalry implies that the brain is intolerant of visual conflict. That simple question motivated the experiments described in this paper, where we employed methods very similar to those used in a previous study by Watanabe et al..
+
+— Ling, Hubert-Wallander & Blake, 2010
+---
+Because we were interested in comparing detectability of decrements to that of increments, we did not use the standard contrast ‘‘pulse” procedure whereby an ‘‘increment” (or a ‘‘decrement”) appears briefly before a return to the original baseline contrast. With this procedure an ‘‘increment” actually consists of an increment and a decrement (or vice versa for a ‘‘decrement”).
+
+— Ling, Hubert-Wallander & Blake, 2010
+---
+Schematic of stimulus conditions and trial sequence in Experiment 1. On the left is a condition where the probe was an increment in the contrast of the upper part of the horizontal grating. On the right is a condition where the probe was a decrement in the contrast of the upper part of the horizontal grating.
+
+— Ling, Hubert-Wallander & Blake, 2010
+---
+See Appendix A for equations. (a) The top panel depicts a response gain change in the CRF. The blue portion indicates the expansive region of the CRF, where sensitivity is higher for contrast increments. This behavior predicts the TvC curves depicted in the bottom panel. (b) Contrast gain shifts the CRF to the right, such that higher contrast are needed to achieve a given level of neural activity.
+
+— Ling, Hubert-Wallander & Blake, 2010
+---
+According to some, the locus of those neural events is determined by the complexity of the rival stimuli. For example, rival gratings might tap visual processes earlier in the hierarchy than those tapped by more ‘‘meaningful” objects such as houses and faces. There is also evidence that CRFs change as one ascends the visual hierarchy, in a way that promotes contrast invariance at higher stages of visual processing.
+
+— Ling, Hubert-Wallander & Blake, 2010
+---
+Observers performed a 2AFC task, reporting in which side of the face image the change occurred. To avoid sharp discontinuities in contrast, the boundary between the pedestal and the side of the face that changed contrast was smoothed with a sigmoidal ramp. These pedestal contrasts have previously been shown to fall to the right of the dipper function for TvC curves measured with natural images. 3.2.
+
+— Ling, Hubert-Wallander & Blake, 2010
+---
+In our second experiment, we measured increment thresholds and decrement thresholds, because we were explicitly interested in comparing those thresholds to those measured with gratings. These results were interpreted as the product of steeper CRFs along the visual hierarchy, which yield smaller contrast threshold elevation with higher-level neural populations.
+
+— Ling, Hubert-Wallander & Blake, 2010
+---
+Normalization regulates competition for visual awareness
+
+Is this normalization framework a general property of visual competition? In some instances, the visual system struggles to reconcile competing sensory information, a compelling example being when dissimilar images are presented to the two eyes. In this case, visual awareness alternates between the two images, creating the phenomenon known as binocular rivalry.
+
+— Ling & Blake, 2012
+---
+However, the mechanisms subserving these interactions between attention and rivalry remain unknown. Here, we develop and test the idea that attention and rivalry reconcile competing visual information via a common framework, one in which modulation of awareness through rivalry interacts with attention. We propose a computation model for visual competition, whereby modulation of competing neural signals relies on interactions between normalization and attention: gain modulation depends on the size of the competitor stimulus and the attentional state.
+
+— Ling & Blake, 2012
+---
+Moreover, standard models of normalization, when applied to binocular representation, only predict a pure contrast gain shift. What is the source of this additional modulatory field component in rivalry? When the competing stimulus was the same size as the probe, we found both a reduction in the asymptote, or response gain, as well as a shift in the probe’s psychometric function, or contrast gain.
+
+— Ling & Blake, 2012
+---
+We can model the condition where the probe was viewed in the absence of any competitor in the other eye by simply setting the contrast of the other eye’s stimulus to zero ðCS = 1Þ. We modeled the response to the probe stimulus assuming that attention plays a critical role in visual awareness.
+
+— Ling & Blake, 2012
+---
+This could come about simply because the attentional field size is Gaussian-like in shape, and therefore has a stronger effect in the center region than it does on the outer region. Indeed, spatial attention can be directed to a specific region of an object, even when there is no visual boundary present to ‘‘halt’’ the spread of attention across the object, as was the case in our experiment.
+
+— Ling & Blake, 2012
+---
+To test afterimage strength, we implemented a psychophysical paradigm that quantitatively indexes the strength of negative afterimages. The nuller stimulus always had the same spatial phase as the inducer and, therefore, the opposite spatial phase of any negative afterimage caused by the inducer. Example Trial Sequence in Experiment 2 A phase-reversing noise stimulus in one eye (Competitor; 10 Hz) was pitted against a sinusoidal grating in the other eye (Inducer).
+
+— Ling & Blake, 2012
+---
+Observers’ heads were stabilized with a chin and forehead rest, 96 cm from the display. The display was viewed through a mirror stereoscope that presented the left half of the display exclusively to the left eye and the right half of the display exclusively to the right eye.
+
+— Ling & Blake, 2012
+---
+Perceptual learning selectively refines orientation representations in early visual cortex
+
+Using fMRI in conjunction with a novel signal detection-based analysis, we show that extensive practice selectively enhances the neural representation of trained orientations in the human visual cortex. Twelve observers practiced discriminating small changes in the orientation of a laterally presented grating over 20 or more daily 1 h training sessions.
+
+— Jehee, Ling, Swisher, van Bergen & Tong, 2012
+---
+In the present study, we used fMRI to determine whether orientation-selective responses in early human visual areas might be enhanced by extensive training on an orientation discrimination task. We were also interested in investigating the potential role of attention in perceptual learning. Observers practiced discriminating small changes in the orientation of a peripherally presented grating over a series of 20 or more training sessions, and underwent fMRI scanning before and shortly after this training regimen.
+
+— Jehee, Ling, Swisher, van Bergen & Tong, 2012
+---
+The magnitude of orientation change on each trial was determined by separate adaptive staircases for each base orientation and location. The trial structure was otherwise identical to that of the training sessions. Trial structure and stimuli were as in the pretraining and posttraining behavioral sessions, except that gratings were displayed in both locations simultaneously, allowing us to compare training-related changes in BOLD activity for attended versus unattended gratings.
+
+— Jehee, Ling, Swisher, van Bergen & Tong, 2012
+---
+Mean thresholds for discriminating changes about the trained base orientation at the trained visual field location decreased substantially over training sessions. The benefits of training on a particular stimulus did not transfer to untrained stimuli. We defined learning modulation index (LMI) measures so as to be sensitive to relative changes in activity or performance between orientations, independent of nonspecific changes in performance across scanning sessions.
+
+— Jehee, Ling, Swisher, van Bergen & Tong, 2012
+---
+However, this increase was not specific to the trained fixation instructing observers to perform the discrimination orientation at the trained visual-field location. Much like the task on only one location at a time. Relatively subtle changes in neuronal tunstimuli indicated no reliable changes in early visual areas due to ing and response variability have been reported in single-unit training.
+
+— Jehee, Ling, Swisher, van Bergen & Tong, 2012
+---
+A single fMRI voxel indirectly measures activity from a large population of neurons, but because these neurons share noise correlations, pooling over many cells is less effective at improving signal fidelity. If perceptual learning were to reduce the degree of correlated noise at the trained orientation, this could potentially reduce the variability of fMRI responses at the voxel level.
+
+— Jehee, Ling, Swisher, van Bergen & Tong, 2012
+---
+We found no such increase in gross BOLD amplitude for the trained orientation at the trained location when compared with untrained conditions, suggesting that higher levels of effort due to training cannot explain our results. An interesting aspect of our findings was the enhancement of orientation-selective activity patterns that we found specifically for the trained orientation, despite the fact that overall BOLD amplitudes were no greater for stimuli presented at the trained orientation.
+
+— Jehee, Ling, Swisher, van Bergen & Tong, 2012
+---
+How attention extracts objects from noise
+
+Thus, an amplification mechanism can enhance performance when external noise falls to low or negligible levels, whereas a noise-filtering mechanism can only enhance performance when the relevant signal to be processed is embedded in substantial external noise. Noise-filtering and amplification mechanisms can be assessed behaviorally by measuring whether attention enhances an observer’s ability to perceive a stimulus in the presence of varying levels of external noise.
+
+— Pratte, Ling, Swisher & Tong, 2013
+---
+Here, we focused on how the effects of amplification and noise filtering change across the visual hierarchy to gain insight into the stages at which these processes likely emerge. The stimuli were generated using Matlab and the Psychophysics Toolbox. Stimuli were displayed on a rear-projection screen using a luminance-calibrated Eiki LC-X60 LCD projector with a Navitar zoom lens.
+
+— Pratte, Ling, Swisher & Tong, 2013
+---
+Specifically, a four-class SVM was trained on blocks from all but one run and used to predict the object category of blocks in the left-out test run. Classification accuracy was obtained by averaging performance accuracy across all test runs. Accuracy from the four-choice classifier was converted to d= units so that the formal perceptual template model (presented below) could be applied.
+
+— Pratte, Ling, Swisher & Tong, 2013
+---
+Only at the highest level of noise did we observe impaired processing of object information in these high-level areas. The weaker effects of noise in higher-level visual areas is consistent with their sensitivity to complex object properties, which would allow for integration of visual information over larger portions of the visual field.
+
+— Pratte, Ling, Swisher & Tong, 2013
+---
+This model provides an estimate of amplification and noise filtering parameters to account for the effects of attention on discrimination performance across a range of noise levels. Classification accuracy in each visual area plotted as a function of external noise level for attended and unattended conditions. Curves indicate PTM fits to the fMRI classification data, obtained by generating predictions for each participant and averaging over participants.
+
+— Pratte, Ling, Swisher & Tong, 2013
+---
+In contrast, early visual areas V1 and V2 exhibited improved processing with attention only when objects were presented in high levels of external visual noise. The noise dependency of these attentional effects in V1/V2 was all the more striking given that the mean BOLD response was similarly boosted by attention, regardless of noise level.
+
+— Pratte, Ling, Swisher & Tong, 2013
+---
+It is therefore important to consider how our pattern classification results compare with previous studies that have investigated the effects of attention and noise on mean BOLD activity. For example, a recent fMRI study found that attending to a lowcontrast grating presented in high-contrast noise reduced mean BOLD responses in V1.
+
+— Pratte, Ling, Swisher & Tong, 2013
+---
+A review of the mechanisms by which attentional feedback shapes visual selectivity
+
+Because the selective properties of vision are relatively well understood, we can define the handful of ways these response properties can be augmented by attentional feedback. Consequently, the number of potential mechanisms at play with attentional modulation becomes constrained to a much smaller subset of biologically plausible mechanisms.
+
+— Ling, Jehee & Pestilli, 2014
+---
+Fully characterizing the selective properties of neurons throughout the brain, however, is a daunting task for neuroscientists because selectivity is incredibly multidimensional, involving complex combinations of inputs, particularly in higher-order processing stages within the brain. That being said, quite a bit is known about the selective properties within early visual cortex, where the inputs are more easily quantified as lower-order properties of the visual input.
+
+— Ling, Jehee & Pestilli, 2014
+---
+Compare the center of the hypothetical neurons (dashed lines) in a and b. Compare the width of the hypothetical neurons in a and c. Bottom panel sharpened orientation tuning at the detector level gives rise to a more sharply tuned population response with attention. Assuming no increase in response variability, such sharpened population responses would yield a higher-fidelity stimulus representation.
+
+— Ling, Jehee & Pestilli, 2014
+---
+Thus, when directing pure spatial attention, one has no prior knowledge of what features could be useful to recalibrate selectivity around, which is likely the reason why changes in feature selectivity simply do not occur with spatial attention. Now consider the information available to someone when deploying feature-based attention.
+
+— Ling, Jehee & Pestilli, 2014
+---
+One possibility is to consider the amount of orientation information carried by either network, when implemented computationally. For example, computational modeling has shown that sharpening selectivity through lateral connections has the potential to substantially increase correlated activity in a neural network, resulting in a severe loss of orientation information.
+
+— Ling, Jehee & Pestilli, 2014
+---
+Decoding accuracy quantifies how well a given feature can be extracted from brain activity patterns, and depends on a combination of the sharpness of tuning and the amount of noise in the population activity patterns. In addition, this enhancement of feature-selective responses has been found to occur non-selectively across space, which is consistent with physiological studies showing effects of feature-based attention spreading across the visual field.
+
+— Ling, Jehee & Pestilli, 2014
+---
+First, attentional feedback seems capable of altering some aspects of selectivity, but not all. Quite reasonably, the type of changes in selectivity seems to depend on the type of attention being deployed: spatial attention refines selectivity in space, and featurebased attention refines selectivity around the attended feature dimension.
+
+— Ling, Jehee & Pestilli, 2014
+---
+Attention alters orientation processing in the human lateral geniculate nucleus
+
+What role does the human lateral geniculate nucleus (LGN) have in visual perception? Most models of vision treat the LGN as a passive relay station to primary visual cortex (V1)1,2, characterized by simple circular receptive fields. However, a growing body of neurophysiological evidence suggests that some neurons in the LGN possess receptive fields with elongated aspect ratios, a property that could support subcortical orientation-selective processing.
+
+— Ling, Pratte & Tong, 2015
+---
+The letter discrimination task involved reporting whenever a ‘J’ or ‘K’ appeared in the letter sequence. This central letter task is cognitively demanding, and effectively withdraws attention from the visual periphery. Next, we asked whether the top-down effects of attentional feedback might influence orientation-selective responses in the LGN.
+
+— Ling, Pratte & Tong, 2015
+---
+Stimuli were composed of linear sinusoidal gratings summed with orientation bandpass-filtered noise. Oblique and cardinal Oblique Cardinal LGN V1 Oblique Cardinal orientation pairs were tested on different scan sessions. Although attentional modulation was comparable for cardinal and oblique orientations in area V1, attention selectively modulated responses to oblique orientations in the LGN.
+
+— Ling, Pratte & Tong, 2015
+---
+The stimuli were generated using Matlab and the Psychophysics Toolbox, and were displayed on a rear-projection screen using a gamma­corrected Eiki LC-X60 LCD projector with a Navitar zoom lens, which ­participants viewed through a front surface mirror. To minimize head motion, participants used a customized bite bar and padding.
+
+— Ling, Pratte & Tong, 2015
+---
+Spiral stimuli, however, can mitigate this radial bias, although other coarsescale biases may be present. Each fMRI run included an equal number of stimulus blocks for each spiral pitch, presented in a randomly generated order. To assess the relationship between orientation preference and topography within the LGN and V1, we conducted a separate experiment to explicitly test for radial orientation biases in the LGN.
+
+— Ling, Pratte & Tong, 2015
+---
+For each run, the raw MRI time series for every voxel was converted to units of percent signal change by dividing each voxel by its mean intensity across that run. To functionally localize ROIs, the localizer time series were fit with a general linear model, which assumed a temporally shifted double-gamma function as a model of the hemodynamic response function.
+
+— Ling, Pratte & Tong, 2015
+---
+Classification results presented for the attention experiment represent performance within the cardinal and oblique orientation pairs. A power analysis revealed that six subjects would be sufficient to detect the predicted decoding and attention effects. Indeed, this sample size is consistent with previous fMRI decoding studies. In the attention experiment, the block design used for classification did not have any blank fixation periods between blocks (to maximize the number of samples for classification).
+
+— Ling, Pratte & Tong, 2015
+---
+Dual mechanisms governing reward-driven perceptual learning
+
+Based on these findings, we propose dual underlying mechanisms that give rise to perceptual learning: one mechanism that operates ‘automatically’ and is tied directly to reward signals, and another mechanism that involves more ‘top-down’, goal-directed computations. Introduction Perceptual learning is the process by which sensory systems in humans or animals improve their ability to perform a perceptual task, often after extensive experience with a particular stimulus.
+
+— Kim, Ling & Watanabe, 2015
+---
+The strength of the 5% coherent motion was so weak that subjects were not able to discriminate or detect the coherent motion direction above chance, either at the pre-test or the post-test. Nevertheless, the result of the post-test revealed that repeated exposure improved sensitivity for the 10% coherent motion in the exposed direction.
+
+— Kim, Ling & Watanabe, 2015
+---
+However, not all behaviors necessarily tap into these high-level processes. For instance, reward-driven perceptual learning has also been shown to occur in the absence of any task, as well as outside of an individual’s awareness. Interestingly, this suggests that reward signals can gate the emergence of learning, untainted by other higher-level cognitive processes.
+
+— Kim, Ling & Watanabe, 2015
+---
+The lion’s share of perceptual learning studies employ a training procedure by which observers perform a task that is the same or similar to evaluating the amount of learning. In order to truly understand how rewards gate perceptual learning, one should empirically disentangle rewards process from other cognitive processes.
+
+— Kim, Ling & Watanabe, 2015
+---
+In contrast to the classical conditioning variant of the experiment, here subjects performed a ‘go/no-go task’ in response to the orientation stimuli during a training regime. Results from the classical conditioning variant of perceptual learning showed that learning occurred for both the positive-contingency orientation stimulus as well as the zero-contingency orientation stimulus, but no significant change was found for the negativecontingency orientation stimulus.
+
+— Kim, Ling & Watanabe, 2015
+---
+In that study, connections between sensory neurons and the goal-directed decision process that interprets the sensory information were first modified by reward driven reinforcement signals. Subsequently, that same mechanism acted to further refine these connections to more strongly weight inputs from the most relevant sensory neurons, thereby improving perceptual sensitivity.
+
+— Kim, Ling & Watanabe, 2015
+---
+Were that the case, then one would expect to observe positive learning, negative learning, or no learning in accordance with the contingency between the predicted signal and the reward. Perceptual learning appears to be governed by both classical and operant conditions principles, depending on the situation.
+
+— Kim, Ling & Watanabe, 2015
+---
+The occipital face area is causally involved in facial viewpoint perception
+
+This interaction, caused by ipsilateral rTMS, provides support for models emphasizing the role of interhemispheric crosstalk in the formation of viewpoint-invariant face perception. Significance Statement Faces are among the most salient objects we encounter during our everyday activities. Moreover, we are remarkably adept at identifying people at a glance, despite the diversity of viewpoints during our social encounters.
+
+— Kietzmann, Poltoratski, König, Blake, Tong & Ling, 2015
+---
+Despite our increasing understanding of the selectivity in distinct nodes of this network, it remains unclear exactly how interactions in the network support invariant facial recognition. B, The symmetry judgment task required participants to report which of two pairs of faces were shown from mirror-symmetric viewpoints. The angle judgment task required reporting the pair with the larger difference in viewpoint.
+
+— Kietzmann, Poltoratski, König, Blake, Tong & Ling, 2015
+---
+To test for causal contributions, we used functional magnetic resonance imaging (fMRI) to individually localize the right OFA in human participants and subsequently disrupted processing in this region by administering slow repetitive transcranial magnetic stimulation (rTMS). Immediately after stimulation, participants were asked to perform perceptual judgments about facial viewpoints.
+
+— Kietzmann, Poltoratski, König, Blake, Tong & Ling, 2015
+---
+Experimental stimuli The stimulus set was created using the face-modeling software FaceGen (Singular Inversions). It included two female and two male individuals depicted from left profile to right profile across 180 viewpoints, each separated by 1° of rotation in the depth plane. Each block consisted of a stimulation period, followed by a behavioral test.
+
+— Kietzmann, Poltoratski, König, Blake, Tong & Ling, 2015
+---
+Stimuli were generated using MATLAB (MathWorks) and the Psychophysics Toolbox 3. In Experiment 1, all stimuli were presented in the left visual field, contralateral to the side of TMS stimulation. The distance between the central fixation dot and the nearest edge of the stimulus was 1.5° visual angle.
+
+— Kietzmann, Poltoratski, König, Blake, Tong & Ling, 2015
+---
+Results In Experiment 1, we sequentially presented pairs of faces in the left visual field, contralateral to the right hemisphere receiving rTMS. This allowed us to test whether rTMS stimulation of OFA impairs viewpoint processing and to verify that it causally contributes to both angle and C D symmetry judgments.
+
+— Kietzmann, Poltoratski, König, Blake, Tong & Ling, 2015
+---
+Shown are the average fixation positions, recorded during the presentation of the larger for participants in the ipsilateral ex- experimental stimuli, for both visual fields and tasks. Gray dots show single trial data; red dots and orange dots indicate average periment than for those in the contralat- positions for individual TMS and control participants, respectively.
+
+— Kietzmann, Poltoratski, König, Blake, Tong & Ling, 2015
+---
+Perceptual learning increases orientation sampling efficiency
+
+In particular, while stimulus sampling was restricted to the parafoveal, inner portion of the stimulus before training, we observed an outward spread of sampling after training. These results demonstrate that the benefits of perceptual learning may arise, in part, from a strategic increase in the efficiency with which the observer samples information from a visual stimulus.
+
+— Moerel, Ling & Jehee, 2016
+---
+A chin rest was used to stabilize the participants’ heads and prevent motion. The stimuli were created using the Psychophysics Toolbox (PTB3) extensions of Matlab software. The Gabor patches were positioned in an annulus around fixation. Each individual Gabor element consisted of a 4 cycles per degree sinusoidal grating, windowed by a circular Gaussian with a full width at half the maximum height of 0.58 of visual angle.
+
+— Moerel, Ling & Jehee, 2016
+---
+Both the pre- and posttraining thresholding stages consisted of three sessions, and at least 10 training sessions were performed. All sessions were planned on consecutive days, and at approximately the same time each day. The order of these two base orientations was counterbalanced over blocks, so that one block (i.e., staircase) consisted of a single base orientation.
+
+— Moerel, Ling & Jehee, 2016
+---
+In order to obtain these JNDs, a cumulative Gaussian psychometric function was fit to the behavioral data, using a maximum likelihood criterion. The standard deviation of this fitted psychometric function served as the JND. Decision templates To measure decision templates, we used a variant of the classification image method.
+
+— Moerel, Ling & Jehee, 2016
+---
+This randomization procedure was performed for the trained and untrained orientation separately. To quantify the effects of training, we obtained discrimination thresholds for the trained as well as an orthogonal, untrained orientation, both before and after the training sessions. Here, we examine the hypothesis that training-based benefits might arise, in part, due to increased spatial efficiency with which the observer samples from the stimulus in order to make a decision.
+
+— Moerel, Ling & Jehee, 2016
+---
+Discussion Previous studies have shown that the visual system is limited in terms of processing efficiency, making it plausible that training would target this efficiency. Training-based improvements in decision templates. (A) Decision templates for both the trained and untrained orientation, pre- and posttraining. This suggests that instead of forming a complete representation of their surroundings, observers tend to select only certain parts of the visual scene for further processing.
+
+— Moerel, Ling & Jehee, 2016
+---
+Perceptual learning is generally assumed to be orientation specific, but not all studies have found orientation specificity of training. The reverse hierarchy theory of perceptual learning could potentially provide an explanation for these inconsistent findings. According to this theory, learning is a top-down process starting at high-level visual areas that perform global processing.
+
+— Moerel, Ling & Jehee, 2016
+---
+Elevated arousal levels enhance contrast perception
+
+Using a reward-driven paradigm to manipulate arousal state, we discovered that elevated arousal state substantially enhances visual sensitivity, incurring a multiplicative modulation of contrast response. Contrast defines vision, determining whether objects appear visible or invisible to us, and these results indicate that one of the consequences of decreased arousal state is an impaired ability to visually process our environment.
+
+— Kim, Lokey & Ling, 2017
+---
+Some theorize that the slope of a response profile becomes steeper with arousal level, which would increase discriminability straddling a certain range of intensities. In this study, we employed psychophysical measures of contrast sensitivity to evaluate these competing hypotheses, examining the role that arousal level plays in altering contrast sensitivity in humans.
+
+— Kim, Lokey & Ling, 2017
+---
+To experimentally manipulate arousal, we adapteda liquid reward-delivery paradigm commonly used in incentivized learning tasks. Such rewards have previously been shown to have both incentivizing and arousing properties. In our experiments, unlike most previous applications, liquid delivery was not task contingent, providing an incidental manipulation of arousal without operating as an incentive.
+
+— Kim, Lokey & Ling, 2017
+---
+Water was delivered using a ValveLink 8.2 Liquid Delivery System (AutoMate Scientific, Berkeley, CA), which controlled the precise delivery of water to the participant, through an FDA-approved sterilized tube that extended into the participant’s mouth. This type of manipulation has been shown to effectively alter arousal, increasing pupil diameter as a function of reward value.
+
+— Kim, Lokey & Ling, 2017
+---
+While other cognitive factors such as attention have been suggested to influence pupil diameter as well, in this study spatial and feature-based attention was held constant, and thus any observed effects are attributed to the specific arousal manipulation. To fully capture each participant’s dynamic range, we titrated the set of contrasts tested per individual prior to testing (for details, see Methods).
+
+— Kim, Lokey & Ling, 2017
+---
+Arousal level did not have a significant impact on the semisaturation constant (C50; C) or the slope (n; D). Taken together, these findings suggest that arousal alters the gain of early visual perception strictly by multiplicatively boosting overall responsivity to stimuli. Visual stimuli were identical to those of Experiment 1, as was the procedure; contrast psychometric functions were assessed for two groups—one deprived and one nondeprived—but here participants were not given liquid rewards during the psychophysical task.
+
+— Kim, Lokey & Ling, 2017
+---
+In addition, our stimuli were intentionally chosen to have a sufficiently low spatial frequency (1 c/8) that discriminability remained unaffected by changes in pupil size alone. Thus, the effects on visual sensitivity we observe here are likely to have emerged purely from reward-driven arousal, rather than changes in pupil diameter alone.
+
+— Kim, Lokey & Ling, 2017
+---
+Characterizing the effects of feature salience and top-down attention in the early visual system
+
+NEW & NOTEWORTHY While spatial attention allows for specific, goal-driven enhancement of stimuli, salient items outside of the current focus of attention must also be prioritized. We used 7T fMRI to compare salience and spatial attentional enhancement along the early visual hierarchy. Our ability to navigate the dynamic visual environment critically depends on this interplay of top-down guidance of spatial attention and bottom-up processing of visually salient information.
+
+— Poltoratski, Ling, McCormack & Tong, 2017
+---
+In each block, all gratings except for one appeared with a common orientation, either vertical or horizontal; the other, salient, grating had an orthogonal orientation. In each experimental block, the participant was shown a cue at fixation and instructed to covertly attend to one of the target gratings while keeping the eyes focused on the central fixation point.
+
+— Poltoratski, Ling, McCormack & Tong, 2017
+---
+These behavioral results suggest that participants were able attend selectively to the nonsalient grating location when it was the target and were not distracted by the presence of the salient grating. fMRI data acquisition. The functional scans employed single-shot gradient-echo echo planar imaging to measure blood oxygen level dependent (BOLD) activity and were aligned approximately parallel to the anterior commissureposterior commissure line to best capture the LGN and occipital pole.
+
+— Poltoratski, Ling, McCormack & Tong, 2017
+---
+We report results from the 100 most functionally selective voxels as defined by the t-statistic map in each lateralized ROI in early visual areas. Because the LGN cannot be localized anatomically from T1- or T2-weighted images, we cannot be fully sure that our ROIs do not include other portions of the thalamus.
+
+— Poltoratski, Ling, McCormack & Tong, 2017
+---
+Bottom, the same data averaged across the block, offset to account for hemodynamic lag, and normalized by subtracting the mean response of the 2 TRs immediately preceding the block. Error bars on block averages depict SE in the mean BOLD response across subjects. In contrast, we found that the effect of salience was evident only in the visual cortex.
+
+— Poltoratski, Ling, McCormack & Tong, 2017
+---
+In this experiment, one Gabor grating drifted in a direction opposite to that of all other gratings in the display and was deemed salient. Moreover, the effect of attention appeared highly consistent in both LGN and visual cortex, with every participant showing attentional modulations in the predicted direction.
+
+— Poltoratski, Ling, McCormack & Tong, 2017
+---
+Consistent with this view, we found that the effects of salience did not lead to significant interactions with the effects of attention in any of our regions of interest. Mean BOLD amplitudes in experiment 2, in which salience was defined by the direction of drifting motion of Gabor patches.
+
+— Poltoratski, Ling, McCormack & Tong, 2017
+---
+Attentional modulation interacts with orientation anisotropies in contrast perception
+
+Results revealed a robust oblique effect, whereby asymptotic performance for oblique orientations was substantially lower than for cardinal orientations, which we interpret as the result of multiplicative attenuation of contrast responses for oblique orientations. Next, we assessed how orientation anisotropies interact with attention by measuring psychometric functions for orientations under low or high attentional load.
+
+— Bloem & Ling, 2017
+---
+Specifically, within the LGN oblique orientations yielded larger attentional effects than cardinal orientations—a pattern that was absent in primary visual cortex. This is consistent with electrophysiological evidence illustrating that neurons within this subcortical region are predominantly tuned for cardinal orientations. Here, in a second experiment we explore whether the imbalance of attentional effects within the LGN might have an impact on behavior.
+
+— Bloem & Ling, 2017
+---
+An auditory tone was played when the observer correctly indicated whether the grating was tilted (counter-) clockwise. As a reference for the orientation judgment, a small interrupted white line oriented at 458 was always presented outside the grating’s visual-field position. Once the orientation threshold was established, we proceeded to the main experiment, in which this threshold was used as a fixed offset for all experimental conditions.
+
+— Bloem & Ling, 2017
+---
+Average parameter estimates of Experiment 1. (A) Estimates for the Rmax parameter for both cardinal (red) and oblique (blue) orientations. This parameter reflects the multiplicative attenuation of the response; cardinal orientations saturate at higher behavioral performance compared to oblique orientations. (B) Estimates for the C50 parameter for both cardinal and oblique orientations.
+
+— Bloem & Ling, 2017
+---
+Observers based their decision of the tilt direction on obliquely oriented reference gratings presented before and after the appearance of the target, resulting in orientation thresholds which were larger compared to Experiment 1. In the high-attentionalload condition, one of two targets letters (j or k) would appear at the same time as the target grating, while in the low-attentional-load condition no target letter appeared in the letter stream at fixation.
+
+— Bloem & Ling, 2017
+---
+Although our results suggest that attentional load seems to operate through a response gain mechanism, it might be that the contribution of a contrast gain mechanism is underestimated. Psychometric functions for the highattentional-load oblique-orientation condition, due to the sheer magnitude of the oblique effect, were close to floor performance, making the estimation of the semisaturation point less reliable.
+
+— Bloem & Ling, 2017
+---
+These subcortical orientation biases could significantly contribute to the overrepresentation of neurons tuned to cardinal orientations and the sharpening of the orientation bandwidth in simple cells in primary visual areas. We found that attention differentially attenuates the psychometric functions for cardinal and oblique orientations: The withdrawal of attention attenuates behavioral performance for obliquely oriented stimuli to a larger extent.
+
+— Bloem & Ling, 2017
+---
+Visual memories bypass normalization
+
+A prevailing theory, the sensory recruitment hypothesis, posits that the retention of visual memories involves maintenance of visual information within visual cortices in the absence of visual input. Indeed, the contents of visual memory appear to share some properties in common with true visual representations. However, it remains unknown whether representations stored within visual memory function like visual representations.
+
+— Bloem, Watanabe, Kibbe & Ling, 2018
+---
+A minimum sample size of 12 was chosen a priori on the basis of sample sizes of comparable studies, and a power calculation illustrated that the current sample size yielded a statistical power greater than 90%. All observers provided written informed consent and were reimbursed for their time.
+
+— Bloem, Watanabe, Kibbe & Ling, 2018
+---
+In the simultaneous condition, we examined the influence of divisive normalization on perceived contrast by introducing a full-contrast surround stimulus (100% Michelson contrast), which was presented simultaneously with the center grating. Observers were instructed that the surrounding stimuli were irrelevant and that they should attend to and remember only the center stimulus’s contrast.
+
+— Bloem, Watanabe, Kibbe & Ling, 2018
+---
+This attenuation in apparent contrast was evident both when the orientation content of the surrounding stimulus matched that of the center (collinear condition), as well as when the surround orientation content did not match (orthogonal condition). However, does a visual memory representation of the actively maintained center contrast also succumb to contrast normalization when a surround stimulus is instead presented during the retention interval?
+
+— Bloem, Watanabe, Kibbe & Ling, 2018
+---
+All observers provided written informed consent and were reimbursed for their time. After a retention interval (3,000 ms), a probe grating was presented at a random initial contrast and spatial phase, which cued observers to match the contrast of the probe to either the center or surround held in memory.
+
+— Bloem, Watanabe, Kibbe & Ling, 2018
+---
+General Discussion Visual memory is essential for human behavior, allowing us to actively retain representations of our visual environment after this information can no longer be sensed directly. Here, we tested whether visual memory representations abide by the same rules as perception, examining whether they succumb to divisive normalization.
+
+— Bloem, Watanabe, Kibbe & Ling, 2018
+---
+Visual memory and attention have long been intertwined, with theories of visual memory often positing that attention is necessary in order to retain items in memory. In our study, we probed stimulus orientation and contrast, two of the most well-understood features in the context of divisive normalization, and found qualitative differences in the representations supporting vision and visual memory.
+
+— Bloem, Watanabe, Kibbe & Ling, 2018
+---
+Visuocortical changes during a freezing-like state in humans
+
+Grating trials were used to examine transient neural responses to relatively low(3 cycles per degrees, cpd) and high- (6 cpd) spatial frequencies. We carried out an independent localizer and retinotopic mapping to allow for quantification of retinotopically specific (i.e., stimulus location-selective) and nonspecific activity within V1, V2, and V3.
+
+— Lojowska, Ling, Roelofs & Hermans, 2018
+---
+Additionally, we removed behavioral outliers, i.e., >3 SD from the mean (maximum of two participants) or tilt offset >20 (which is unlikely to reflect visual sensitivity; maximum of two participants), for all relevant statistical tests. Participants were reimbursed with 40 euros for their participation in both sessions of the study.
+
+— Lojowska, Ling, Roelofs & Hermans, 2018
+---
+Trials with shock presentation were excluded from the analyses. The trial sequence was fully randomized for each participant to ensure that potential carry-over effects between trial types could not result in a systematic bias. Total duration of the second session was about 2 h. Color fixation was followed by an ITI of 2–4 s, during which the fixation color changed to grey.
+
+— Lojowska, Ling, Roelofs & Hermans, 2018
+---
+Baseline-corrected pupil size responses were quantified by subtracting the averaged pupil diameter within a 1 s period prior to trial onset (baseline) from the averaged pupil diameter within a period from 2 to 7 s following trial onset. The task consisted of omission trials and trials with gratings.
+
+— Lojowska, Ling, Roelofs & Hermans, 2018
+---
+After deconvolution, these were multiplied by a psychological component (threat vs. safe omission trial regressor) to obtain a run-specific PPI term, which was subsequently re-convolved with the HRF. These parameter estimates were averaged across retinotopically specific and retinotopically nonspecific voxels within V1, as well as within PAG. The resulting values, which represent participant-specific estimates of threat-related changes in connectivity, were tested for statistical significance across participants using a repeated measures ANOVA for each ROI.
+
+— Lojowska, Ling, Roelofs & Hermans, 2018
+---
+Together, the correlation between threat-related changes in baseline V1 activity and fear bradycardia, and the increase in functional connectivity of the amygdala with both V1 and PAG supports the notion of integrated visual and defensive responses. To this end, we first validated our localizer procedure. As expected, gratings evoked larger BOLD responses in contralateral retinotopically specific voxels compared to the two other ROIs.
+
+— Lojowska, Ling, Roelofs & Hermans, 2018
+---
+A limitation of the current study is that, due to inherent limitations of an MRI environment, it was not possible to measure physical immobility. Such a measure would have allowed for additional validation of the current results for the state of freezing. However, the close association of fear bradycardia and amygdala-PAG coupling with physical immobility in previous work in the context of threat anticipation, in both animals and humans indicates the presence of a similar defensive state.
+
+— Lojowska, Ling, Roelofs & Hermans, 2018
+---
+Dichoptic vision in the absence of attention: neither fusion nor rivalry
+
+It is generally agreed that awareness depends, to some degree, on attention: one tends to be aware of what one is paying attention to. It is intriguing, therefore, that recent work suggests rivalry-induced fluctuations in awareness to necessarily require attention. In particular, when an observer withdraws attention from stimuli that would otherwise cause rivalry, both monocular representations appear to receive equal processing.
+
+— Qian, Ling & Brascamp, 2019
+---
+The aftereffect in this condition indicates which aftereffect direction can be expected if these gratings form a fused representation. The second, ‘sequential’ presentation condition had the two gratings presented the same to both eyes, but in alternation for 2.5 seconds at a time. The aftereffect in this condition shows which aftereffect direction can be expected if these gratings are processed independently.
+
+— Qian, Ling & Brascamp, 2019
+---
+The purpose of these pre-screen sessions was to ensure that each observer’s MAE in the superimposed condition was distinct from straight upwards; that is, distinct from what we expected in the sequential condition. This was critical because those two conditions formed the two reference points to which our condition of interest would be compared to distinguish whether its stimuli behaved like an integrated plaid or as separate components.
+
+— Qian, Ling & Brascamp, 2019
+---
+Error bars based on the arithmetic mean are provided in panel b. (e) MAE direction in Experiment 1b. The error bars denote within-subject standard error following the method of Loftus and Masson. This provides a first piece of evidence against the idea that a dichoptic plaid starts to behave more like a superimposed plaid when attention is withdrawn.
+
+— Qian, Ling & Brascamp, 2019
+---
+The pre-test had each participant perform the superimposed presentation condition with three different speeds, and with our altered test stimulus, intended to elicit a dynamic MAE (see below). The speed that was chosen was the one that yielded the least variance in reported MAE direction across trials. The other grating moved 4 times as fast as the slower one.
+
+— Qian, Ling & Brascamp, 2019
+---
+The procedure of Experiment 2 was the same as that of Experiment 1a. (a) The adapters were presented in the same fashion as the MAE adapters in Experiments 1 and 2. The binocular presentation condition has two gratings presented to two eyes, and the interocular disparity gives rise to perception of an approximately vertical grating that is rotated in depth around its central horizontal axis (i.e. slanted).
+
+— Qian, Ling & Brascamp, 2019
+---
+Our Experiment 1a showed two data patterns that are not central to our question but that warrant discussion. First, in the dichoptic adaptation condition, the MAE angle deviated away from vertical more in the attended condition than in the unattended condition, which might be because inattention can abolish binocular rivalry.
+
+— Qian, Ling & Brascamp, 2019
+---
+Normalization governs attentional modulation within human visual cortex
+
+This computation crucially supports a number of functions, including regulating the dynamic range of neural responses. Models of divisive normalization have long served as cornerstone principles for computational accounts of early vision, and generalize to a variety of other sensory modalities and cognitive processes. Interestingly, normalization is also believed to be modulated by contextual influences, whereby visual features that are similar tend to normalize each other more than those that are dissimilar.
+
+— Bloem & Ling, 2019
+---
+We approach this problem by first devising an efficacious, voxel-by-voxel population measure of the feature-tuned aspects of normalization within early visual cortex, during passive viewing. We demonstrate potent tuned normalization within human visual cortex: superimposed stimuli sharing the same features are more strongly normalized than stimuli that differ in their features.
+
+— Bloem & Ling, 2019
+---
+The model output then underwent divisive normalization, effectively acting as a contrast gain control operator. Error bars denote ± 1 S.E.M. b Energy detector model. The quadrature-phase pairs were squared, summed, square-rooted, and normalized to 1, to generate a complex-cell response at the eight orientation channels for each image, see Methods.
+
+— Bloem & Ling, 2019
+---
+Note that the targets could appear on either side of fixation, and only the cue at fixation would indicate where to attend. This experimental design allowed us to simultaneously measure BOLD responses for either configuration when attention was directed toward or away from the stimulus. First, we assessed whether stimuli that share feature information (collinear configuration) yield stronger tuned normalization, compared with stimuli with dissimilar features (orthogonal configuration), when attention was directed to the opposite visual field.
+
+— Bloem & Ling, 2019
+---
+Our results square with a normalization-based model of attention, which posits that attentional modulation arises through interactions with divisive normalization. This model is the prevailing theory, to date, by which attention is believed to act upon neural responses. While previous work provided support for this model, our results extend the notion that normalization-driven properties of attention are feature selective.
+
+— Bloem & Ling, 2019
+---
+A power analysis indicated that six subjects would be sufficient to detect the predicted attention effects. Indeed, this sample size is consistent with previous fMRI attention and vision studies. Participants viewed the display through a front surface mirror. Participants were placed comfortably in the scanner with their heads fixed, using padding to minimize head motion.
+
+— Bloem & Ling, 2019
+---
+Data for the first two experiments were collected in a single scan session, using a 3.0 Tesla Tim Trio MRI Scanner (Siemens, Erlangen, Germany) equipped with a 32-channel head coil. All analyses were performed in the native space for each participant. Functional volumes were aligned to reconstructed anatomical data, using a surface-based registration between the structural and functional MRI volumes implemented in Freesurfer.
+
+— Bloem & Ling, 2019
+---
+Luminance potentiates human visuocortical responses
+
+NEW & NOTEWORTHY This neuroimaging study investigates the influence of overall luminance on population activity in human visual cortex. We discovered that the response to a particular stimulus contrast level is reliant, in part, on the mean luminance of a signal, revealing that the mean luminance information of our environment is represented within the visual cortex.
+
+— Vinke & Ling, 2020
+---
+C: exemplar single-voxel blood oxygen level-dependent (BOLD) signal time series of a single functional magnetic resonance imaging (fMRI) run from experiment 1. Green and red dashed lines indicate the end of the baseline and adaptation periods, respectively. The remainder of each fMRI run consisted of jittered stimulus presentations for a pair of contrast conditions at all luminance levels.
+
+— Vinke & Ling, 2020
+---
+The results from the pRF modeling were used to identify different region-of-interest (ROI) labels for each experiment before analysis. The labels and pRF results for these particular voxels were then transformed into each respective native experimental functional volume space for further analysis. This provided a set of 24 beta weight parameters, creating a FIR function describing the HRF response to the presentation of each parametric combination of mean luminance and contrast level under investigation.
+
+— Vinke & Ling, 2020
+---
+The median slope measurement was calculated for each distribution of voxelwise contrast-condition slope estimates across luminance and contrast conditions in experiment 2. Circular statistics (angular mean and Rayleigh z test) were performed using the CircStat MATLAB toolbox to investigate any topographic organization of luminance-based responses. A one-way ANOVA was performed to test for any systematic differences in functional signal-to-noise (SNR) measurements across visual area ROIs for both experiments 1 and 2.
+
+— Vinke & Ling, 2020
+---
+Abscissa represents the minimum value of each bin, with data binned on a linear scale. B: group-averaged luxotonicity plotted as a function of retinotopic angle within early visual cortex. C: group-averaged luxotonicity plotted as a function of population receptive field size (pRF). Abscissa represents the minimum value of each bin, with data binned on a logarithmic scale.
+
+— Vinke & Ling, 2020
+---
+Last, a voxelwise analysis of luxotonicity revealed that the recruitment of luxotonic neural populations within a particular visual area was strongest for high stimulus contrast, an effect that diminished within extrastriate cortices. It is important to note that our use of an artificial pupil rules out the possibility that these reported effects were the byproduct of changes in pupil diameter, which would induce spherical aberrations of the ocular lens.
+
+— Vinke & Ling, 2020
+---
+Small-scale recordings demonstrating positive results of luxotonic activity, mostly from scotopic to low photopic luminance ranges, have been previously reported in the lateral geniculate nucleus (LGN) of macaque, cat, and squirrel. The reduced field of view employed for our fMRI data acquisition protocol did not encompass the LGN.
+
+— Vinke & Ling, 2020
+---
+Population spatial frequency tuning in human early visual cortex
+
+Moreover, we found that pSFT bandwidth depends on eccentricity and is correlated with the pSFT peak; populations with lower peaks possess broader bandwidths in logarithmic scale, whereas in linear scale this relationship is reversed. NEW & NOTEWORTHY Spatial frequency selectivity is a hallmark property of early visuocortical neurons, and mapping these sensitivities gives us crucial insight into the hierarchical organization of information within visual areas.
+
+— Aghajari, Vinke & Ling, 2020
+---
+The 5 presented frequencies are only a subset of 40 different frequencies that were used for data collection; cpd, cycles/degree. During each run, subjects viewed a series of visual stimuli that changed constantly and rapidly. In spite of the temporal dynamics of the visual stimuli, the spatial frequency content of the stimuli remained the same for 1 repetition time (TR) and then randomly changed to a new spatial frequency.
+
+— Aghajari, Vinke & Ling, 2020
+---
+Moreover, in synthesizing the BOLD response, the delay between the stimulus onset and the fMRI response was fixed at 2.05 s. This model of the HIRF was selected over the two-gamma HIRF mainly due to its simplicity. Reanalysis of the data with a two-gamma function did not result in any substantial improvements nor changes in the qualitative pattern of results.
+
+— Aghajari, Vinke & Ling, 2020
+---
+The color codes the magnitude of the estimated pSFT peak of the voxel, and the size of the points are scaled with their R2 of the pSFT fits. In all 3 regions, the foveal voxels prefer the highest spatial frequencies and this value drops when moving toward the more peripheral regions.
+
+— Aghajari, Vinke & Ling, 2020
+---
+Moreover, lower and left fields were slightly higher in SF preference, compared with the upper and right fields, respectively. Similar to Silva et al., we found differences in the mean peak within each bin, between the two opposing quadrants for every subject and then carried out a two-tailed, one-sample t test on these differences combined across subjects.
+
+— Aghajari, Vinke & Ling, 2020
+---
+Comparison of bandwidth estimates between different quadrants sets of the visual field. In other cases, the null hypothesis was not rejected. Voxels with higher population spatial frequency tuning (pSFT) peaks have narrower tuning. Data from every single subject has been displayed with a certain color. B: distributions of the correlation coefficients between the peak and the bandwidth estimates of the pSFT, across subjects.
+
+— Aghajari, Vinke & Ling, 2020
+---
+In terms of flexibility, this model-based approach also allows us to, in principle, estimate tuning curves in the absence of any repeated instances of a particular spatial frequency presented. For first-order simplicity, our approach ignores a set of known nonlinearities, one nonlinearity in neurovascular coupling, and the other being inherent nonlinearities in neural response.
+
+— Aghajari, Vinke & Ling, 2020
+---
+Conflict defined by global gestalt can modulate binocular rivalry suppression
+
+For instance, if one presents multiple rivalry stimuli side-by-side, perceptual dominance is not independent across rivalry stimuli, such that there is an above-chance occurrence of simultaneous dominance of local monocular stimuli that together form a coherent global shape. It is well established, then, that global image structure affects the synchrony of perceptual dominance across space during binocular rivalry.
+
+— Brascamp, Cuthbert & Ling, 2020
+---
+The grid of crosses and the grid of plusses were offset to the left and to the right relative to the screen center, respectively (by one fourth the interelement distance). Our two main conditions, then, were as follows: 1. In this condition, one eye viewed only crosses and the other viewed only plusses, and all these elements moved in phase. 2.
+
+— Brascamp, Cuthbert & Ling, 2020
+---
+The following condition was included to account for this fact. 1. This condition was identical to the shared motion condition except that the distance between neighboring elements of different kinds was equal to their minimal distance in the different motion conditions, rather than to their average distance. We will refer to this condition as the control condition, although, for consistency with the other conditions, it might also be thought of as shared motion; binocular.
+
+— Brascamp, Cuthbert & Ling, 2020
+---
+Experiment 1: The within-trial moment at which the first perceptual disappearance was reported in two critical conditions. In both conditions, perceptual disappearances tended to first occur after several seconds of viewing the stimulus. To test this, Experiment 2 included an opportunity for observers to report what kind of combinations of grid elements appeared to be missing (see Methods).
+
+— Brascamp, Cuthbert & Ling, 2020
+---
+During the first block, they completed the same task as the observers of Experiment 1, except that there were more stimulus conditions (see below for details). During the second block, they completed a new variant of the task. In this condition, the crosses and plusses moved in phase, but all elements were shown to only one eye.
+
+— Brascamp, Cuthbert & Ling, 2020
+---
+One of the studies investigated rivalry between two biological motion displays made up of dots; the other used interocularly offset dot grids quite similar to ours. Both studies included stimulus manipulations to modulate perceptual grouping, e.g. presenting a point-light walker upright versus upside-down, or constructing a monocular dot grid entirely out of identical dots versus intermixing various kinds of dots within a grid.
+
+— Brascamp, Cuthbert & Ling, 2020
+---
+A second factor that could conceivably play a role here is within-eye contrast normalization. Specifically, in the competition that underlies binocular rivalry, some interactions occur between the eyes’ representations, but others, such as within-eye contrast normalization, occur within each monocular representation. Another perhaps surprising aspect of our results is that we observed many more disappearances in the different motion; monocular condition than in the different motion; binocular condition (e.g.
+
+— Brascamp, Cuthbert & Ling, 2020
+---
+Dual strategies in human confidence judgments
+
+In the current study, we ask whether confidence is consistent with Bayesian computations involving sensory uncertainty, or rather reflects such heuristic strategies. To address this question, we capitalize on a well-studied ‘oblique effect’ in perception: orientation judgments tend to be more precise for cardinal (horizontal and vertical) than oblique orientation stimuli.
+
+— Bertana, Chetverikov, van Bergen, Ling & Jehee, 2021
+---
+Within each block, we used one level of orientation noise. In each session, all five levels of orientation noise were shown at least twice in random order. Prior to the start of the experiment, each observer practiced the task on a separate day by completing at least one block of each level of orientation noise used in the experiment.
+
+— Bertana, Chetverikov, van Bergen, Ling & Jehee, 2021
+---
+Behavioral variability was computed across all trials in each orientation bin. To test whether behavioral variability, or reported levels of confidence, reliably changed across orientation, a linear regression was used. Behavioral variability, or confidence, was regressed on the orientation of the stimulus, which was defined in terms of its distance to the nearest cardinal orientation (i.e. horizontal or vertical).
+
+— Bertana, Chetverikov, van Bergen, Ling & Jehee, 2021
+---
+Heuristics model of confidence The Heuristics model observer uses the same decision-making process as the Bayesian model to report the orientation of the stimulus. However, rather than basing confidence on uncertainty, this model assumes that observers compute confidence from the perceived amount of external noise in the stimulus.
+
+— Bertana, Chetverikov, van Bergen, Ling & Jehee, 2021
+---
+This relationship holds no matter the source of noise that creates sensory uncertainty. What level of confidence does each model observer predict across levels of internal and external noise? Because the Bayesian observer computes confidence from the degree of uncertainty in the data, confidence is linked to the variability in the observer’s behavioral orientation estimates.
+
+— Bertana, Chetverikov, van Bergen, Ling & Jehee, 2021
+---
+In contrast, the Heuristics observer paradoxically becomes more confident when internal noise increases, even though behavioral performance deteriorates. (e-f) Predictions when trials are sorted with respect to reported confidence. For each level of external noise, trials were sorted into three bins of increasing confidence, and behavioral variability was computed across all trials in each bin.
+
+— Bertana, Chetverikov, van Bergen, Ling & Jehee, 2021
+---
+Most work to date on the Bayesian confidence hypothesis has varied physical stimulus properties, such as contrast or duration, to manipulate evidence reliability. Because human confidence ratings often vary in relationship to this manipulation, it was suggested that confidence is computed from the degree of imprecision in perceptual evidence.
+
+— Bertana, Chetverikov, van Bergen, Ling & Jehee, 2021
+---
+Temporal attention selectively enhances target features
+
+Note that stimulus enhancement and signal enhancement cannot be distinguished in the absence of noise under this framework (gray rectangle). Within this framework, attention might improve the signal-to-noise ratio in several ways. First, attention could increase the gain of all visual features, amplifying both relevant signal and irrelevant noise via “stimulus enhancement”.
+
+— Ramirez, Foster & Ling, 2021
+---
+Instead, the effect of noise is better accounted for by the gain control mechanisms, where the signal and noise inhibit each other. Therefore, we adopted a model in which the interaction between the signal and noise are governed by normalization. Under normalization models, the neural response to an item is determined by the balance between excitatory and inhibitory neural activity.
+
+— Ramirez, Foster & Ling, 2021
+---
+One subject was removed from data analyses due to perceptual thresholds being outliers and not increasing monotonically with noise contrast. An outlier was determined if the average signal contrast threshold, collapsed across noise contrast levels for each condition, was greater than 2.5 standard deviations from the mean. A minimum sample size of 10 was chosen comparable to other studies that have utilized a similar masking paradigm.
+
+— Ramirez, Foster & Ling, 2021
+---
+Next, we fit variants of the modified normalization model to the measured signal contrast thresholds from the cued condition. Each variant of the model allowed a different attentional coefficient, or combination of attentional coefficients, to vary while fixing d max , c , n to the estimated values from the reduced (baseline) normalization model.
+
+— Ramirez, Foster & Ling, 2021
+---
+For these participants, signal contrast thresholds were obtained in the main experiment. The remaining participants completed sessions of the fine-orientation discrimination task used in the main experiment until the standard deviation of the signal contrast threshold distribution for each staircase was below 0.1. All six subjects in the control experiment completed at least two sessions of the fine-orientation discrimination task.
+
+— Ramirez, Foster & Ling, 2021
+---
+Average Perceptual Thresholds and Cuing Effect in the Fine-orientation Discrimination Task. (A) Average perceptual thresholds across increasing levels of noise and temporal cue presence (N = 11). The red curve represents thresholds in the absence of the temporal cue, whereas the blue curve represents thresholds under the presence of the temporal cue.
+
+— Ramirez, Foster & Ling, 2021
+---
+Instead, our results suggest that temporal attention selectively increases gain for a target feature in addition to increasing gain in general (signal enhancement and stimulus enhancement). Signal enhancement implies that observers are able to “select” the relevant signal without also boosting noise. The degree to which this selection is possible depends on how separable the signal and noise are in feature space.
+
+— Ramirez, Foster & Ling, 2021
+---
+The specificity of orientation-tuned normalization within human early visual cortex
+
+We investigated orientation tuning of normalization in human early visual cortex using fMRI and estimated the bandwidth of the tuned normalization function across observers. INTRODUCTION Our visual system is tasked with representing our environment as completely as possible while incurring the lowest possible metabolic cost. To accomplish this, the brain relies on gain control mechanisms, which are believed to play an essential role in reducing redundancy in neural coding (1–4).
+
+— Klimova, Bloem & Ling, 2021
+---
+Each set of 14 runs contained 24 repetitions of each orientation difference condition, fully counterbalanced to reach equal numbers of base orientation presentations. The noise patch underlying the orientation stimulus was refreshed at 2 Hz, whereas within each stimulus block of the run, the orientation condition remained unchanged.
+
+— Klimova, Bloem & Ling, 2021
+---
+The field map corrected data from each session were then preprocessed with standard motion correction procedures, Siemens slice timing correction, and boundary-based registration between functional and anatomical spaces (41) implemented in FreeSurfer (42), v. 5.3. Data for each voxel were subsequently detrended, high-pass filtered, and converted to percent signal change using custom MATLAB scripts.
+
+— Klimova, Bloem & Ling, 2021
+---
+The bandwidth parameter was constrained between 5 and 90 ; this was done to avoid distortions caused by voxels that either showed no tuning to orientation difference (resulting in a flat response function) or unreasonably narrow tuning. Furthermore, due to the orientation filter bandwidth of 10 (5 on either side of the target orientation), the actual minimum possible angular difference between individual orientation segments in two components was 5 (in the 15 orientation difference condition).
+
+— Klimova, Bloem & Ling, 2021
+---
+The median for each parameter estimate was computed and averaged across observers. B: median (per observer/ ROI) parameter estimates for all visual areas following removal of voxels whose sigma parameter was estimated to be wider than 85 (n = 10). Data are shown as observer averages ± 1 SE.
+
+— Klimova, Bloem & Ling, 2021
+---
+Each panel shows the comparison between upper visual field (top; red) and lower visual field (bottom; blue). For each ROI and observer, we then took the median of estimates for all voxels in each bin, and averaged over observers for each ROI. We then fit a simple linear model to the observer-averaged data in each ROI.
+
+— Klimova, Bloem & Ling, 2021
+---
+Bloem and Ling (16) found a decrease in tuned normalization magnitude across early visual areas, while Poltoratski et al. (26), who used flanker displays, reported no statistical differences. Unlike previous studies, we did not use a cortical magnification factor to adjust the spatial frequency of our stimuli with eccentricity, which could be a contributing factor for some of the differences bet-ween previous findings and our results.
+
+— Klimova, Bloem & Ling, 2021
+---
+Normalizing population receptive fields
+
+For decades, electrophysiologists have characterized the receptive fields of neurons with invasive recordings (1, 2), providing the foundation for visual neuroscience. More recently, a technique was introduced that allows for noninvasive measurement of receptive field properties in humans using functional MRI (fMRI). This technique, known as population receptive field (pRF) mapping (3, 4), uses a model-based approach to measure the receptive fields of voxels, the small volumes of tissue from which responses are measured with fMRI.
+
+— Foster & Ling, 2021
+---
+For instance, pRF size increases systematically across the visual hierarchy (3). The growing adoption of pRFs as a tool for understanding brain function necessitates moremechanistic models of pRF. In PNAS, Aqil et al. (11) introduce and validate a model that accounts for these response properties in a unifying computation—divisive normalization.
+
+— Foster & Ling, 2021
+---
+Aqil et al. (11) put this hypothesis to the test by examining whether normalization can provide a unifying account of responses across the human visual processing hierarchy. To this end, they have the insight to upgrade the pRF model, replacing the descriptive Gaussian model with a more-mechanistic divisive normalization model.
+
+— Foster & Ling, 2021
+---
+Motivated by classic work that has shown that divisive normalization can explain nonlinearities seen in the responses of individual neurons (12), Aqil et al. develop a normalization-based pRF model. Taking advantage of ultra-high-field fMRI, Aqil et al. pit their model against existing models, and find that their normalization model outperformed all other models, explaining more variance in voxel responses to a range of stimulus sequences.
+
+— Foster & Ling, 2021
+---
+However, for those that seek a mechanistic understanding of brain function, this normalization-based pRF model may prove invaluable. This model may provide an opportunity to test that class of theories, allowing researchers to examine how normalizationrelated parameters relate to attentional modulation within and across visual areas. This model could also shed light on the mechanisms underlying anomalies in visual function that occur in ophthalmologic and neurologic disorders.
+
+— Foster & Ling, 2021
+---
+Wandell, Population receptive field estimates in human visual cortex. Dumoulin, Attraction of position preference by spatial attention throughout human visual cortex. Serences, Spatial tuning shifts increase the discriminability and fidelity of population codes in visual cortex. Baseler et al., Large-scale remapping of visual cortex is absent in adult humans with macular degeneration.
+
+— Foster & Ling, 2021
+---
+Papanikolaou et al., Population receptive field analysis of the primary visual cortex complements perimetry in patients with homonymous visual field defects. Rees, Larger extrastriate population receptive fields in autism spectrum disorders. Anderson et al., Visual population receptive fields in people with schizophrenia have reduced inhibitory surrounds. Heeger, Normalization of cell responses in cat striate cortex.
+
+— Foster & Ling, 2021
+---
+Saturating nonlinearities of contrast response in human visual cortex
+
+Although this experimental design was chosen in an effort to best capture lateral shifts in the CRF, the response saturation at high contrast levels, especially at lower adapter conditions, was inadvertently overlooked. Importantly, it is also unclear if the exclusion of constrained contrast adaptation itself can lead to linear response functions, replicating previous population-based measurements.
+
+— Vinke, Bloem & Ling, 2022
+---
+All experimental data were collected over the course of two fMRI sessions. The adaptation condition was collected during session 1, and the adaptation-free (no adaptation) data were collected during session 2. A third additional fMRI session was dedicated to collecting anatomic images and data for population receptive field (pRF) mapping using standard techniques and stimuli.
+
+— Vinke, Bloem & Ling, 2022
+---
+Subsequently, for each participant within each experiment, the ROI-averaged deconvolution time course (FIR function) for the highest contrast condition (96%) was fit with a four-parameter Gaussian function for each early visual area (V1–V3). At the conclusion of this fitting procedure, the voxelwise goodness-of-fit (r coefficient) was then used to create a metric ranging from 0 (worst fit) to 1 (best fit) for all voxels in each ROI.
+
+— Vinke, Bloem & Ling, 2022
+---
+Significant effects were further investigated using pairwise t tests using Bonferroni correction. Specifically, the residuals reflect the difference between the estimated and actual BOLD time courses, and this method for estimating functional SNR is independent of any task signal and nuisance regressors. Results Sustained adaptation promotes nonlinear contrast responses Does prolonged and sustained contrast adaptation promote nonlinear contrast response functions?
+
+— Vinke, Bloem & Ling, 2022
+---
+Data are means 6 half the SD across voxels. b, Model fit comparison. Individual and group-averaged voxelwise differences of the corrected AICc, comparing Naka–Rushton model fits to linear model fits for each region of interest and for both adaptation (red circle) and no adaptation (blue square) conditions. Negative values indicate the Naka–Rushton model is the most likely function to have generated the observed contrast responses.
+
+— Vinke, Bloem & Ling, 2022
+---
+All individual participant contrast responses within each eccentricity range are plotted in low opacity. However, although both sets of correlations are significant, these findings indicate that additional factors in addition to eccentricity and RF size contribute to the variation of semisaturation constant estimates we observed within human visual cortex.
+
+— Vinke, Bloem & Ling, 2022
+---
+Previous modeling work has linked intracortical inhibition to changes in response saturation, with lower Rmax estimates expected when adapting to progressively higher contrast levels, which has previously been shown to be the case in cat striate cortex. This contradiction suggests that it may be misleading to classify a uniform and diffusely illuminated stimulus as being 0% contrast and that this extreme contrast level should not be treated the same as nonzero contrast level stimuli.
+
+— Vinke, Bloem & Ling, 2022
+---
+Arousal-based pupil modulation is dictated by luminance
+
+However, at the level of individuals, there were qualitatively distinct individual differences in the modulatory effect of cognitive arousal on luminance-driven pupillary responses. Our findings suggest that pupillometry as a measure for assessing arousal requires more careful consideration: there are ranges of luminance levels that are more ideal in observing pupillary differences between arousal conditions than others.
+
+— Pan, Klimova, McGuire & Ling, 2022
+---
+For example, one possible effect is a consistent increase in pupil size across all luminance levels under higher levels of arousal, or an additive shift. Alternatively, arousal may drive multiplicative effects, such as (1) an increased pupil size primarily at lower luminances, or a maximum response shift, or (2) an increased pupil size only at mid-luminances, or an inflection point shift.
+
+— Pan, Klimova, McGuire & Ling, 2022
+---
+We also observe individual differences in the modulatory effect of cognitive arousal on the pupillary light function, with some observers showing the largest modulation at low- and/or mid-luminances and others showing equal modulation across the luminances tested. The results have implications for the selection of an ideal luminance in future experiments employing pupil size as a measure of arousal.
+
+— Pan, Klimova, McGuire & Ling, 2022
+---
+Time points with abnormal pupil sizes (< 2 mm or > 9 mm) were treated as signal loss, with 1 s prior to the signal loss also excluded from analyses. For each participant, we calculated the standard deviation (SD) for both the x- and y- eye-positions to confirm fixation was being maintained.
+
+— Pan, Klimova, McGuire & Ling, 2022
+---
+Bootstrapping analysis was used as a measure of accuracy and reliability of the parameter estimates. We sampled with replacement the data for each observer to obtain a PLF (20 data points for each luminance level) for each condition (Hard, Easy). We then computed a group-averaged PLF by averaging the data points across observers, and fitted it with the modified decrement Naka-Rushton function (Eq. 1).
+
+— Pan, Klimova, McGuire & Ling, 2022
+---
+Overall, the majority of the subjects’ modulation is best described as a combination of both a maximum response gain and inflection point gain—consistent with our group results. However, there is also a diversity of winning models across the remaining observers, which indicates different patterns of modulations across observers.
+
+— Pan, Klimova, McGuire & Ling, 2022
+---
+On a group level, the greatest modulation was found at both low- and mid-luminances; however, on an individual level, there was variability in the modulation by cognitive arousal. A majority of the observers displayed a modulation by arousal at low luminances; however, there were a few observers that displayed no modulation at low luminances.
+
+— Pan, Klimova, McGuire & Ling, 2022
+---
+Davida reorients intermediate visual processing
+
+This collection of interconnected brain regions is understood to work in concert to build a meaningful representation of our surroundings. Beginning with point-wise light detection by retinal ganglion cells, representations are pieced together in successive stages, forming scene segmentation and object representations.
+
+— Klimova & Ling, 2022
+---
+These early visual areas have been heavily studied and are understood to encode information about our surroundings in a retinotopic coordinate system, which preserves information in retinal coordinates centred on the focus of gaze. However, at some stage in the process, our visual system clearly must transition away from purely retinotopic frames of reference, to those which are of use in actually interacting with the objects around us—spatiotopic and bodycentred reference frames.
+
+— Klimova & Ling, 2022
+---
+How is the transition from retinotopic to world coordinates achieved? Indeed, one of the hallmark transformations within V1 is the transition from simple cells to complex cells, which goes from spatial phase-variant to phase-invariant selective preferences. Conversely, complex cells are not sensitive to spatial phase (the exact location of dark and light stimulus bands within the RF), so they respond to their preferred stimuli regardless of its position within the RF.
+
+— Klimova & Ling, 2022
+---
+Conversely, complex cells are not sensitive to spatial phase (the exact location of dark and light stimulus bands within the RF), so they respond to their preferred stimuli regardless of its position within the RF. This primitive conversion of spatial coordinate systems involves gains and losses in information.
+
+— Klimova & Ling, 2022
+---
+This principle of gains and losses likely repeats itself throughout the visual hierarchy: as abstract, higher-level representations are gained in extrastriate cortices, specific, lower-level information is lost. This is also evident in the progression of spatial frequency preferences as one traverses the visual hierarchy; later visual areas prefer lower spatial frequencies.
+
+— Klimova & Ling, 2022
+---
+Growing receptive fields therefore end up limiting knowledge of the retinotopic specificity of an item’s location, although there is evidence that in higher-order areas, some information remains about the within-RF structure. The intermediate stages of processing and their hypothesized object-based reference frames have proven more difficult to study than either early or high-level visual processes.
+
+— Klimova & Ling, 2022
+---
+Instead, Davida’s case suggests that when shape information is being pieced together, it is in pursuit of orientation invariance in its own axis coordinates. This is reminiscent of what occurs in V1, with the transition from phase-variant (simple cells) to phase-invariant (complex cells) preferences, losing the retinotopic information obtained in the previous stage.
+
+— Klimova & Ling, 2022
+---
+The cost of divided attention for detection of simple visual features
+
+Introduction Our capacity to process sensory information is limited. Thus, we must prioritize the processing of relevant information to the detriment of other information. Covert spatial attention plays a central role in this effort, allowing us to prioritize processing at relevant locations without moving our eyes. Decades of research has shown that covert attention improves the quality and speed of perceptual processing.
+
+— Harrison, Ling & Foster, 2022
+---
+In Experiment 1, targets could appear independently at each location (with 50% probability), as was the case in recent studies that have found no effect of dividing attention on detection of simple features. Therefore, in the distributed-cue condition, observers needed to judge whether a target was present at each location separately, and were then promoted to report whether a target was present at the post-cued location.
+
+— Harrison, Ling & Foster, 2022
+---
+Only the fixation dot and apertures remained on-screen for 300 ms after the stimulus display before a response screen was presented. Finally, the participant reported whether or not a target was present on the side indicated by a post-cue. On invalidly cued trials, the post-cue was black rather than gray to make it obvious to the participant that they were being tested on the uncued side because these trials were uncommon.
+
+— Harrison, Ling & Foster, 2022
+---
+Staircase procedure In the first session of each experiment, we used a staircasing procedure to adjust the contrast of the vertical targets. For both experiments, the staircase session was identical to the main session of the task, with the only difference being that target contrast was adjusted trial-to-trial based on performance.
+
+— Harrison, Ling & Foster, 2022
+---
+The participant was free to initiate the next trial after this feedback. We excluded participants for whom more than 25% of trials were aborted due to blinks or eye movements (see Participants). Statistical analysis For each observer, we calculated sensitivity to vertical targets, d’ = z(hit rate) - z(false alarm rate) for each condition separately on Day 2 (when target contrast was fixed).
+
+— Harrison, Ling & Foster, 2022
+---
+Our results are at odds with recent studies that have found that dividing attention does not impair detection of simple visual features. In these studies, as was the case in our first experiment, targets could appear independently at each of the stimulus locations. For example, White et al. presented observers with two streams of dynamic noise and asked observers to detect brief target Gabors presented within this noise (White et al.’s Experiment 2).
+
+— Harrison, Ling & Foster, 2022
+---
+One factor that may be important to consider is the participants themselves. We recruited volunteers who had little previous experience performing psychophysical task, and it is not entirely clear how our participants compared in this respect with those in previous studies. Although our results are incompatible with those of White et al., our results are consistent with other studies.
+
+— Harrison, Ling & Foster, 2022
+---
+Feature-based attention multiplicatively scales the fMRI-BOLD contrast-response function
+
+Electrophysiological studies have shown that attention increases sensory gain, amplifying stimulus-evoked neural responses. Here, using a feature-based attention paradigm, we provide evidence that the BOLD signal can pick up multiplicative effects of attention. We thank Shruthi Chakrapani for assistance with data collection; and members of the S.L. laboratory for helpful feedback on the manuscript.
+
+— Foster & Ling, 2022
+---
+On each trial, the color of the fixation dot cued observers to attend one of the two gratings in the relevant hemifield (marked by the white dotted outline that was not visible to observers). We manipulated feature-based attention by varying whether observers attended the horizontal or vertical grating in the relevant hemifield.
+
+— Foster & Ling, 2022
+---
+Thus, any effects of featurebased attention cannot be attributed to differences in eye position. The fieldmap-corrected data were preprocessed with FS-FAST to apply standard motion-correction procedures, Siemens slice timing correction, and boundary-based registration between functional and anatomic spaces. We concatenated the data for all runs of the feature-based attention task.
+
+— Foster & Ling, 2022
+---
+The color of the fixation dot cued observers to covertly attend to one of the two gratings in the relevant hemifield (while maintaining fixation, see Eye tracking). On half of the trials, observers were cued to attend the horizontal grating in the relevant hemifield that matched the orientation of the probe grating (attended trials).
+
+— Foster & Ling, 2022
+---
+However, responses measured with fMRI aggregate across many neurons, regardless of their orientation selectivity. The effect of feature-based attention on probe-evoked CRFs as a function of voxel eccentricity preference. For each visual area (rows), we split voxels into bins based on eccentricity derived from pRF estimates (columns). It is striking that feature-based attention did not increase response gain of the population response in our second simulation.
+
+— Foster & Ling, 2022
+---
+Like Herrmann et al., we found that feature-based attention selectively increased response gain. c, To model our own fMRI experiment, we presented a single probe orientation, and varied whether that orientation was attended or unattended. Because fMRI aggregates activity across neurons regardless of their orientation preference, we measured the average response across the entire orientation-selective population.
+
+— Foster & Ling, 2022
+---
+Work by Hara et al. provides another possible explanation for this discrepancy. Hara et al. found that the net effect of these modulations on the population CRF was a near-additive effect. By contrast, in our simulations of feature-based attention, we found that the NMA predicts that feature-based attention, unlike spatial attention, will produce a multiplicative contrast-gain effect in the population response.
+
+— Foster & Ling, 2022
+---
+Attention preserves the selectivity of feature-tuned normalization
+
+Theoretical and empirical research suggest a tight link between attention and normalization, wherein attending to a stimulus results in a release from normalization, thereby allowing for an increase in neural response gain. In the present study, we address whether attention alters the qualitative properties of normalization. Ten human observers viewed stimuli that varied in orientation content while we acquired fMRI BOLD responses under two attentional states: attending toward or attending away from the stimulus.
+
+— Klimova, Bloem & Ling, 2023
+---
+On the perceptual level, we may see heightened sensitivity to smaller changes in orientation, which could enhance scene processing. Such a modulation would qualitatively change the way feature differences in a scene are processed and perceived. Alternatively, attending to the stimuli could result in no changes to orientation-tuned normalization bandwidth.
+
+— Klimova, Bloem & Ling, 2023
+---
+After an intertrial interval with no stimulus, a fixation task cue was shown, followed by a fixation task block with an orthogonal condition. Note that the only visual change on the screen between the two conditions is the fixation dot color. In this depiction, the opacity of the color patches has been increased for visibility, as has the size of the fixation dot and the letter.
+
+— Klimova, Bloem & Ling, 2023
+---
+A small fixation point was presented in the center of a white fixation circle (3 dva diameter). The fixation circle was always present, as was the letter stream; both remained white throughout the scan. The color of the fixation point differed between the baseline, the attendto-stimulus condition, and the attend-away condition, serving as a cue to the observer to indicate which task to perform.
+
+— Klimova, Bloem & Ling, 2023
+---
+The whole brain T1-weighted anatomical image (voxel size 1 mm isotropic) acquired at the start of the pRF mapping session was analyzed in FreeSurfer (v.5.3) using the recon-all pipeline. The anatomical scan was used to register the functional data with boundary-based registration. Following this, we implemented robust rigid registration (47) for voxel-to-voxel alignment between individual runs.
+
+— Klimova, Bloem & Ling, 2023
+---
+We then took three TRs on either side of this peak as the end-points of the averaging window for each voxel for that observer and visual area, resulting in a 7-TR temporal averaging window (equal across conditions). This step aimed to account for differences in the timing of the hemodynamic response between observers and conditions.
+
+— Klimova, Bloem & Ling, 2023
+---
+Quantifying Effects of Attention As a means of quantifying changes to the tuned normalization function with attention, we described each voxel’s response by fitting it with a half-Gaussian function, as done previously (25). The bandwidth of tuned normalization was denoted by the standard deviation (r) parameter of the Gaussian.
+
+— Klimova, Bloem & Ling, 2023
+---
+(Don't) look where you're going
+
+These head direction cells are found in the thalamus, retrosplenial cortex, presubiculum, extrastriate cortex, and entorhinal cortex. Head direction cells could fire independently of whether an animal is moving or motionless, whereas travel direction should involve motion, therefore it might be more difficult to record activity related to travel direction.
+
+— Cheng, Ling, Stern, Huang & Chrastil, 2024
+---
+Speeds for adaptation and test phases were sampled separately in each trial. The hallway consisted of two walls and a ground surface with coarse grained texture; the textures were designed to prevent participants using them for location cues during movement. At one end of the hallway, in the sky, there was a sun and at the other end there was a moon.
+
+— Cheng, Ling, Stern, Huang & Chrastil, 2024
+---
+These 84 trials were randomly separated into three blocks with a short break between blocks. All stimuli were presented in random order for all participants. In order to control for the influence of a particular adapting direction and of response bias, half of subjects were randomly assigned to the sun adaptation group, and the other half were assigned to the moon adaptation group.
+
+— Cheng, Ling, Stern, Huang & Chrastil, 2024
+---
+One possible outcome of this alignment of travel direction and head direction is that people might more easily generate a feeling of approaching the adapted travel direction. Because travel direction and facing direction were never aligned, this experiment provides an even more stringent test of our MAE hypothesis.
+
+— Cheng, Ling, Stern, Huang & Chrastil, 2024
+---
+Another motivation for modulating the response time was to address questions of response bias, availability heuristics, and demand characteristics. In contrast, differences between adaptation times would suggest that participants are less influenced by other biases. Motion was in the direction of the hallway like in Experiment 1, and for simplicity we only used the sun direction for this study.
+
+— Cheng, Ling, Stern, Huang & Chrastil, 2024
+---
+All participants signed an informed consent form in agreement with the UCI Institutional Review Board requirements in accordance with the Declaration of Helsinki. The control condition was counterbalanced with the experimental condition across participants. The main difference with the other experiments is that we added a 60-s “cool down” period after adaptation, which was just the same as the control session—no movement but with rotations in place to change the facing direction.
+
+— Cheng, Ling, Stern, Huang & Chrastil, 2024
+---
+Researchers observed clear head direction adaptation in the middle temporal, the medial superior temporal (MST), medial parietal lobe, as well as bilateral retrosplenial cortex, thalamus, and precuneus. We can take from these results that when head direction and travel direction are aligned, there is still adaptation taking place in the brain.
+
+— Cheng, Ling, Stern, Huang & Chrastil, 2024
+---
+Differential cortical and subcortical visual processing with eyes shut
+
+Using functional magnetic resonance imaging, we examined whether eyelid closure plays a unique role in visual processing. We discovered that while the LGN and V1 show equivalent responses when the eyes are open or closed, extrastriate cortex exhibited attenuated responses with eye closure. INTRODUCTION Light exposure during sleep has substantial effects on the brain: it can alter circadian rhythms, sleep quality, and mood (1, 2).
+
+— Cicero, Klimova, Lewis & Ling, 2024
+---
+Apparatus and Stimuli Stimuli were generated using custom software written in MATLAB in conjunction with Psychtoolbox (9). These measurements were used to calculate the stimulus luminance and were acquired from the innerfacing side of the back-projection screen while positioned within the MRI scanner bore. This was done to best account for the attenuation in luminance due to back-projection screen characteristics.
+
+— Cicero, Klimova, Lewis & Ling, 2024
+---
+High and low temporal contrast conditions were pseudo-randomly ordered, with all high and low events interleaved with a baseline event. Experimental design with sample stimulus frames displaying the high temporal contrast and low temporal contrast displays. For each run, participants were instructed to either keep their eyes open and fixate on the crosshair or to keep their eyes closed throughout the run.
+
+— Cicero, Klimova, Lewis & Ling, 2024
+---
+Additional event-triggered average analysis was done with eccentricity, in which the time-series for V1/V2/V3 voxels were first separated into eccentricity bins defined by degree visual angle relative to fixation. An additional ANOVA was performed to test for any main effect of eccentricity on BOLD response during stimulus presentation.
+
+— Cicero, Klimova, Lewis & Ling, 2024
+---
+Pairwise comparisons show a significant decrease in V2 and V3 BOLD magnitude with eye closure for high temporal contrast stimuli. Along with the heterogeneity in patterns observed across striate and extrastriate regions, it is possible that there exists heterogeneity within each region. It has been reported that there is an eccentricity bias of the BOLD response in V1 and V2, when participants viewed centersurround stimuli with no local contrast (19).
+
+— Cicero, Klimova, Lewis & Ling, 2024
+---
+However, eyelid closure still passes through luminance information, which is known to activate striate cortex (8). This preservation of luminance information, but attenuation of higher-level information, may explain the preservation of early visual pathway activation with weakened extrastriate activation. Visuocortical responses have been shown to depend on luminance modulation, with responses increasing monotonically with luminance (8).
+
+— Cicero, Klimova, Lewis & Ling, 2024
+---
+Eye closure decreases activity in attentional systems in the occipital and parietal lobes and increases functional coupling between sensory thalamus and somatosensory regions (5–7). Even during short eye blinks, there is evidence of increased activity in the default mode network (DMN) and decreased activity in the dorsal attention network, suggesting attentional disengagement even with short eye closures (28).
+
+— Cicero, Klimova, Lewis & Ling, 2024
+---
+Pupil-linked arousal modulates precision of stimulus representation in cortex
+
+Taken together, our findings support the hypothesis that spontaneous fluctuations in arousal state modulate the fidelity of the stimulus representation in the human visual cortex, with clear consequences for behavior. Significance Statement The fidelity of our sensory experiences varies from moment to moment. For example, we sometimes fail to recognize a friend in a crowd or mistake them for someone else.
+
+— Geurts, Ling & Jehee, 2024
+---
+The region of interest (ROI) for decoding (bilateral V1, V2, and V3, combined) was identified on the reconstructed cortical surface, obtained with FreeSurfer’s cortical reconstruction algorithm, using single-participant retinotopic maps (see above, Experimental design). Voxel selection was performed for each participant individually in native space. Finally, we obtained singletrial activation patterns by adding a 4.5 s temporal shift (to account for the hemodynamic delay) and then averaging over the first 3 s of each trial.
+
+— Geurts, Ling & Jehee, 2024
+---
+Third, to assess the influence of extreme values, we performed the analysis on different subsets of the data. The first subset excluded all trials for which the standard deviation of the decoded distribution was larger than 45°. Statistical significance was assessed by means of t tests on the partial correlation coefficients (r) or estimated slope (β) for the multiple regression and linear mixed effects analyses, respectively.
+
+— Geurts, Ling & Jehee, 2024
+---
+Specifically, the broader the distribution’s width, the more variable the observers’ behavioral orientation estimates were. Taken together, this suggests that posterior width provides a reliable measure of the degree of uncertainty contained in neural activity. Interestingly, it also shows that the imprecision in the cortical representation is not constant over trials but rather varies from one trial to the next, with clear consequences for behavior.
+
+— Geurts, Ling & Jehee, 2024
+---
+Behavioral imprecision was measured as the variability in the observer’s orientation judgments across trials. B, Decoded uncertainty predicts behavioral variability on a trial-by-trial basis. Each observer’s trials were split into 10 bins of increasing decoded uncertainty. Behavioral variability was computed as the squared circular standard deviation of behavioral response errors in each bin.
+
+— Geurts, Ling & Jehee, 2024
+---
+We next analyzed the data on a trial-by-trial basis. Thus, the steeper the slope of the pupil’s response was, the more confident the observers were about their orientation judgments. Because stronger pupil dilation (or weaker constriction) is associated with higher levels of arousal, this altogether suggests that arousal state modulates both the cortical representation of orientation and reported confidence.
+
+— Geurts, Ling & Jehee, 2024
+---
+Previous studies using this technique have shown that this imprecision in the cortical stimulus representation varies from trial to trial, even when the stimulus is held constant. Consistent with Bayesian theories of decision-making, these changes in imprecision have moreover been shown to affect the observer’s decision-making, with larger uncertainty resulting in enhanced perceptual biases, lower reported confidence, and different perceptual choices.
+
+— Geurts, Ling & Jehee, 2024
+---
+The effects of emotional arousal on pupil size depend on luminance
+
+More practically, our findings suggest that lower luminances create better conditions for measuring pupil-linked arousal, and when selecting ambient luminance levels, consideration of the arousal manipulation and individual differences is critical. Our pupils are often considered a “window into the mind”1,2: pupillary responses are believed to give researchers access to a person’s arousal state, affect, and cognitive processing.
+
+— Pan, Sun, Park, Kaufmann, Klimova, McGuire & Ling, 2024
+---
+In Experiment 2A, participants viewed and rated grayscale IAPS visual stimuli under high and low emotional arousal conditions while we measured the PLF. In a control experiment, Experiment 2B, participants viewed the same IAPS visual stimuli as in Experiment 2A, but in color in order to better preserve image content.
+
+— Pan, Sun, Park, Kaufmann, Klimova, McGuire & Ling, 2024
+---
+Images from all different categories were sampled, excluding erotic images (see Appendix for list of all stimuli used). Experimental design. (A) Example sequence for Experiment 1 using affective sounds. While viewing the luminances, participants simultaneously viewed images of Negative and Neutral valence presented centrally and entered their subjective arousal rating for each image on the keyboard on a scale from 1 to 5.
+
+— Pan, Sun, Park, Kaufmann, Klimova, McGuire & Ling, 2024
+---
+The parameter estimates of interest, Pmax, Pmin, and L50 were then subtracted between the Negative and Neutral conditions to obtain a difference score, which served to quantify an individual subject’s modulation of the PLF by arousal. The bootstrapping procedure yielded a distribution of difference scores for each of the parameter estimates, in which p-values were computed as a proportion of the difference scores that fell below or above zero.
+
+— Pan, Sun, Park, Kaufmann, Klimova, McGuire & Ling, 2024
+---
+However, our results showed that the stimuli had little-to-no effect in modulating pupil size across luminances. To further investigate the potential factors that might have led to our observed effects, we conducted Experiment 2B. We hypothesized that presenting the images in grayscale might have reduced the impact of arousal-provoking content (such as blood and body mutilation).
+
+— Pan, Sun, Park, Kaufmann, Klimova, McGuire & Ling, 2024
+---
+Black text indicates either no modulation, or a larger pupil modulation in the Neutral compared to Negative condition. (b) Three example subjects exhibiting different modulation by arousal on the PLF. Overall, almost half of our subjects show no modulation by emotional arousal on pupil size, the next largest group of subjects show a response gain modulation, or modulation at low luminances, consistent with our group results.
+
+— Pan, Sun, Park, Kaufmann, Klimova, McGuire & Ling, 2024
+---
+These findings indicate that arousal-based pupillary responses are highly sensitive to different task and stimuli manipulations. Moreover, our findings align with previous studies that explored the interaction between arousal and luminance on pupillary responses, albeit only testing 2 or 3 luminance ­levels. The majority of these studies report larger arousal modulation on pupillary responses under low luminance conditions compared to high luminance ­conditions.
+
+— Pan, Sun, Park, Kaufmann, Klimova, McGuire & Ling, 2024
+---
+How does orientation-tuned normalization spread across the visual field?
+
+We found that the contrast response functions of voxels with population receptive fields far from the center-surround boundary were not influenced by the orientation of the surround. However, the contrast response of voxels that were spatially selective to the center-surround boundary exhibited a gain shift to the collinear surround, relative to orthogonal.
+
+— Klimova, Bloem & Ling, 2025
+---
+Note that spatial frequency was lowered for illustration purposes. Following this initial adaptation, the event-related stimulus presentation began. During the stimulus event, the center grating changed contrast to the target contrast for that event and was surrounded by either a collinear or orthogonal 100% contrast grating. The intertrial intervals served as top-up adaptation periods, during which the center grating again changed contrast to the adapting contrast intensity.
+
+— Klimova, Bloem & Ling, 2025
+---
+Each of the nine center contrast levels (including the adapting contrast) was presented four times within an fMRI run, twice with a collinear surround and twice with an orthogonal surround. Typically, BOLD responses in fMRI are found to scale linearly with increasing contrast (37), diverging from results established in individual visuocortical neurons, which exhibit saturation near high contrasts.
+
+— Klimova, Bloem & Ling, 2025
+---
+We constrained our voxel inclusion as follows: first, we selected only voxels responding to either the center or surround localizer, defined as a GLM P value of 0.05 or less. Furthermore, we ensured that voxels whose region of interest label overlapped were removed to avoid the inclusion of duplicate voxels in the dataset.
+
+— Klimova, Bloem & Ling, 2025
+---
+A goodness-of-fit estimate was obtained by computing the R2 of the NakaRushton fit for each voxel. Model fitting was conducted in MATLAB, while most statistical tests were performed in R. Therefore, participants maintained reliable fixation throughout the experimental session. Instead of averaging the voxel-wise CRFs across the whole ROI, we binned the voxels into 8 bins based on their pRF-preferred eccentricity.
+
+— Klimova, Bloem & Ling, 2025
+---
+Instead of averaging the voxel-wise CRFs across the whole ROI, we binned the voxels into 8 bins based on their pRF-preferred eccentricity. We then divided each half of the display into four equal-sized eccentricity bins. Each plot depicts the BOLD response as a function of center contrast (log-scaled).
+
+— Klimova, Bloem & Ling, 2025
+---
+We subsequently subtracted the averaged BOLD response in the collinear surround condition from the orthogonal surround BOLD response for each participant and averaged across participants (n 1⁄4 10) in each bin. The leftmost data points represent the eccentricity bin closest to fixation. The center-surround boundary (3.05 ) is between the fourth (outermost center) and fifth bin (innermost surround) and is represented by the gray dashed line.
+
+— Klimova, Bloem & Ling, 2025
+---
+Near-foveal voxels instead showed a strong overlap between the collinear and orthogonal CRFs. In electrophysiology, neuronal CRFs are fit with the Naka-Rushton equation, a variant of the normalization model. Contrast gain is thought to bring the most sensitive portion of the CRF toward the ambient contrast level (38), thereby optimizing the sensitivity of the neuron through divisive computations, while response gain decreases responsiveness at higher contrasts.
+
+— Klimova, Bloem & Ling, 2025
+---
+Dynamic estimation of the attentional field from visual cortical activity
+
+By modeling the visuocortical attentional modulation, we could reliably recover the cued location, as well as a broadening of the attentional modulation with wider attentional cues. This modeling approach offers a useful window into the dynamics of attention and spatial uncertainty. Take, for instance, when we’re monitoring oncoming traffic while driving.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+While this pattern was evident in all three early visual regions (V1–V3), the effect appeared to strengthen when ascending the visuocortical hierarchy. Next, we computed the one-­dimensional (1D) profile of attentional modulation at a fixed eccentricity. We were able to do this because we manipulated the location of the attentional field only as a function of polar angle, so all cues directed the attentional field to iso-­eccentric locations.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+To maintain a constant number of observations across the temporal interval conditions, we randomly sampled a subset of TRs from each block. This allowed us to determine the amount of data needed to recover the attentional field, with a goal of examining the usability of our modeling approach in future paradigms involving more dynamic deployment of spatial attention.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+We wondered what the underlying cause of this disparity might be. One possibility is that the BOLD-­ derived FWHM might tend to overestimate the retinotopic extent of the modulation, perhaps driven by binning and smoothing processing steps to create the 1D spatial profiles. If this were the case, we would expect to obtain similar FWHM estimates when modeling the perceptual modulations as well.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+However, the empirical evidence demonstrating that attention can change its spread across the visual field by modulating brain responses is surprisingly lacking. We introduced a novel modeling approach that recovered the location and the size of the attentional field. Our data show that the estimated spatial spread of attentional modulation (as indicated by the recovered FWHM) consistently broadened with the cue width, replicating prior work.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+The spread of the attentional field likely influences the degree to which spatial resolution at the attended location is transformed, leading to enhanced behavioral performance. Spatial attention was vital for this task, as enhanced spatial perception allowed the participants to better discriminate all stimuli within the cued region.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+Thus, each participant saw 20 unique cues (combinations of cue location and width) per run. No accuracy feedback was provided during the main experiment. However, all participants completed three training runs with trial-­by-­trial feedback prior to the scan session. Physical contrast manipulation A subset of participants (n=5) also participated in an experiment that enhanced the physical contrast intensity of the dynamic visual noise in segments of the annulus.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+The results of the pRF analysis were used to manually draw boundaries between early visual regions (V1, V2, and V3), which served as our regions of interest (ROIs). Within each ROI, pRF modeling results were used to constrain voxel selection used in the main experiment. Following our 2D visualizations (see below), we further constrained voxel selection by only including voxels whose pRF overlapped with the white noise annulus.
+
+— Bloem, Bakst, McGuire & Ling, 2025
+---
+Heterogenous effects of cognitive arousal on the contrast response in human visual cortex
+
+Here we assessed the influence of cognitive arousal on the neural gain of visual responses in humans to better characterize the mechanisms by which arousal affects vision. Minimal modulation was observed at the group level, but closer examination revealed substantial variability in modulation across individuals, with some showing enhancement and others exhibiting a decrease in neural modulation of visual responses with high arousal.
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+A total of 500 unique auditory arithmetic problems were pregenerated and recorded in advance using MATLAB and Psychtoolbox’s “Speak” function, featuring MacOS’s “Karen” voice. In both the Easy and Hard conditions, participants were tasked with determining whether the presented arithmetic equation was true or false. In the Hard condition, participants were presented with equations involving subtracting a number in the 10’s digit.
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+The timing of the experimental stimulus contrast presentation and top-up adaption periods was generated using the Optseq optimization tool. This was followed by a 60 s initial adaptation period, during which participants were adapted to a 16% contrast stimulus with visual properties identical to the top-up adaptation periods presented later in the event-related portion of the run.
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+Only voxels located within the cortical ribbon of the occipital lobe were included in the pRF analysis. We utilized EPI distortion correction on all fMRI BOLD time series data. The correction was performed using a reverse phase-encode method and implemented in the functional MRI of the Brain Software Library.
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+The average size of the effect was comparable with that seen in previous studies, where cognitive influences on pupil size generally range from <1–5%. These results provide evidence supporting the notion that subjects experienced two different cognitive arousal states driven by the arithmetic task. To characterize the modulation of CRFs by cognitive arousal, we then fitted the CRFs in each arousal condition with the Naka–Rushton function (refer to Materials and Methods, Statistical analysis).
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+Scatterplots of Naka–Rushton parameter estimates comparing Easy versus Hard Rmax (top row), C50 (middle row), and Baseline (bottom row), for each ROI. The dashed line indicates the unity line of no difference in parameter estimates between Easy versus Hard. Overall, there is large variability in parameter estimates across participants.
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+Correlation between Hard-minus-Easy pupil size and Hard-minus-Easy overall BOLD response, indicative of the overall direction of modulation by arousal (i.e., increasing cognitive arousal enhances neural response or decreases neural response). Overall, there is a correlation between pupil size and overall BOLD response in V1 and V2. Furthermore, we found no evidence of a speed–accuracy tradeoff; subjects with longer reaction times did not necessarily exhibit higher performance.
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+Pupil size changes also reflect differences in cognitive effort, load, attention, and other endogenous factors, which may interact and contribute to the arousal states observed during the arithmetic task. Distinguishing these different factors within the observed pupillary changes is challenging, as our arithmetic task likely impacts not only arousal but also other interrelated elements such as effort and attention.
+
+— Pan, Vinke, McGuire & Ling, 2025
+---
+Attention alters population spatial frequency tuning
+
+This suggests that attention can profoundly influence populations of SF preference across the visual field, depending on task goals and native neural preferences. Significance Statement The spatial frequency (SF) preference of neural populations in the early visual cortex governs the coarse and fine details we can see. However, the brain is limited in what it can process, requiring selective attention to prioritize relevant over irrelevant details.
+
+— Ramirez, Wang & Ling, 2025
+---
+Evidently, feature-based attention has the power to flexibly alter SF tuning for individual subpopulations, shifting cortical SF preferences to dynamically process the qualities of attended items. This sample size was chosen to mirror the original population spatial frequency tuning mapping study by Aghajari et al.. All subjects involved provided written consent and were reimbursed for their time.
+
+— Ramirez, Wang & Ling, 2025
+---
+The training involved performing at least three runs of the main task (at least six blocks per condition in total). If the difference in performance between conditions was >10%, participants either completed additional training runs or could readjust the alpha level of the LSF letter stream. Either case was followed by additional training until the difference in performance between “Attend LSF” and “Attend HSF” conditions was roughly 5–10% or time constraints were met.
+
+— Ramirez, Wang & Ling, 2025
+---
+All stimuli were presented on a mean luminance background and consisted of colored objects and faces of varying sizes over a pink noise background. The data acquired from these scans were analyzed with the analyzePRF toolbox for MATLAB, which estimates the visual field eccentricity, polar angle, and receptive field size for every voxel within the cortical ribbon of the occipital lobe.
+
+— Ramirez, Wang & Ling, 2025
+---
+C, For each voxel, condition-specific measured BOLD response was compared with a synthesized BOLD response (green trace) produced by the best prediction of pSFT parameters. D, Estimated pSFT peak (top row) and bandwidth (bottom row) follow expected trends in every condition: decreased pSFT peak and increased bandwidth with pRF eccentricity and visual area.
+
+— Ramirez, Wang & Ling, 2025
+---
+Attentional modulation of pSFT To quantify changes in pSFT due to attention, we computed voxelwise attentional modulation indices (AMI) for pSFT peak and bandwidth. Calculating AMI involves taking the difference in parameter estimates between conditions, dividing the difference by their sum, and then converting the value to a percentage.
+
+— Ramirez, Wang & Ling, 2025
+---
+Vertical and horizontal arrows above the histograms represent the group mean (n = 8) for change in peak and bandwidth, respectively. A dot at the intersection of these arrows is included for visibility. The repeated measures correlation coefficient and p-value are reported in the top right of each scatter plot.
+
+— Ramirez, Wang & Ling, 2025
+---
+For example, attending an LSF should target neurons tuned to that SF across the visual field. In peripheral vision, SF preferences are much lower relative to central vision, so this effect would instead create an observable shift toward higher SFs. First, psychophysical studies that support the spatial resolution hypothesis reason that covert attention improves perception by selectively targeting small, HSF-selective RFs in the periphery (increasing resolution) and LSF-selective RFs in central vision.
+
+— Ramirez, Wang & Ling, 2025
+---
+Spatial frequency tuning follows scale invariance in the human visual cortex
+
+This provides the first direct evidence of scale invariance in the human visual cortex and offers a new framework for characterizing how spatial information is sampled and represented in early vision. In visual neuroscience, scale invariance refers to the idea that the visual system can recognize and discriminate patterns across different spatial scales, for example, recognizing the same object independent of the retinal image’s size or eccentricity.
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+Using these two computational neuroimaging approaches, pRF and pSFT, we set out to test the theory of scale invariance in the early visual cortex. This relationship has motivated the use of a cortical magnification factor to adjust the size of visual stimuli and equate performance between central and peripheral vision in both psychophysical and neuroimaging vision research.
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+All subjects observed both pRF and pSFT stimuli monocularly, alternating occlusion before each run (five runs total for each eye for both pRF and pSFT). Monocular viewing was done to serve as control data for a concurrent study. For the purposes of this study, data across all 10 runs for both pSFT and pRF were concatenated and analyzed as a single scanning session.
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+The combination of values that resulted in the lowest SSE was used to generate a second set of values for the fine-grid search. The values obtained were used as the initial values for nonlinear regression. The coefficient of determination, R2, between the predicted and measured BOLD signal was used to assess the goodness of fit and subsequent voxel selection.
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+Results To test for scale invariance in the human visual cortex, we measured pRF and pSFT in the early visual cortex. Despite global patterns of the pRF size and SF tuning across eccentricity, we also observed variability across subpopulations. Specifically, for a given pRF size, we observed a range of SF preferences (μ) and bandwidths (σ).
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+The black regression line is fit to all data. Black data points show median value of binned data (for both x- and y-axes), and confidence intervals show standard error across participants within each bin. Individual data points represent voxels; color represents individual participant. The black lines represent a log(X) fit of the collapsed data.
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+The black line shows the linear fit (Equation 1) to collapsed data. Black data points show the median value of binned data (for both x- and y-axes), and error bars indicate the standard error across participants within each bin. B, Slope estimate for the linear regression of CPF as a function of eccentricity for individual participants across the visual area.
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+Our findings demonstrate that in early visuocortical processing, scale invariance persists across eccentricity, as evidenced by a constant CPF. This reinforces the notion of scale-invariant organization in early areas of the visual hierarchy. The concept of scale invariance likely applies to multiple levels along the visual hierarchy, from the tuning properties of visual neurons to higher-order pathways involved in processes like object recognition.
+
+— Wiecek, Ramirez, Klimova & Ling, 2026
+---
+The population spatial frequency toolbox
+
+This tuning is typically characterized by two fundamental properties: a peak preference (the SF that elicits the strongest response) and a bandwidth (the range that elicits a response). These constraints effectively define the resolution limit for feature processing along the early visuocortical sheet. SF tuning is retinotopically organized as well: foveal populations prefer higher SFs and have smaller receptive fields (RFs), whereas peripheral populations are tuned to lower SFs, with larger RFs.
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+This trade-off increases along the early visuocortical hierarchy; from V1–V3, peak SF preference drops while bandwidth increases. The functional consequence is a visual field that is centrally finegrained but peripherally coarse. Precise retinotopic maps of SF tuning are essential for isolating the influence of cognitive states and visuocortical conditions on SF processing (and spatial resolution).
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+For example, recent work utilized pSFT to reveal that attention sharpens bandwidths and attracts peak tuning toward the attended SF. In another study, a new metric of scale invariance, “cycles per field”, was created and found to be constant across early visual cortex, confirming a fundamental assumption about human visual processing.
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+These applications demonstrate this toolbox’s capacity to detect shifts in SF tuning under various conditions, and its potential in establishing a standardized, reproducible framework for characterizing visual resolution across basic, cognitive, and clinical neuroscience. There is also a sub-module, validate-pSFT, that contains scripts that demonstrate the computational validity of the pipeline.
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+This script should be modified to support the experimental setup of the user (e.g., screen parameters). The script loops through a set number of scan runs, 9 by default — enough to fit within an hour of scanning. In short, within each task block, SF bandpass-filtered stimuli are presented in a randomized event-related design.
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+Every stimulus presented begins as a random sample of uniform white noise. A 2D fast Fourier transform (FFT) is performed on the noise sample, which is then masked by a circularly symmetric narrow-band filter (filter width is exaggerated here for visualization purposes). The resulting image is returned to the spatial domain and converted to 8-bit grayscale. (c) Examples of bandpass-filtered stimuli. (d) Examples of stimulus SF energy as a function of SF.
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+Voxel-wise HRFs can be provided by the user so as long as they are organized with time along the first dimension (i.e., time × voxels). Each subplot depicts the simulated BOLD signal of a voxel with one of three BOLD noise levels. Black curves are the clean BOLD signal, while the green, yellow, and red curves are the BOLD signal with noise. (b) Parameter recovery.
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+The correlation coefficients are displayed on the bottom right of each subplot. Metrics include RMSE and Pearson correlations with bootstrap confidence intervals. QUALITY CONTROL Example data and scripts are provided to test functionality. The estimation module includes a sample pipeline that verifies required toolboxes and processes real data to validate outputs.
+
+— Ramirez, Wang, Wiecek, Vinke & Ling, 2026
+---
+Cortex-specific inversion of visual responses during sleep
+
+Across the resting scan, subjects naturally transitioned in and out of sleep. b Visual stimulation blocks comprised a 14 Hz temporal contrast flicker lasting 16 s with either high- or low-intensity luminance modulation. High-intensity trials had 100% luminance modulation, flickering from a completely white to a black screen, whereas low-intensity trials had a 10% luminance modulation, flickering between a light and dark gray screen.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+Altogether, these findings indicate that the observed visual cortical deactivation cannot be explained by global vasoconstriction induced by a stimulus-driven arousal response. Rather, BOLD deactivation was focal to the visual cortical system, implicating stimulus-driven visual cortical deactivation as a candidate mechanism for sensory disconnection during sleep. Stimulus-evoked K-complexes do not mediate visual cortical deactivation We next investigated whether K-complexes could mediate the observed visual cortical deactivation.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+For trials during wakefulness (b), the LGN and V1 more strongly activate during high- compared to low-intensity stimulus presentation. During N1 (c) and N2 (d), the LGN similarly activates more during high-compared to low-intensity trials, while the visual cortex deactivates more during high- compared to low-intensity trials. No other cortical or subcortical regions show a significant BOLD response across arousal states or trial conditions, suggesting the observed response is focal to the visual pathway.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+Additionally, the relatively poor temporal resolution of the fMRI scans performed here precludes analyses determining the timing of evoked responses across visual thalamic and cortical regions. Invasive recording studies would be ideally suited to resolve the extent to which visual stimuli are encoded and processed during sleep, as well as the relative timing of visual thalamic and cortical responses during sleep.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+Participants then completed a long scan with a sleep opportunity while a block-design temporal contrast modulated visual stimulus was presented. High- and low-intensity trials were pseudo-randomly ordered, with all high- and low-intensity trials interleaved with a baseline event. All runs consisted of the same number of high- and lowintensity trials, but the order was randomly shuffled with baseline trials interspersed in between all stimulation trials.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+No eye openings were observed across all resting-state scans; therefore, no trials were excluded for eye openings. Apparatus & stimuli Stimuli were generated using custom software written in MATLAB in conjunction with Psychtoolbox. These measurements were used to calculate the stimulus luminance and were acquired from the inner-facing side of the back-projection screen while positioned within the MRI scanner bore.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+Following AASM guidelines, epochs were scored as wake if greater than 50% of the epoch contained 8–12 Hz alpha rhythm in occipital electrodes, as well as irregular eye movements associated with high EMG muscle tone. Epochs were scored as N1 if the occipital alpha rhythm was attenuated and replaced by low-amplitude, mixed-frequency activity for greater than 50% of the epoch, as well as slow eye movements.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+For each trial, power was normalized to the preceding baseline trial. To isolate the steady-state visual evoked potential (SSVEP), EEG spectra on each trial were normalized by the preceding baseline trial where there was no temporal contrast. A linear mixed effects model was computed to assess the main effects of trial type and arousal state and their interaction on 14 Hz SSVEP power, while controlling for the random effect of subject.
+
+— Cicero, Klimova, Vinke, Ling & Lewis, 2026
+---
+Audiovisual interactions modulate visuocortical gain
+
+Together, these results reveal that audiovisual interactions can alter a cornerstone property of vision, highlighting the dynamic role of early visual cortex in multisensory processing. As its name implies, the visual cortex is typically regarded as modalityspecific, dedicated exclusively to processing visual information. However, a growing body of evidence has challenged this view, showing that even early visual areas, such as V1, are sensitive to other sensory modalities –particularly audition.
+
+— Park & Ling, 2026
+---
+To summarize the voxel-wise CRFs, we fit Naka-Rushton functions to each voxel per condition. In addition, the global pattern of CRFs in the congruent condition showed a tendency of leftward shifts compared to the incongruent and stationary conditions anchoring to the adaptation contrast (i.e., vertical dashed lines). To quantify this tendency, we extracted four key parameters from each voxel’s model fit: baseline response (b), the semisaturation constant (C50), maximum response of the CRF (Rmax), and slope (n).
+
+— Park & Ling, 2026
+---
+Audiovisual interactions consistently change contrast gain with voxel eccentricity preference Next, we carried out exploratory analyses to assess whether the audiovisual modulation of CRFs varies across the visual field. Although psychophysical studies have examined central or peripheral stimulation respectively, whether cross-modal effects depend on visual eccentricity remains unclear.
+
+— Park & Ling, 2026
+---
+Anatomical studies in non-human primates have demonstrated direct connections between primary auditory and early visual cortices, as well as indirect pathways through multisensory association regions. In particular, the superior temporal sulcus (STS) is widely recognized as a key convergence zone for sensory modalities. Unified audiovisual signals in the STS may be fed back to early visual areas, potentially contributing to the contrast gain modulation observed in our study.
+
+— Park & Ling, 2026
+---
+This implies that congruent sound effectively amplifies the input signal strength, allowing the neural population to reach a significant response level to weaker stimuli. However, we also considered the possibility that the variation in Rmax could be a technical artifact. It is noteworthy, however, that this model provides a general computational account of gain modulation rather than a mechanism unique to audiovisual processing.
+
+— Park & Ling, 2026
+---
+These results not only provide compelling evidence for cross-modal interactions at early stages of visual processing, but also highlight contrast gain modulation as a key mechanism underlying these interactions. We found that the cross-modal gain control in early visual cortex could be interpreted within the framework of divisive normalization.
+
+— Park & Ling, 2026
+---
+Stationary sound was created by presenting white noise at constant, equal intensity to both ears. These manipulations created a vivid percept of sound moving either leftward, rightward, or remaining stationary. To avoid abrupt acoustic onsets and offsets, all sounds were tapered with 150 msec linear amplitude ramp envelopes, softening the attack and decay.
+
+— Park & Ling, 2026
+---
+Visual stimuli were presented on a mean luminance background and consisted of colorful and dynamically changing objects and faces of varying spatial scale, overlaid on dynamic pink noise. Analyses were restricted to voxels within the cortical ribbon of the occipital lobe, identified using a 7-network intrinsic functional connectivity atlas.
+
+— Park & Ling, 2026

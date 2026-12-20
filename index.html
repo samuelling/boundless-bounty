@@ -30,10 +30,21 @@
          align-items: center; gap: 8px; padding: 0 14px; pointer-events: none; }
   #bar > * { pointer-events: auto; }
   #row { display: flex; align-items: center; gap: 10px; background: rgba(14,18,26,.55); border: 1px solid rgba(243,241,236,.22);
-         border-radius: 999px; padding: 6px 12px 6px 6px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); max-width: 100%; }
-  #auto { font: inherit; font-size: 14px; color: var(--paper); background: transparent; border: 1px solid rgba(243,241,236,.3);
+         border-radius: 24px; padding: 6px 12px 6px 6px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); max-width: 100%; flex-wrap: wrap; justify-content: center; }
+  #auto, #persp, #home, #txt, #texts button, #texts label { font: inherit; font-size: 14px; color: var(--paper); background: transparent; border: 1px solid rgba(243,241,236,.3);
           border-radius: 999px; padding: 6px 14px; cursor: pointer; white-space: nowrap; }
-  #auto.on { background: rgba(243,241,236,.92); color: #141820; border-color: transparent; }
+  #home { display: none; padding: 6px 11px; }
+  #home.on { display: inline-block; }
+  #auto.on, #persp.on { background: rgba(243,241,236,.92); color: #141820; border-color: transparent; }
+  #texts { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(max(12px, env(safe-area-inset-bottom)) + 96px); display: none; flex-direction: column;
+           gap: 6px; background: rgba(14,18,26,.92); border: 1px solid rgba(243,241,236,.22); border-radius: 14px; padding: 10px; z-index: 6; width: min(300px, calc(100vw - 28px)); }
+  #texts.open { display: flex; }
+  #texts button, #texts label { text-align: center; display: block; }
+  #texts .on { background: rgba(243,241,236,.92); color: #141820; border-color: transparent; }
+  #texts small { color: var(--dim); font-size: 12px; text-align: center; padding: 2px 4px 0; line-height: 1.35; }
+  #texts input { display: none; }
+  body.drop::after { content: 'drop your text'; position: fixed; inset: 10px; border: 2px dashed rgba(243,241,236,.6); border-radius: 14px; display: grid; place-items: center;
+           font-style: italic; font-size: 20px; background: rgba(14,18,26,.6); pointer-events: none; z-index: 9; }
   #speedwrap { display: none; align-items: center; gap: 6px; font-size: 13px; color: var(--dim); }
   #speedwrap.on { display: flex; }
   #count { font-size: 14px; color: var(--dim); min-width: 5.2em; text-align: right; font-variant-numeric: tabular-nums; }
@@ -60,8 +71,8 @@
 <button id="snd" class="round" aria-label="Sound" title="Sound">∿</button>
 <div id="about">
   <p>A roll of 365 sheets, one written a day. Tear one off, read it, let it go.</p>
-  <p>Tap the roll to tear off a sheet; tap again to crumple it and throw it on the pile. Tap any piece in the pile to open it up again. Drag to move around, pinch or scroll to move closer, two fingers or right-drag to slide. “Auto” does the tearing for you, as fast as you like.</p>
-  <p>The writing here is placeholder nonsense for now.</p>
+  <p>Tap the roll to tear off a sheet; tap again to crumple it and throw it on the pile. Tap any piece in the pile to pick it up and open it again. “One view” makes the pile hold together only from where you first stood; ⌂ takes you back there. Drag to move around, pinch or scroll to move closer, two fingers or right-drag to slide. “Auto” does the tearing for you, as fast as you like.</p>
+  <p>The writing is placeholder nonsense for now. “Text” swaps in passages from the Ling Lab's papers, oldest first, or a text file of your own, which stays in your browser.</p>
   <p><a href="film.html">the earlier film</a> · <a href="https://github.com/samuelling/boundless-bounty">source</a></p>
 </div>
 <div id="day"></div>
@@ -70,9 +81,18 @@
   <input id="scrub" type="range" min="0" max="365" step="1" value="0" aria-label="Sheets torn">
   <div id="row">
     <button id="auto">auto</button>
+    <button id="persp" title="The pile only holds together from one viewpoint">one view</button>
+    <button id="home" title="Back to where it holds">⌂</button>
+    <button id="txt" title="What is written on the sheets">text</button>
     <span id="speedwrap">slow<input id="speed" type="range" min="0" max="1" step="0.01" value="0.3" aria-label="Speed">fast</span>
     <span id="count">0 / 365</span>
   </div>
+</div>
+<div id="texts">
+  <button data-src="placeholder" class="on">placeholder nonsense</button>
+  <button data-src="papers">Ling Lab papers</button>
+  <label id="ownlabel">your own text…<input id="own" type="file" accept=".txt,.md,.text,text/plain,text/markdown"></label>
+  <small>Your own text is read here in your browser and goes nowhere else. A plain text file; put a line of --- between sheets, or let it be cut up for you.</small>
 </div>
 <div id="load"><div><i></i></div></div>
 
@@ -124,53 +144,70 @@ const SHEET_W = 0.28, SHEET_H = 0.25, R0 = 0.072, RC = 0.021;
 const ROLL_C = [-1.42, 1.18, 0.42];
 const ROLL_N = V3.norm([0.62, 0, 0.78]);                      // the hanging sheet faces this way
 const ROLL_AX = V3.cross([0, 1, 0], ROLL_N);                  // along the roll: the sheet's own x
+// the canvas the pile heaps against: leaning back, turned a little toward the viewer
+const WALL = (() => {
+  const th = 0.21, ps = 0.30, ry = (v) => [v[0] * Math.cos(ps) + v[2] * Math.sin(ps), v[1], -v[0] * Math.sin(ps) + v[2] * Math.cos(ps)];
+  const n = ry([-Math.cos(th), Math.sin(th), 0]), v = ry([Math.sin(th), Math.cos(th), 0]), u = ry([0, 0, 1]);
+  const base = [0.80, 0, -0.05], hu = 0.80, hv = 0.76;
+  return { n, u, v, base, hu, hv, c: V3.add(base, V3.mul(v, hv)) };
+})();
 
 // ------------------------------------------------------------------ shaders
 const VS = `#version 300 es
 precision highp float; precision highp sampler2D;
 uniform sampler2D u_key;                 // crumple keyframes: x = vertex, y = shape * frames + frame
 uniform mat4 u_vp;
-uniform float u_NF, u_pass, u_landed, u_hiDay;
+uniform float u_NF, u_pass, u_hiDay, u_blast, u_far;
 uniform ivec2 u_grid;
-uniform vec3 u_hangPos, u_handPos; uniform vec4 u_hangQuat, u_handQuat;
-in float a_vid;
-in vec4 a_pile, a_quat, a_misc, a_state;  // pile xyz + scale | resting orientation | shape, day, cover, ink | feed, toHand, toPile, reopened
+uniform vec3 u_hangPos, u_handPos, u_home; uniform vec4 u_hangQuat, u_handQuat;
+in float a_vid, a_patch;
+in vec4 a_misc;                           // shape, day, scale, ink
+in vec3 a_pos; in vec4 a_quat, a_state; in vec2 a_fx;   // where physics has it | feed, toHand, crumple (2 = thrown), pickedUp | buried, shattered
 out vec3 v_wp; out vec2 v_uv; out float v_ao, v_ink, v_day, v_hi, v_top, v_feed;
 vec3 qrot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+vec4 qmul(vec4 a, vec4 b) { return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz)); }
 vec4 nlerp(vec4 a, vec4 b, float t) { if (dot(a, b) < 0.0) b = -b; return normalize(mix(a, b, t)); }
 vec3 key(float f, int vid) { return texelFetch(u_key, ivec2(vid, int(a_misc.x) * int(u_NF) + int(f)), 0).xyz; }
+float hash(float a, float b) { return fract(sin(a * 127.1 + b * 311.7) * 43758.5453); }
 void main() {
   float feed = a_state.x, a = a_state.y, b = a_state.z, e = a_state.w;
-  float top = ((a > 0.2 && b < 0.36) || e > 0.2) ? 1.0 : 0.0;     // in the hand: drawn over everything
+  bool thrown = b > 1.5;
+  float top = ((a > 0.2 && !thrown) || e > 0.2) ? 1.0 : 0.0;       // in the hand: drawn over everything
   if (feed <= 0.0 || top != u_pass) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
-  float c = smoothstep(0.0, 0.42, b) * (1.0 - e);                  // how crumpled
+  float e1 = e * e * (3.0 - 2.0 * e);
+  float c = clamp(b, 0.0, 1.0) * (1.0 - e1);                        // how crumpled
   float f = c * (u_NF - 1.0), f0 = min(floor(f), u_NF - 2.0);
   int vid = int(a_vid);
   vec3 L = mix(key(f0, vid), key(f0 + 1.0, vid), f - f0);
-  float sc = mix(1.0, a_pile.w, c) * (1.0 - 0.0 * e);
+  float sc = mix(1.0, a_misc.z, c);
   // off the roll, into the hand
   float a1 = a * a * (3.0 - 2.0 * a);
   vec3 pos = mix(u_hangPos + vec3(0.0, (1.0 - feed) * ${SHEET_H.toFixed(3)}, 0.0), u_handPos, a1);
   pos.y -= 0.035 * sin(3.14159 * clamp(a * 4.0, 0.0, 1.0));       // the tug of the tear
   vec4 q = nlerp(u_hangQuat, u_handQuat, a1);
-  // out of the hand, onto the pile
-  float t = clamp((b - 0.36) / 0.64, 0.0, 1.0);
-  float hA = 0.22 + 0.10 * distance(u_handPos.xz, a_pile.xz);
-  vec3 fl = vec3(mix(u_handPos.xz, a_pile.xz, t), mix(u_handPos.y, a_pile.y, t) + 4.0 * hA * t * (1.0 - t)).xzy;
-  pos = mix(pos, fl, step(0.00001, t));
-  q = nlerp(q, a_quat, smoothstep(0.05, 0.9, b));
-  // picked back up
-  float e1 = e * e * (3.0 - 2.0 * e);
+  // worked in the hands: drawn down toward the palm, turned and shaken as it is kneaded
+  float work = sin(3.14159 * clamp(b, 0.0, 1.0));
+  vec3 hr = qrot(u_handQuat, vec3(1, 0, 0)), hu = qrot(u_handQuat, vec3(0, 1, 0));
+  pos += hr * 0.010 * sin(b * 29.0) * work + hu * (-0.035 * c * (1.0 - e1) + 0.007 * sin(b * 37.0) * work);
+  float tw = 0.5 * (0.30 * sin(b * 11.0) + 0.9 * c) * work;
+  q = qmul(q, vec4(0.35 * sin(tw), 0.5 * sin(tw * 0.7), sin(tw), cos(tw)) / length(vec4(0.35 * sin(tw), 0.5 * sin(tw * 0.7), sin(tw), cos(tw))));
+  if (thrown) { pos = a_pos; q = a_quat; }
   pos = mix(pos, u_handPos, e1); q = nlerp(q, u_handQuat, e1); sc = mix(sc, 1.0, e1);
-  v_wp = pos + qrot(q, L * sc);
-  gl_Position = u_vp * vec4(v_wp, 1.0);
+  vec3 wp = pos + qrot(q, L * sc);
+  // one view: every scrap is pushed along the sight line from the home viewpoint, so only from there does it add up
+  float k = 1.0;
+  if (thrown) { float r = hash(a_misc.y + 1.0, a_patch + 1.0); k = mix(1.0, exp(1.15 * (2.0 * r - 1.0)), u_blast * a_fx.y * (1.0 - e1)); }
+  if (u_home.y > wp.y + 0.05) k = min(k, max(1.0, (u_home.y - 0.012 - 0.03 * hash(a_patch + 3.0, a_misc.y)) / (u_home.y - wp.y)));
+  v_wp = u_home + (wp - u_home) * k;
+  vec4 c0 = u_vp * vec4(wp, 1.0), c1 = u_vp * vec4(v_wp, 1.0);
+  float z = c1.z / c1.w; if (c0.w > 0.05) z = mix(c0.z / c0.w, z, u_far);   // from home, things hide each other as they would whole
+  gl_Position = vec4(c1.xy, z * c1.w, c1.w);
   int gi = vid % u_grid.x, gj = vid / u_grid.x;
   v_uv = vec2(float(gi) / float(u_grid.x - 1), float(gj) / float(u_grid.y - 1));
   float fold = mix(0.52, 1.0, smoothstep(0.3, 1.05, length(L) / 0.078));
-  float buried = smoothstep(a_misc.z, a_misc.z + 5.0, u_landed) * (1.0 - e);
-  v_ao = mix(1.0, fold, c) * mix(1.0, 0.72, buried);
+  v_ao = mix(1.0, fold, c) * mix(1.0, 0.70, a_fx.x * (1.0 - e1));
   v_ink = a_misc.w; v_day = a_misc.y; v_top = top; v_feed = (a <= 0.0) ? 1.0 : 0.0;
-  v_hi = (abs(a_misc.y - u_hiDay) < 0.5) ? max(a1 * (1.0 - step(0.5, b)), e1) : 0.0;
+  v_hi = (abs(a_misc.y - u_hiDay) < 0.5 && !thrown) ? a1 : ((abs(a_misc.y - u_hiDay) < 0.5) ? e1 : 0.0);
 }`;
 const FS = `#version 300 es
 precision highp float;
@@ -207,23 +244,25 @@ out vec3 v_wp, v_n, v_lp; out vec4 v_col;
 void main() { vec4 w = u_model * vec4(a_pos, 1.0); v_wp = w.xyz; v_lp = a_pos; v_n = mat3(u_model) * a_nrm; v_col = a_col; gl_Position = u_vp * w; }`;
 const FS2 = `#version 300 es
 precision highp float;
-uniform float u_dim, u_grow; uniform vec3 u_bg;
+uniform float u_dim; uniform vec3 u_bg, u_wall0, u_walln, u_wallu; uniform vec2 u_shC, u_shR; uniform sampler2D u_paint;
 in vec3 v_wp, v_n, v_lp; in vec4 v_col; out vec4 o;
 void main() {
   vec3 c;
-  if (v_col.a > 1.5) {                                   // the floor: soft pool of light, shadows under the pile and the stand
+  if (v_col.a > 1.5 && v_col.a < 2.5) {                  // the floor: soft pool of light, shadows under the pile and the stand
     float r = length(v_wp.xz - vec2(-0.2, 0.0));
     c = mix(vec3(0.235, 0.24, 0.255), u_bg, smoothstep(1.2, 7.5, r));
-    vec2 q = (v_wp.xz - vec2(0.25 - 0.345 * u_grow, -0.03 * u_grow)) / (vec2(0.98, 0.70) * max(u_grow, 0.001));
-    c *= 1.0 - 0.55 * (1.0 - smoothstep(0.55, 1.2, length(q))) * step(0.001, u_grow);
+    vec2 q = (v_wp.xz - u_shC) / max(u_shR, vec2(0.001));
+    c *= 1.0 - 0.55 * (1.0 - smoothstep(0.55, 1.25, length(q))) * step(0.01, u_shR.x);
     vec2 s = abs(v_wp.xz - vec2(${ROLL_C[0].toFixed(3)}, ${ROLL_C[2].toFixed(3)}));
     c *= 1.0 - 0.35 * (1.0 - smoothstep(0.12, 0.36, length(s)));
+    float w = dot(v_wp - u_wall0, u_walln);                // the canvas's own shadow at its foot
+    c *= 1.0 - 0.30 * (1.0 - smoothstep(0.0, 0.5, abs(w))) * (1.0 - smoothstep(0.7, 1.0, abs(dot(v_wp - u_wall0, u_wallu))));
   } else {
     vec3 n = normalize(v_n);
     float d1 = dot(n, normalize(vec3(-0.42, 0.80, 0.46)));
     float lit = 0.44 + 0.60 * max(d1, 0.0) + 0.08 * max(dot(n, normalize(vec3(0.7, 0.25, -0.5))), 0.0);
-    c = v_col.rgb * lit;
-    if (v_col.a > 0.5) c *= 0.93 + 0.07 * sin(length(v_lp.xy) * 1500.0);        // wound layers at the roll's ends
+    c = (v_col.a > 2.5 ? texture(u_paint, v_col.rg).rgb * 1.15 : v_col.rgb) * lit;
+    if (v_col.a > 0.5 && v_col.a < 1.5) c *= 0.93 + 0.07 * sin(length(v_lp.xy) * 1500.0);        // wound layers at the roll's ends
   }
   o = vec4(c * (1.0 - 0.5 * u_dim), 1.0);
 }`;
@@ -233,8 +272,8 @@ function program(vs, fs, names) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   const U = {}; for (const n of names) U[n] = gl.getUniformLocation(p, n); return { p, U };
 }
-const P1 = program(VS, FS, ['u_key', 'u_vp', 'u_NF', 'u_pass', 'u_landed', 'u_hiDay', 'u_grid', 'u_hangPos', 'u_handPos', 'u_hangQuat', 'u_handQuat', 'u_atlas', 'u_hi', 'u_eye', 'u_tiles', 'u_dim', 'u_clipY']);
-const P2 = program(VS2, FS2, ['u_vp', 'u_model', 'u_dim', 'u_grow', 'u_bg']);
+const P1 = program(VS, FS, ['u_key', 'u_vp', 'u_NF', 'u_pass', 'u_hiDay', 'u_blast', 'u_far', 'u_home', 'u_grid', 'u_hangPos', 'u_handPos', 'u_hangQuat', 'u_handQuat', 'u_atlas', 'u_hi', 'u_eye', 'u_tiles', 'u_dim', 'u_clipY']);
+const P2 = program(VS2, FS2, ['u_vp', 'u_model', 'u_dim', 'u_bg', 'u_wall0', 'u_walln', 'u_wallu', 'u_shC', 'u_shR', 'u_paint']);
 const BG = [0.082, 0.09, 0.105];
 
 // ------------------------------------------------------------------ solid geometry: floor, roll, core, stand
@@ -277,6 +316,19 @@ function solidMesh() {
     cyl([post[0], ROLL_C[1] / 2 + 0.01, post[2]], [0, 1, 0], [1, 0, 0], [0, 0, 1], 0.013, ROLL_C[1] + 0.03, metal, metal, 14);
     cyl([post[0] + ROLL_AX[0] * 0.1, 0.012, post[2] + ROLL_AX[2] * 0.1], [0, 1, 0], [1, 0, 0], [0, 0, 1], 0.19, 0.024, metal, metal, 36);
   });
+  part('canvas', () => {
+    const { c, u, v, n, hu, hv } = WALL, at = (su, sv, back) => V3.add(c, V3.add(V3.mul(u, su * hu), V3.add(V3.mul(v, sv * hv), V3.mul(n, -back))));
+    const f = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([su, sv]) => push(at(su, sv, 0), n, [(su + 1) / 2, (1 - sv) / 2, 0, 3]));
+    idx.push(f[0], f[1], f[2], f[0], f[2], f[3]);
+    const T = 0.028, edge = [0.80, 0.76, 0.68, 0], backc = [0.46, 0.41, 0.33, 0], nb = V3.mul(n, -1);
+    quad(at(1, -1, T), at(-1, -1, T), at(-1, 1, T), at(1, 1, T), nb, backc);
+    quad(at(-1, 1, 0), at(1, 1, 0), at(1, 1, T), at(-1, 1, T), v, edge); quad(at(-1, -1, 0), at(-1, -1, T), at(1, -1, T), at(1, -1, 0), V3.mul(v, -1), edge);
+    quad(at(1, -1, 0), at(1, -1, T), at(1, 1, T), at(1, 1, 0), u, edge); quad(at(-1, -1, 0), at(-1, 1, 0), at(-1, 1, T), at(-1, -1, T), V3.mul(u, -1), edge);
+    // the strut it leans on
+    const topP = at(0, 0.55, T), nh = V3.norm([n[0], 0, n[2]]), foot = V3.add([c[0], 0, c[2]], V3.mul(nh, -0.62)), ax = V3.norm(V3.sub(topP, foot));
+    const sx = V3.norm(V3.cross(ax, u)), len = Math.hypot(...V3.sub(topP, foot));
+    cyl(V3.lerp(foot, topP, 0.5), ax, u, sx, 0.012, len, [0.30, 0.24, 0.17, 0], [0.30, 0.24, 0.17, 0], 10);
+  });
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const buf = (data, name, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); const l = gl.getAttribLocation(P2.p, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
   buf(pos, 'a_pos', 3); buf(nrm, 'a_nrm', 3); buf(col, 'a_col', 4);
@@ -306,13 +358,14 @@ function drawPage(ctx, x, y, w, h, text, seed, weight) {
   let yy = y + my + fs * 0.85;
   for (const l of lines) { if (l === null) { yy += fs * 1.08 * 0.55; continue; } ctx.fillText(l, x + mx + (rnd() - 0.3) * fs * 0.5, yy + (rnd() - 0.5) * fs * 0.08); yy += fs * 1.08; }
 }
+let atlasTex = null;
 function buildAtlas(n) {
   const maxTex = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 4096);
   const cols = 20, rows = Math.ceil(n / cols), tw = Math.floor(maxTex / cols), th = Math.round(tw * SHEET_H / SHEET_W);
   const cv = document.createElement('canvas'); cv.width = cols * tw; cv.height = rows * th;
   const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
   for (let d = 0; d < n; d++) { ctx.save(); ctx.beginPath(); ctx.rect((d % cols) * tw, Math.floor(d / cols) * th, tw, th); ctx.clip(); drawPage(ctx, (d % cols) * tw, Math.floor(d / cols) * th, tw, th, PAGES[d % PAGES.length], d + 1, 600); ctx.restore(); }
-  const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex);
+  atlasTex = atlasTex || gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, atlasTex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, cv); gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   return { cols, rows };
@@ -327,8 +380,49 @@ function showHi(d) {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, hiCv); gl.generateMipmap(gl.TEXTURE_2D);
 }
 
+// what is written on the sheets: the placeholder, the lab's papers, or a file of the visitor's own (never uploaded)
+const SOURCES = { placeholder: 'data/pages.txt', papers: 'data/pages-papers.txt' }, loaded = {};
+const splitPages = (t) => t.replace(/\r\n?/g, '\n').split(/\n-{3,}[ \t]*\n/).map((p) => p.trim()).filter(Boolean);
+function cutUp(text) {                           // any text -> sheet-sized pieces
+  text = text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f]/g, '');
+  if (/\n-{3,}[ \t]*\n/.test(text)) return splitPages(text);
+  const out = []; let cur = [], n = 0; const flush = () => { if (cur.length) out.push(cur.join('\n\n')); cur = []; n = 0; };
+  for (const para of text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)) {
+    const words = para.split(/\s+/).length;
+    if (words > 95) {                            // a long paragraph: cut at sentence ends
+      flush(); let run = [], m = 0;
+      for (const sn of para.split(/(?<=[.!?…])\s+/)) { const w = sn.split(/\s+/).length; if (run.length && m + w > 80) { out.push(run.join(' ')); run = []; m = 0; } run.push(sn); m += w; }
+      if (run.length) out.push(run.join(' '));
+    } else { if (n && n + words > 80) flush(); cur.push(para); n += words; }
+  }
+  flush();
+  return out.flatMap((p) => { const w = p.split(/\s+/); if (w.length <= 130) return [p]; const r = []; for (let i = 0; i < w.length; i += 80) r.push(w.slice(i, i + 80).join(' ')); return r; });
+}
+function setPages(list, src) {
+  if (!list.length) return false;
+  PAGES = list; hiDay = -1;
+  for (const b of document.querySelectorAll('#texts [data-src]')) b.classList.toggle('on', b.dataset.src === src);
+  $('#ownlabel').classList.toggle('on', src === 'own');
+  if (state) { tiles = buildAtlas(N); const showing = insp >= 0 ? insp : held; if (showing >= 0) showHi(showing); }
+  return true;
+}
+async function useSource(src) { if (!loaded[src]) loaded[src] = splitPages(await fetch(SOURCES[src]).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })); setPages(loaded[src], src); }
+async function useFile(f) {
+  if (!f) return; const small = $('#texts small');
+  if (f.size > 5e6 || !(/^text\//.test(f.type) || /\.(txt|md|text|markdown)$/i.test(f.name))) { small.textContent = 'That needs to be a plain text file (.txt or .md), under 5 MB.'; $('#texts').classList.add('open'); return; }
+  const list = cutUp(await f.text());
+  if (setPages(list, 'own')) { small.textContent = `${list.length} sheet${list.length === 1 ? '' : 's'} of your text${list.length < 365 ? ', repeated to fill the roll' : list.length > 365 ? '; the roll holds the first 365' : ''}. It stays in this browser tab.`; $('#texts').classList.remove('open'); }
+  else small.textContent = 'There was no text in that file.';
+}
+$('#txt').addEventListener('click', () => $('#texts').classList.toggle('open'));
+for (const b of document.querySelectorAll('#texts [data-src]')) b.addEventListener('click', () => { useSource(b.dataset.src).catch(() => { $('#texts small').textContent = 'Could not load that text.'; }); $('#texts').classList.remove('open'); });
+$('#own').addEventListener('change', (e) => { useFile(e.target.files[0]); e.target.value = ''; });
+addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drop'); });
+addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('drop'); useFile(e.dataTransfer.files[0]); });
+
 // ------------------------------------------------------------------ camera
-const cam = { target: [-0.38, 0.66, 0.05], yaw: -0.42, pitch: 0.14, dist: 3.35 };
+const cam = { target: [-0.24, 0.66, 0.05], yaw: -0.40, pitch: 0.15, dist: 3.9 };
 function eyeOf(c) { const cp = Math.cos(c.pitch); return [c.target[0] + c.dist * cp * Math.sin(c.yaw), c.target[1] + c.dist * Math.sin(c.pitch), c.target[2] + c.dist * cp * Math.cos(c.yaw)]; }
 let view = null, fovY = 0.9, aspect = 1;
 function pickRay(cx, cy) {
@@ -337,10 +431,111 @@ function pickRay(cx, cy) {
 }
 function hitSphere(o, d, c, r) { const oc = V3.sub(c, o), t = V3.dot(oc, d); if (t < 0) return Infinity; const d2 = V3.dot(oc, oc) - t * t; return d2 < r * r ? t - Math.sqrt(r * r - d2) : Infinity; }
 
+// ------------------------------------------------------------------ physics: each wad is a soft ball with friction
+// Position-based: gravity, the floor, the canvas, each other. Sticking friction lets them heap; a hit can knock others loose.
+const GRAV = 9.8, MU_S = 0.62, MU_K = 0.46, SOFT = 0.86, DT = 1 / 90, CELL = 0.2, VTERM = 4.8;
+let LAY = null, N = 0;
+let P, Pp, Vv, Qq, Wv, Rr, active, asleep, still, above, bury, blastA, cN, nAcc, raining;
+function physInit() {
+  P = new Float32Array(N * 3); Pp = new Float32Array(N * 3); Vv = new Float32Array(N * 3); Wv = new Float32Array(N * 3); nAcc = new Float32Array(N * 3);
+  Qq = new Float32Array(N * 4); Rr = new Float32Array(N); still = new Float32Array(N); bury = new Float32Array(N); blastA = new Float32Array(N);
+  active = new Uint8Array(N); asleep = new Uint8Array(N); above = new Uint8Array(N); cN = new Uint8Array(N); raining = new Uint8Array(N);
+  for (let d = 0; d < N; d++) { Rr[d] = LAY.rad[d]; Qq[d * 4 + 3] = 1; }
+}
+function wakeNear(k, reach) { for (let j = 0; j < N; j++) if (active[j] && asleep[j]) { const dx = P[j * 3] - P[k * 3], dy = P[j * 3 + 1] - P[k * 3 + 1], dz = P[j * 3 + 2] - P[k * 3 + 2]; if (dx * dx + dy * dy + dz * dz < reach * reach) { asleep[j] = 0; still[j] = 0; } } }
+function stick(k, nx, ny, nz, pen, share) {      // friction against a fixed surface
+  const dx = P[k * 3] - Pp[k * 3], dy = P[k * 3 + 1] - Pp[k * 3 + 1], dz = P[k * 3 + 2] - Pp[k * 3 + 2], dn = dx * nx + dy * ny + dz * nz;
+  const tx = dx - nx * dn, ty = dy - ny * dn, tz = dz - nz * dn, tl = Math.hypot(tx, ty, tz); if (tl < 1e-9) return;
+  const f = (tl < MU_S * pen ? 1 : Math.min(1, MU_K * pen / tl)) * share;
+  P[k * 3] -= tx * f; P[k * 3 + 1] -= ty * f; P[k * 3 + 2] -= tz * f;
+}
+function physStep() {
+  let awake = 0;
+  for (let k = 0; k < N; k++) {
+    if (!active[k]) continue; cN[k] = 0; above[k] = 0;
+    if (asleep[k]) { Pp[k * 3] = P[k * 3]; Pp[k * 3 + 1] = P[k * 3 + 1]; Pp[k * 3 + 2] = P[k * 3 + 2]; continue; }
+    awake++; nAcc[k * 3] = nAcc[k * 3 + 1] = nAcc[k * 3 + 2] = 0;
+    Vv[k * 3 + 1] -= GRAV * DT;
+    if (Vv[k * 3 + 1] < -VTERM) Vv[k * 3 + 1] += (-VTERM - Vv[k * 3 + 1]) * 0.25;       // a paper wad only falls so fast
+    for (let c = 0; c < 3; c++) { Pp[k * 3 + c] = P[k * 3 + c]; P[k * 3 + c] += Vv[k * 3 + c] * DT; }
+  }
+  if (!awake) return 0;
+  const grid = new Map(), keyOf = (x, y, z) => (Math.floor(x / CELL) * 73856093) ^ (Math.floor(y / CELL) * 19349663) ^ (Math.floor(z / CELL) * 83492791);
+  for (let k = 0; k < N; k++) if (active[k]) { const h = keyOf(P[k * 3], P[k * 3 + 1], P[k * 3 + 2]); const g = grid.get(h); if (g) g.push(k); else grid.set(h, [k]); }
+  const W = WALL;
+  for (let it = 0; it < 3; it++) for (let k = 0; k < N; k++) {
+    if (!active[k] || asleep[k]) continue;
+    const r = Rr[k], x = P[k * 3], y = P[k * 3 + 1], z = P[k * 3 + 2];
+    let pen = r * 0.85 - y;                                           // floor
+    if (pen > 0) { P[k * 3 + 1] += pen; stick(k, 0, 1, 0, pen, 1); cN[k]++; nAcc[k * 3 + 1] += 1; }
+    const rx = P[k * 3] - W.c[0], ry = P[k * 3 + 1] - W.c[1], rz = P[k * 3 + 2] - W.c[2];   // canvas (either face)
+    const su = rx * W.u[0] + ry * W.u[1] + rz * W.u[2], sv = rx * W.v[0] + ry * W.v[1] + rz * W.v[2];
+    if (Math.abs(su) < W.hu + r * 0.4 && Math.abs(sv) < W.hv + r * 0.4) {
+      const d = rx * W.n[0] + ry * W.n[1] + rz * W.n[2];
+      const dp = (Pp[k * 3] - W.c[0]) * W.n[0] + (Pp[k * 3 + 1] - W.c[1]) * W.n[1] + (Pp[k * 3 + 2] - W.c[2]) * W.n[2];
+      const side = dp >= -0.014 ? 1 : -1, off = side > 0 ? 0 : -0.028;
+      pen = r * 0.9 - (d - off) * side;
+      if (pen > 0 && pen < r * 2.5) { P[k * 3] += W.n[0] * side * pen; P[k * 3 + 1] += W.n[1] * side * pen; P[k * 3 + 2] += W.n[2] * side * pen; stick(k, W.n[0] * side, W.n[1] * side, W.n[2] * side, pen, 1); cN[k]++; nAcc[k * 3] += W.n[0] * side; nAcc[k * 3 + 1] += W.n[1] * side; nAcc[k * 3 + 2] += W.n[2] * side; }
+    }
+    const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL), cz = Math.floor(z / CELL);    // each other
+    for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) for (let oz = -1; oz <= 1; oz++) {
+      const g = grid.get(((cx + ox) * 73856093) ^ ((cy + oy) * 19349663) ^ ((cz + oz) * 83492791)); if (!g) continue;
+      for (const j of g) {
+        if (j === k || (!asleep[j] && j < k)) continue;
+        const dx = P[k * 3] - P[j * 3], dy = P[k * 3 + 1] - P[j * 3 + 1], dz = P[k * 3 + 2] - P[j * 3 + 2], R = (r + Rr[j]) * SOFT, d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 >= R * R || d2 < 1e-10) continue;
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, nz = dz / d, p = R - d;
+        if (asleep[j] && p > 0.006) { asleep[j] = 0; still[j] = 0; }
+        const wk = asleep[j] ? 1 : 0.5, wj = asleep[j] ? 0 : 0.5;
+        P[k * 3] += nx * p * wk; P[k * 3 + 1] += ny * p * wk; P[k * 3 + 2] += nz * p * wk; P[j * 3] -= nx * p * wj; P[j * 3 + 1] -= ny * p * wj; P[j * 3 + 2] -= nz * p * wj;
+        // friction on how the two slid past each other this step
+        const sx = (P[k * 3] - Pp[k * 3]) - (P[j * 3] - Pp[j * 3]), sy = (P[k * 3 + 1] - Pp[k * 3 + 1]) - (P[j * 3 + 1] - Pp[j * 3 + 1]), sz = (P[k * 3 + 2] - Pp[k * 3 + 2]) - (P[j * 3 + 2] - Pp[j * 3 + 2]);
+        const sn = sx * nx + sy * ny + sz * nz, tx = sx - nx * sn, ty = sy - ny * sn, tz = sz - nz * sn, tl = Math.hypot(tx, ty, tz);
+        if (tl > 1e-9) { const f = tl < MU_S * p ? 1 : Math.min(1, MU_K * p / tl); P[k * 3] -= tx * f * wk; P[k * 3 + 1] -= ty * f * wk; P[k * 3 + 2] -= tz * f * wk; P[j * 3] += tx * f * wj; P[j * 3 + 1] += ty * f * wj; P[j * 3 + 2] += tz * f * wj; }
+        cN[k]++; cN[j]++; nAcc[k * 3] += nx; nAcc[k * 3 + 1] += ny; nAcc[k * 3 + 2] += nz; nAcc[j * 3] -= nx; nAcc[j * 3 + 1] -= ny; nAcc[j * 3 + 2] -= nz;
+        if (it === 0) { if (P[j * 3 + 1] > P[k * 3 + 1] + 0.3 * r) above[k]++; else if (P[k * 3 + 1] > P[j * 3 + 1] + 0.3 * r) above[j]++; }
+      }
+    }
+  }
+  for (let k = 0; k < N; k++) {
+    if (!active[k] || asleep[k]) continue;
+    let sp = 0; for (let c = 0; c < 3; c++) { Vv[k * 3 + c] = (P[k * 3 + c] - Pp[k * 3 + c]) / DT * 0.994; sp += Vv[k * 3 + c] ** 2; } sp = Math.sqrt(sp);
+    if (cN[k]) {                                                    // rolling: spin follows the slide over what it rests on
+      const nl = Math.hypot(nAcc[k * 3], nAcc[k * 3 + 1], nAcc[k * 3 + 2]) || 1, nx = nAcc[k * 3] / nl, ny = nAcc[k * 3 + 1] / nl, nz = nAcc[k * 3 + 2] / nl, ir = 1 / Rr[k];
+      const wx = (ny * Vv[k * 3 + 2] - nz * Vv[k * 3 + 1]) * ir, wy = (nz * Vv[k * 3] - nx * Vv[k * 3 + 2]) * ir, wz = (nx * Vv[k * 3 + 1] - ny * Vv[k * 3]) * ir;
+      Wv[k * 3] += (wx - Wv[k * 3]) * 0.35; Wv[k * 3 + 1] += (wy - Wv[k * 3 + 1]) * 0.35; Wv[k * 3 + 2] += (wz - Wv[k * 3 + 2]) * 0.35;
+    }
+    const wx = Wv[k * 3], wy = Wv[k * 3 + 1], wz = Wv[k * 3 + 2], qx = Qq[k * 4], qy = Qq[k * 4 + 1], qz = Qq[k * 4 + 2], qw = Qq[k * 4 + 3], h = 0.5 * DT;
+    let ax = qx + h * (wx * qw + wy * qz - wz * qy), ay = qy + h * (wy * qw + wz * qx - wx * qz), az = qz + h * (wz * qw + wx * qy - wy * qx), aw = qw - h * (wx * qx + wy * qy + wz * qz);
+    const ql = Math.hypot(ax, ay, az, aw) || 1; Qq[k * 4] = ax / ql; Qq[k * 4 + 1] = ay / ql; Qq[k * 4 + 2] = az / ql; Qq[k * 4 + 3] = aw / ql;
+    if (sp < 0.045 && cN[k]) { still[k] += DT; if (still[k] > 0.35) { asleep[k] = 1; raining[k] = 0; Vv[k * 3] = Vv[k * 3 + 1] = Vv[k * 3 + 2] = 0; Wv[k * 3] = Wv[k * 3 + 1] = Wv[k * 3 + 2] = 0; } } else still[k] = 0;
+    if (P[k * 3 + 1] < -2) { P[k * 3 + 1] = 1; Vv[k * 3 + 1] = 0; }
+  }
+  return awake;
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+function nearWall() { const W = WALL, o = rnd(0.07, 0.30), s = 0.16 + (Math.random() + Math.random() + Math.random() - 1.5) * 0.66; return [W.base[0] + W.n[0] * o + W.u[0] * s * W.hu, 0, W.base[2] + W.n[2] * o + W.u[2] * s * W.hu]; }
+function launch(d, from, quat) {                // thrown from the hand, to land near the canvas
+  const T = nearWall(); let top = 0.2; for (let j = 0; j < N; j++) if (active[j] && Math.abs(P[j * 3] - T[0]) < 0.3 && Math.abs(P[j * 3 + 2] - T[2]) < 0.3) top = Math.max(top, P[j * 3 + 1] + 0.3); T[1] = top;
+  const dist = Math.hypot(T[0] - from[0], T[1] - from[1], T[2] - from[2]), tf = Math.max(0.45, Math.min(0.8, dist / 5));
+  P.set(from, d * 3); Vv.set([(T[0] - from[0]) / tf, (T[1] - from[1]) / tf + 0.5 * GRAV * tf, (T[2] - from[2]) / tf], d * 3);
+  Qq.set(quat, d * 4); Wv.set([rnd(-7, 7), rnd(-7, 7), rnd(-7, 7)], d * 3); active[d] = 1; asleep[d] = 0; still[d] = 0; blastA[d] = 0;
+}
+const queue = [];                               // wads the scrubber still has to drop in
+function rain(d) {                              // dropped straight in (the scrubber): no hand, just there
+  const T = nearWall(); let top = 0.5; for (let j = 0; j < N; j++) if (active[j] && Math.abs(P[j * 3] - T[0]) < 0.3 && Math.abs(P[j * 3 + 2] - T[2]) < 0.3) top = Math.max(top, P[j * 3 + 1] + 0.45);
+  P.set([T[0], top, T[2]], d * 3); Vv.set([0, -1, 0], d * 3); Wv.set([rnd(-4, 4), rnd(-4, 4), rnd(-4, 4)], d * 3);
+  const q = V3.norm([rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)]), a = rnd(0, 3.14); Qq.set([q[0] * Math.sin(a), q[1] * Math.sin(a), q[2] * Math.sin(a), Math.cos(a)], d * 4);
+  active[d] = 1; asleep[d] = 0; still[d] = 0; raining[d] = 1; blastA[d] = 0;
+}
+let rainTick = 0;
+function hurryStep() { if (queue.length && (rainTick++ % 3) === 0) rain(queue.shift()); return physStep() + queue.length; }
+
 // ------------------------------------------------------------------ the sheets and what happens to them
-let LAY = null, N = 0, state = null, stateBuf = null, sheetVAO = null, idxCount = 0;
+let state = null, dyn = null, dynBuf = null, sheetVAO = null, idxCount = 0;
 let n = 0;                  // sheets torn off so far
-let held = -1, insp = -1;   // the sheet in the hand fresh off the roll; a piece picked back up from the pile
+let held = -1, insp = -1;   // the sheet in the hand; a piece on its way up from the pile
+let hand = { pos: [0, 0, 0], quat: [0, 0, 0, 1] };
 const anims = [];
 function anim(d, k, to, dur, delay = 0, done) { for (let i = anims.length - 1; i >= 0; i--) if (anims[i].d === d && anims[i].k === k) anims.splice(i, 1); anims.push({ d, k, from: state[d * 4 + k], to, t0: performance.now() + delay * 1000, dur: dur * 1000, done }); }
 const busy = (d, k) => anims.some((a) => a.d === d && a.k === k);
@@ -348,15 +543,22 @@ function tear(dur = 0.95) {
   if (n >= N || held >= 0 || insp >= 0) return false;
   const d = n; n++; held = d;
   anim(d, 1, 1, dur); if (d + 1 < N) anim(d + 1, 0, 1, Math.max(0.25, dur * 1.1), dur * 0.25);
-  showHi(d);
-  $('#hint').style.opacity = 0; return true;
+  showHi(d); $('#hint').style.opacity = 0; return true;
 }
-function toss(dur = 1.45) { if (held < 0) return false; const d = held; held = -1; anim(d, 2, 1, dur); return true; }
-function pickUp(d) { if (insp >= 0 || held >= 0) return; insp = d; showHi(d); anim(d, 3, 1, 1.15); }
-function putBack() { if (insp < 0) return; const d = insp; anim(d, 3, 0, 1.0, 0, () => { if (insp === d) insp = -1; }); }
-function setCount(m) {      // jump straight to m sheets torn (the scrubber)
+function toss(dur = 1.25) {                     // balled up in the hand, then thrown
+  if (held < 0) return false; const d = held; held = -1;
+  anim(d, 2, 1, dur, 0, () => { state[d * 4 + 2] = 2; launch(d, hand.pos, hand.quat); }); return true;
+}
+function pickUp(d) {                            // out of the pile, opened up, back in the hand
+  if (insp >= 0 || held >= 0) return; insp = d; active[d] = 0; wakeNear(d, Rr[d] * 3.2); showHi(d);
+  anim(d, 3, 1, 1.15, 0, () => { state[d * 4 + 1] = 1; state[d * 4 + 2] = 0; state[d * 4 + 3] = 0; held = d; insp = -1; });
+}
+function setCount(m) {                          // jump straight to m sheets torn (the scrubber)
   anims.length = 0; held = -1; insp = -1; n = m;
-  for (let d = 0; d < N; d++) { const s = d < m ? 1 : 0; state[d * 4] = d <= m ? 1 : 0; state[d * 4 + 1] = s; state[d * 4 + 2] = s; state[d * 4 + 3] = 0; }
+  for (let d = 0; d < N; d++) {
+    if (d < m) { if (!active[d] && !queue.includes(d)) queue.push(d); state[d * 4] = 1; state[d * 4 + 1] = 1; state[d * 4 + 2] = 2; state[d * 4 + 3] = 0; }
+    else { const qi = queue.indexOf(d); if (qi >= 0) queue.splice(qi, 1); if (active[d]) { active[d] = 0; wakeNear(d, Rr[d] * 3.2); } state[d * 4] = d === m ? 1 : 0; state[d * 4 + 1] = state[d * 4 + 2] = state[d * 4 + 3] = 0; }
+  }
 }
 // auto: tears and throws at a pace set by the slider
 let auto = false, nextTear = 0, tossAt = 0;
@@ -364,20 +566,24 @@ function cycleSecs() { return 6 * Math.pow(0.022, +$('#speed').value); }
 function runAuto(now) {
   if (!auto || insp >= 0) return;
   const cyc = cycleSecs();
-  if (held >= 0 && now >= tossAt) toss(Math.max(0.95, Math.min(1.45, cyc)));
+  if (held >= 0 && now >= tossAt && !busy(held, 1)) toss(Math.max(0.45, Math.min(1.25, cyc * 0.5)));
   if (held < 0 && now >= nextTear) {
     if (n >= N) { setAuto(false); return; }
-    const arrive = Math.min(0.95, cyc * 0.35);
-    if (tear(arrive)) { tossAt = now + (arrive + cyc * 0.3) * 1000; nextTear = now + cyc * 1000; }
+    const arrive = Math.min(0.95, cyc * 0.3);
+    if (tear(arrive)) { tossAt = now + (arrive + cyc * 0.25) * 1000; nextTear = now + cyc * 1000; }
   }
 }
 function setAuto(on) { auto = on; $('#auto').classList.toggle('on', on); $('#speedwrap').classList.toggle('on', on); if (on) { nextTear = performance.now() + 200; if (held >= 0) tossAt = performance.now() + 400; } }
 $('#auto').addEventListener('click', () => setAuto(!auto));
 $('#scrub').addEventListener('input', (e) => { setAuto(false); setCount(+e.target.value); });
+// one view: the pile holds together only from the home viewpoint
+let persp = false, blastU = 0, homeCam = null, flight = null;
+$('#persp').addEventListener('click', () => { persp = !persp; $('#persp').classList.toggle('on', persp); $('#home').classList.toggle('on', persp); });
+$('#home').addEventListener('click', () => { let dy = homeCam.yaw - cam.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI; flight = { t0: performance.now(), from: { ...cam, target: cam.target.slice() }, dy }; });
 
 // ------------------------------------------------------------------ touch: drag to move around, tap to tear / throw / open
 const pointers = new Map(); let pinch0 = null;
-canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), b: e.button, moved: 0 }); });
+canvas.addEventListener('pointerdown', (e) => { flight = null; $('#texts').classList.remove('open'); canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), b: e.button, moved: 0 }); });
 canvas.addEventListener('pointerup', (e) => { const p = pointers.get(e.pointerId); pointers.delete(e.pointerId); pinch0 = null; if (p && p.moved < 7 && performance.now() - p.t0 < 500 && pointers.size === 0) tap(e.clientX, e.clientY); });
 canvas.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); pinch0 = null; });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -392,18 +598,17 @@ canvas.addEventListener('pointermove', (e) => {
 canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.dist = Math.max(0.5, Math.min(14, cam.dist * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
 function pan(dx, dy) { const s = cam.dist * 0.0016; cam.target = V3.add(cam.target, V3.add(V3.mul(view.r, -dx * s), [0, dy * s, 0])); cam.target[1] = Math.max(0.05, Math.min(2.2, cam.target[1])); }
 function tap(x, y) {
-  if (!state) return;
-  if (insp >= 0) { if (!busy(insp, 3)) putBack(); return; }
-  if (held >= 0) { if (!auto && !busy(held, 1)) toss(); return; }
+  if (!state || insp >= 0) return;
+  if (held >= 0) { if (!auto && !busy(held, 1) && !busy(held, 2)) toss(); return; }
   const o = eyeOf(cam), d = pickRay(x, y);
   let best = Infinity, who = -1;
-  for (let k = 0; k < N; k++) if (state[k * 4 + 2] >= 1) { const t = hitSphere(o, d, [LAY.pile[k * 3], LAY.pile[k * 3 + 1], LAY.pile[k * 3 + 2]], LAY.rad[k] * 1.05); if (t < best) { best = t; who = k; } }
+  for (let k = 0; k < N; k++) if (active[k] && Math.hypot(Vv[k * 3], Vv[k * 3 + 1], Vv[k * 3 + 2]) < 0.6) { const t = hitSphere(o, d, [P[k * 3], P[k * 3 + 1], P[k * 3 + 2]], Rr[k] * 1.05); if (t < best) { best = t; who = k; } }
   const tr = hitSphere(o, d, [ROLL_C[0] + ROLL_N[0] * 0.05, ROLL_C[1] - 0.1, ROLL_C[2] + ROLL_N[2] * 0.05], 0.24);
   if (tr < best) { if (!auto) tear(); return; }
   if (who >= 0) pickUp(who);
 }
 $('#info').addEventListener('click', () => $('#about').classList.toggle('open'));
-addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); if (insp >= 0) putBack(); else if (held >= 0) toss(); else tear(); } });
+addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); if (insp >= 0) return; if (held >= 0) { if (!busy(held, 1) && !busy(held, 2)) toss(); } else tear(); } });
 
 // ------------------------------------------------------------------ sound: the sea, generated (no files)
 const snd = { ctx: null, on: true, started: false, master: null };
@@ -445,19 +650,13 @@ $('#snd').addEventListener('click', (e) => { e.stopPropagation(); startSound(); 
 document.addEventListener('visibilitychange', () => { if (!snd.ctx) return; if (document.visibilityState === 'hidden') snd.ctx.suspend(); else if (snd.on) snd.ctx.resume(); });
 
 // ------------------------------------------------------------------ frame
-let tiles = null, lastCount = -1;
+let tiles = null, lastCount = -1, lastNow = 0, acc = 0;
 function frame(now) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
   if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
   aspect = W / H; fovY = (W < H ? 62 : 46) * Math.PI / 180;
-  runAuto(now);
-  for (let i = anims.length - 1; i >= 0; i--) {
-    const a = anims[i]; if (now < a.t0) continue;
-    const t = Math.min(1, (now - a.t0) / a.dur); state[a.d * 4 + a.k] = a.from + (a.to - a.from) * t;
-    if (t >= 1) { anims.splice(i, 1); a.done && a.done(); }
-  }
-  let landed = 0, inHand = 0;
-  for (let d = 0; state && d < N; d++) { const a = state[d * 4 + 1], b = state[d * 4 + 2], e = state[d * 4 + 3]; if (b >= 1) landed++; inHand = Math.max(inHand, e, (a > 0.2 && b < 0.36) ? Math.min(1, (a - 0.2) / 0.5) * (1 - b / 0.36) : 0); }
+  const dtf = Math.min(0.1, lastNow ? (now - lastNow) / 1000 : 0.016); lastNow = now;
+  if (flight) { const t = ease((now - flight.t0) / 1400), f = flight.from; cam.target = V3.lerp(f.target, homeCam.target, t); cam.dist = f.dist + (homeCam.dist - f.dist) * t; cam.pitch = f.pitch + (homeCam.pitch - f.pitch) * t; cam.yaw = f.yaw + flight.dy * t; if (t >= 1) flight = null; }
   const eye = eyeOf(cam); view = lookAt(eye, cam.target);
   const vp = mul4(perspective(fovY, aspect, 0.03, 80), view.m);
   // where the hand is: just in front of the eye, the sheet square to it
@@ -465,23 +664,50 @@ function frame(now) {
   const sway = 0.02 * Math.sin(now / 900);
   const handPos = V3.add(eye, V3.add(V3.mul(view.f, dHand), V3.mul(view.u, -0.012 * dHand + 0.004 * Math.sin(now / 1300))));
   const hx = V3.norm(V3.add(view.r, V3.mul(view.u, sway))), hz = V3.mul(view.f, -1), hy = V3.cross(hz, hx);
-  const handQuat = quatFromBasis(hx, hy, hz);
+  const handQuat = quatFromBasis(hx, hy, hz); hand = { pos: handPos, quat: handQuat };
+  let inHand = 0, shx = 0, shz = 0, shn = 0, sxx = 0, szz = 0;
+  if (state) {
+    runAuto(now);
+    for (let i = anims.length - 1; i >= 0; i--) {
+      const a = anims[i]; if (now < a.t0) continue;
+      const t = Math.min(1, (now - a.t0) / a.dur); state[a.d * 4 + a.k] = a.from + (a.to - a.from) * t;
+      if (t >= 1) { anims.splice(i, 1); a.done && a.done(); }
+    }
+    // physics: real time, or hurried along while pieces dropped in by the scrubber are still falling
+    let hurry = queue.length > 0; for (let k = 0; !hurry && k < N; k++) if (raining[k] && active[k] && !asleep[k]) hurry = true;
+    if (hurry) { const t0 = performance.now(); for (let i = 0; i < 30 && performance.now() - t0 < 11; i++) if (!hurryStep()) break; }
+    else { acc = Math.min(acc + dtf, 0.06); while (acc >= DT) { acc -= DT; physStep(); } }
+    blastU += ((persp ? 1 : 0) - blastU) * Math.min(1, dtf * 2.5);
+    for (let d = 0; d < N; d++) {
+      const a = state[d * 4 + 1], b = state[d * 4 + 2], e = state[d * 4 + 3], o = d * 13;
+      inHand = Math.max(inHand, e, (a > 0.2 && b < 1.5) ? Math.min(1, (a - 0.2) / 0.5) : 0);
+      if (active[d]) { shx += P[d * 3]; shz += P[d * 3 + 2]; sxx += P[d * 3] ** 2; szz += P[d * 3 + 2] ** 2; shn++; }
+      bury[d] += (Math.min(1, above[d] / 3) - bury[d]) * 0.08;
+      const slow = active[d] && Math.hypot(Vv[d * 3], Vv[d * 3 + 1], Vv[d * 3 + 2]) < 0.35 && cN[d] > 0 || (active[d] && asleep[d]);
+      blastA[d] = Math.max(0, Math.min(1, blastA[d] + (slow ? dtf / 1.1 : -dtf / 0.2)));
+      const park = state[d * 4 + 2] > 1.5 && !active[d] && insp !== d;      // queued by the scrubber: not in the world yet
+      dyn[o] = P[d * 3]; dyn[o + 1] = park ? -50 : P[d * 3 + 1]; dyn[o + 2] = P[d * 3 + 2];
+      dyn[o + 3] = Qq[d * 4]; dyn[o + 4] = Qq[d * 4 + 1]; dyn[o + 5] = Qq[d * 4 + 2]; dyn[o + 6] = Qq[d * 4 + 3];
+      dyn[o + 7] = state[d * 4]; dyn[o + 8] = a; dyn[o + 9] = b; dyn[o + 10] = e; dyn[o + 11] = bury[d]; dyn[o + 12] = blastA[d];
+    }
+  }
   // where the next sheet hangs: off the front of the roll, which thins as it is used up
-  const used = Math.min(N, landed + (n - landed)), R = Math.sqrt(RC * RC + (R0 * R0 - RC * RC) * (1 - used / N)) + 0.0015;
+  const R = Math.sqrt(RC * RC + (R0 * R0 - RC * RC) * (1 - Math.min(N || 1, n) / (N || 1))) + 0.0015;
   const sw = 0.035 * Math.sin(now / 1100), hn = V3.norm([ROLL_N[0] * Math.cos(sw), -Math.sin(sw), ROLL_N[2] * Math.cos(sw)]);
   const hup = V3.cross(hn, ROLL_AX), topEdge = V3.add(ROLL_C, V3.mul(ROLL_N, R));
   const hangPos = V3.add(topEdge, V3.mul(hup, -SHEET_H / 2)), hangQuat = quatFromBasis(ROLL_AX, hup, hn);
 
   gl.viewport(0, 0, W, H); gl.clearColor(BG[0], BG[1], BG[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-  // floor, stand, roll
+  // floor, canvas, stand, roll
   gl.useProgram(P2.p); gl.bindVertexArray(solid.vao);
   gl.uniformMatrix4fv(P2.U.u_vp, false, vp); gl.uniform1f(P2.U.u_dim, inHand); gl.uniform3fv(P2.U.u_bg, BG);
-  gl.uniform1f(P2.U.u_grow, Math.cbrt(landed / Math.max(1, N)));
+  gl.uniform3fv(P2.U.u_wall0, WALL.base); gl.uniform3fv(P2.U.u_walln, V3.norm([WALL.n[0], 0, WALL.n[2]])); gl.uniform3fv(P2.U.u_wallu, WALL.u);
+  if (shn > 2) { const mx = shx / shn, mz = shz / shn; gl.uniform2f(P2.U.u_shC, mx, mz); gl.uniform2f(P2.U.u_shR, 0.16 + 1.9 * Math.sqrt(Math.max(0, sxx / shn - mx * mx)), 0.16 + 1.9 * Math.sqrt(Math.max(0, szz / shn - mz * mz))); }
+  else gl.uniform2f(P2.U.u_shR, 0, 0);
   const ident = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
   gl.uniformMatrix4fv(P2.U.u_model, false, ident);
-  gl.drawElements(gl.TRIANGLES, solid.ranges.floor[1], gl.UNSIGNED_SHORT, solid.ranges.floor[0] * 2);
-  gl.drawElements(gl.TRIANGLES, solid.ranges.stand[1], gl.UNSIGNED_SHORT, solid.ranges.stand[0] * 2);
+  for (const part of ['floor', 'canvas', 'stand']) gl.drawElements(gl.TRIANGLES, solid.ranges[part][1], gl.UNSIGNED_SHORT, solid.ranges[part][0] * 2);
   if (R > RC + 0.002) {
     const X = ROLL_N, Y = [0, 1, 0], Z = ROLL_AX;
     gl.uniformMatrix4fv(P2.U.u_model, false, [X[0] * R, X[1] * R, X[2] * R, 0, Y[0] * R, Y[1] * R, Y[2] * R, 0, Z[0], Z[1], Z[2], 0, ROLL_C[0], ROLL_C[1], ROLL_C[2], 1]);
@@ -490,27 +716,42 @@ function frame(now) {
   // sheets
   if (state) {
     gl.useProgram(P1.p); gl.bindVertexArray(sheetVAO);
-    gl.bindBuffer(gl.ARRAY_BUFFER, stateBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, state);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn);
     gl.uniformMatrix4fv(P1.U.u_vp, false, vp); gl.uniform3fv(P1.U.u_eye, eye);
     gl.uniform3fv(P1.U.u_hangPos, hangPos); gl.uniform4fv(P1.U.u_hangQuat, hangQuat); gl.uniform3fv(P1.U.u_handPos, handPos); gl.uniform4fv(P1.U.u_handQuat, handQuat);
-    gl.uniform1f(P1.U.u_landed, landed); gl.uniform1f(P1.U.u_hiDay, hiDay); gl.uniform1f(P1.U.u_dim, inHand); gl.uniform1f(P1.U.u_clipY, topEdge[1] + 0.004);
+    gl.uniform1f(P1.U.u_hiDay, hiDay); gl.uniform1f(P1.U.u_dim, inHand); gl.uniform1f(P1.U.u_clipY, topEdge[1] + 0.004);
+    const he = eyeOf(homeCam);
+    gl.uniform3fv(P1.U.u_home, he); gl.uniform1f(P1.U.u_blast, blastU); gl.uniform1f(P1.U.u_far, Math.min(1, Math.hypot(eye[0] - he[0], eye[1] - he[1], eye[2] - he[2]) / 0.35));
     gl.uniform1f(P1.U.u_pass, 0); gl.drawElementsInstanced(gl.TRIANGLES, idxCount, gl.UNSIGNED_SHORT, 0, N);
     if (inHand > 0) { gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform1f(P1.U.u_pass, 1); gl.drawElementsInstanced(gl.TRIANGLES, idxCount, gl.UNSIGNED_SHORT, 0, N); }
     if (n !== lastCount) { lastCount = n; $('#count').textContent = n + ' / ' + N; $('#scrub').value = n; if (n > 0) $('#hint').style.opacity = 0; }
     const showing = insp >= 0 ? insp : held;
     $('#day').style.opacity = showing >= 0 && !(auto && cycleSecs() < 1.2) ? 1 : 0; if (showing >= 0) $('#day').textContent = 'day ' + (showing + 1);
-    window.__bb = { n, landed, held, insp, auto };
+    let awakeN = 0; for (let k = 0; k < N; k++) if (active[k] && !asleep[k]) awakeN++;
+    window.__bb = { n, inPile: shn, awake: awakeN, held, insp, auto, persp };
   }
   requestAnimationFrame(frame);
 }
 
 (async () => {
   const bar = $('#load i');
+  if (innerWidth < innerHeight) { cam.dist = 6.0; cam.target = [-0.22, 0.74, 0.05]; }
+  if (qs.has('cam')) { const c = qs.get('cam').split(',').map(Number); cam.dist = c[0]; cam.yaw = c[1]; cam.pitch = c[2]; if (c.length > 5) cam.target = c.slice(3, 6); }
+  homeCam = { ...cam, target: cam.target.slice() };
+  if (qs.has('view')) { const c = qs.get('view').split(',').map(Number); cam.yaw += c[0]; cam.pitch += c[1] || 0; }
   requestAnimationFrame(frame);
-  const [lay, txt] = await Promise.all([fetch('data/layout.json').then((r) => r.json()), fetch('data/pages.txt').then((r) => r.text())]);
-  LAY = lay; N = lay.n; PAGES = txt.split(/\n---+\n/).map((s) => s.trim()).filter(Boolean);
-  const raw = await fetchGz('data/frames.bin.gz', (g, t) => { bar.style.width = (t ? 100 * g / t : Math.min(95, g / 2.1e4)) + '%'; });
+  const src0 = qs.get('text') === 'papers' ? 'papers' : 'placeholder';
+  const [lay, txt] = await Promise.all([fetch('data/layout.json').then((r) => r.json()), fetch(SOURCES[src0]).then((r) => r.text())]);
+  loaded[src0] = splitPages(txt); setPages(loaded[src0], src0);
+  const raw = await fetchGz('data/frames.bin.gz', (g, t) => { bar.style.width = (t ? 100 * g / t : Math.min(95, g / 2.9e4)) + '%'; });
   try { await Promise.all([document.fonts.load('600 20px Caveat'), document.fonts.load('400 20px Caveat')]); } catch (e) {}
+  // the painting on the canvas
+  const img = new Image(); img.src = 'painting.jpg'; try { await img.decode(); } catch (e) {}
+  gl.activeTexture(gl.TEXTURE3); const pt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, pt);
+  if (img.naturalWidth) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([70, 80, 60]));
+  gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.useProgram(P2.p); gl.uniform1i(P2.U.u_paint, 3);
   // keyframe texture
   const q = new Int16Array(raw.buffer, raw.byteOffset, raw.byteLength / 2), nv = lay.gw * lay.gh, rowsK = lay.shapes * lay.frames;
   const kf = new Float32Array(nv * rowsK * 4); for (let i = 0; i < nv * rowsK; i++) { kf[i * 4] = q[i * 3] * 1e-5; kf[i * 4 + 1] = q[i * 3 + 1] * 1e-5; kf[i * 4 + 2] = q[i * 3 + 2] * 1e-5; }
@@ -518,33 +759,40 @@ function frame(now) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, nv, rowsK, 0, gl.RGBA, gl.FLOAT, kf);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  tiles = buildAtlas(N);
+  tiles = buildAtlas(lay.n);
   hiTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, hiTex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([255]));
-  // sheet mesh + per-sheet data
+  // sheet mesh, cut into scraps (each scrap has its own vertices so "one view" can pull them apart)
   sheetVAO = gl.createVertexArray(); gl.bindVertexArray(sheetVAO);
-  const vid = new Float32Array(nv); for (let i = 0; i < nv; i++) vid[i] = i;
-  const idx = []; for (let j = 0; j < lay.gh - 1; j++) for (let i = 0; i < lay.gw - 1; i++) { const a = j * lay.gw + i; idx.push(a, a + 1, a + lay.gw + 1, a, a + lay.gw + 1, a + lay.gw); }
+  const PS = 4, vid = [], patch = [], idx = [];
+  for (let pj = 0; pj * PS < lay.gh - 1; pj++) for (let pi = 0; pi * PS < lay.gw - 1; pi++) {
+    const i0 = pi * PS, j0 = pj * PS, i1 = Math.min(lay.gw - 1, i0 + PS), j1 = Math.min(lay.gh - 1, j0 + PS), base = vid.length, w = i1 - i0 + 1, id = pj * 64 + pi;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { vid.push(j * lay.gw + i); patch.push(id); }
+    for (let j = 0; j < j1 - j0; j++) for (let i = 0; i < i1 - i0; i++) { const a = base + j * w + i; idx.push(a, a + 1, a + w + 1, a, a + w + 1, a + w); }
+  }
   idxCount = idx.length;
   const attr = (name, data, size, inst, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage); const l = gl.getAttribLocation(P1.p, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); if (inst) gl.vertexAttribDivisor(l, 1); return b; };
-  attr('a_vid', vid, 1, false);
-  const pile = new Float32Array(N * 4), quat = new Float32Array(lay.quat), misc = new Float32Array(N * 4);
-  for (let d = 0; d < N; d++) { pile.set([lay.pile[d * 3], lay.pile[d * 3 + 1], lay.pile[d * 3 + 2], lay.scale[d]], d * 4); misc.set([lay.shape[d], d, lay.cover[d], lay.ink[d]], d * 4); }
-  attr('a_pile', pile, 4, true); attr('a_quat', quat, 4, true); attr('a_misc', misc, 4, true);
-  state = new Float32Array(N * 4); stateBuf = attr('a_state', state, 4, true, gl.DYNAMIC_DRAW);
+  attr('a_vid', new Float32Array(vid), 1, false); attr('a_patch', new Float32Array(patch), 1, false);
+  const misc = new Float32Array(lay.n * 4); for (let d = 0; d < lay.n; d++) misc.set([lay.shape[d], d, lay.scale[d], lay.ink[d]], d * 4);
+  attr('a_misc', misc, 4, true);
+  dyn = new Float32Array(lay.n * 13); dynBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
+  for (const [name, size, off] of [['a_pos', 3, 0], ['a_quat', 4, 3], ['a_state', 4, 7], ['a_fx', 2, 11]]) { const l = gl.getAttribLocation(P1.p, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 52, off * 4); gl.vertexAttribDivisor(l, 1); }
   const eb = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
   gl.useProgram(P1.p);
   gl.uniform1i(P1.U.u_key, 0); gl.uniform1i(P1.U.u_atlas, 1); gl.uniform1i(P1.U.u_hi, 2);
   gl.uniform1f(P1.U.u_NF, lay.frames); gl.uniform2i(P1.U.u_grid, lay.gw, lay.gh); gl.uniform2f(P1.U.u_tiles, tiles.cols, tiles.rows);
+  LAY = lay; N = lay.n; physInit();
   $('#scrub').max = N;
+  const st = new Float32Array(N * 4); state = st;
   setCount(Math.min(N, +qs.get('n') || 0));
-  if (innerWidth < innerHeight) { cam.dist = 5.6; cam.target = [-0.36, 0.74, 0.05]; }
-  if (qs.has('cam')) { const c = qs.get('cam').split(',').map(Number); cam.dist = c[0]; cam.yaw = c[1]; cam.pitch = c[2]; if (c.length > 5) cam.target = c.slice(3, 6); }
+  if (n > 0) { const t0 = performance.now(); let i = 0; while (i++ < 40000 && performance.now() - t0 < 6000 && hurryStep()) {} }   // arrive with the pile already settled
   $('#load').style.opacity = 0;
   if (qs.has('tear')) { tear(); if (qs.get('tear') === 'toss') setTimeout(() => toss(), 1500); }
+  if (qs.has('crumple')) { tear(0.01); setTimeout(() => { state[held * 4 + 2] = +qs.get('crumple'); }, 300); }
   if (qs.has('open')) pickUp(+qs.get('open'));
+  if (qs.has('persp')) { persp = true; $('#persp').classList.add('on'); $('#home').classList.add('on'); blastU = 1; for (let d = 0; d < N; d++) if (active[d]) blastA[d] = 1; }
   if (qs.has('auto')) { $('#speed').value = qs.get('auto'); setAuto(true); }
 })().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', `<p style="position:fixed;bottom:140px;left:0;right:0;text-align:center;font-style:italic">Could not load: ${e.message}</p>`); });
 </script>
