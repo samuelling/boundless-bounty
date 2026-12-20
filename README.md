@@ -2,33 +2,26 @@
 
 Live at **https://linglab.org/boundless-bounty/**
 
-A heap of crumpled paper towels carrying a year of writing, one piece a day, sculpted in Blender.
+A roll of 365 paper-towel sheets, one written a day. Tap the roll to tear a sheet off: it comes up to your hand to read. Tap again and it crumples and is thrown on the pile, which builds into a wave about 1.1 m tall, modelled on the photographed heap. Tap any piece in the pile to open it back up. "Auto" tears and throws for you at a speed you set, and the scrubber jumps to any number of sheets. Sound is the sea, generated live in the browser.
 
-The page plays as a slow film (about three and a half minutes):
+## The writing
 
-1. It opens on the Blender still of the heap as photographed, which dissolves into the same heap alone, life size.
-2. The heap swells, then multiplies exponentially from its 41 pieces to 365, forming a mountain of crumpled paper in the shape of a scanned Nahant granite outcrop (enlarged 4.2×). At every moment it is a complete, solid, smaller copy of that form: pieces join in an order that keeps them evenly spread, over a body that swells with them.
-3. The camera circles by itself and backs away as the mountain grows. Drag to take over; "drift" hands it back.
-
-Sound is wind and distant surf, generated live in the browser.
-
-**At Nahant:** add `?nahant` to the address for the version set on the headland, with the Gaussian splat scans of the family and the outcrop. There the family holds together from where the phone was, and away from that arc she comes apart into ink.
+The text is placeholder nonsense for now. It lives in **`data/pages.txt`**: plain text, one page per day in order, pages separated by a line containing only `---`. Line breaks inside a page are kept (poems stay as lines; long lines wrap). Replace that file with the real pages and nothing else needs to change. If there are fewer than 365 pages they repeat.
 
 ## What's here
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The viewer: a WebGL2 splat renderer with no dependencies, the film's clock and camera, and the generated sound. Add `?t=120` to jump to that second |
-| `still.jpg` | The Blender still the film opens on |
-| `data/scene.spz` | The scene with the Nahant scans (`?nahant`), about 2.56M splats, colour only. Opens in SuperSplat etc., where it shows the mountain fully grown |
-| `data/paper.spz`, `data/paper_meta.bin.gz` | The paper alone (about 1.25M splats): what the main page loads |
-| `data/meta.bin.gz` | Two bytes per splat: layer (0 family, 1 her, 2 outcrop, 3 paper, 4 ink, 6 the solid body) and piece id (0 = the photographed heap) |
-| `data/wads.bin.gz` | Per piece: centre and its place in the joining order |
-| `data/scene.json` | Pivot, opening camera, her position and the witness direction |
-| `sculpt/` | The Blender file (textures packed) and the still render |
-| `pipeline/` | Everything that built the heap and the merge (below) |
+| `index.html` | The piece: a WebGL2 renderer with no dependencies. `?n=200` starts with 200 sheets torn; `?auto=0.8` starts in auto at that speed (0 to 1) |
+| `data/pages.txt` | The writing (see above) |
+| `data/frames.bin.gz` | Crumple animations for 12 sheets: 14 keyframes each, from flat to wad, from a cloth simulation |
+| `data/layout.json` | Where each day's piece lands, its shape, pen colour and when it gets buried |
+| `fonts/` | Caveat, the handwriting font (SIL Open Font License) |
+| `pipeline/roll/` | `crumple_frames.c` (the simulation, parameters in `jobs.txt`) and `layout.py` (packs the keyframes, deposits the 365 pieces into the wave, writes the placeholder pages) |
+| `film.html` | The earlier version: a self-running film of the heap growing into a paper mountain (`film.html?nahant` sets it on the Nahant headland with the splat scans). Its files are `still.jpg`, `data/scene.spz`, `data/paper.spz`, `data/*meta.bin.gz`, `data/wads.bin.gz`, `data/scene.json` |
+| `sculpt/` | The Blender file and still render of the heap as photographed |
 
-## Pipeline
+## Pipeline for the earlier film
 
 1. `crumple.c`: crumples a 28 × 25 cm sheet with a position-based cloth sim (a hand squeezing to an ellipsoid, then letting go, with self-collision). Twelve unique wads are in `wads/`, built with the parameters in `wads/jobs.txt`.
 2. `hand.py`: generates pseudo-cursive pen lines per sheet (not real words) and draws the ink masks (`tex/ink_*.png`, `tex/strokes.pkl`).
