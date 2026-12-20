@@ -1,0 +1,49 @@
+name: Deploy drop box
+
+# Deploys drop/ (the private upload page) to Cloudflare. Needs two repository secrets:
+#   CLOUDFLARE_API_TOKEN  a token from the "Edit Cloudflare Workers" template
+#   DROP_PASSPHRASE       the passphrase for the drop box (12+ characters)
+# Optional: CLOUDFLARE_ACCOUNT_ID, if the token can see more than one account.
+# Without the two secrets a run does nothing and says so.
+
+on:
+  push:
+    branches: [main]
+    paths: ['drop/**', '.github/workflows/drop.yml']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: drop
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      DROP_PASSPHRASE: ${{ secrets.DROP_PASSPHRASE }}
+      ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: have
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$DROP_PASSPHRASE" ]; then
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+            echo "Skipped: add the CLOUDFLARE_API_TOKEN and DROP_PASSPHRASE repository secrets, then run this again." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${#DROP_PASSPHRASE}" -lt 12 ]; then
+            echo "DROP_PASSPHRASE must be at least 12 characters." >> "$GITHUB_STEP_SUMMARY"; exit 1
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+            if [ -n "$ACCOUNT_ID" ]; then echo "CLOUDFLARE_ACCOUNT_ID=$ACCOUNT_ID" >> "$GITHUB_ENV"; fi
+          fi
+      - if: steps.have.outputs.ready == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.have.outputs.ready == 'yes'
+        name: Deploy
+        run: |
+          npm ci
+          npx wrangler r2 bucket create boundless-bounty-drop || true
+          npx wrangler deploy 2>&1 | tee deploy.log
+          printf '%s' "$DROP_PASSPHRASE" | npx wrangler secret put PASSPHRASE
+          echo "Deployed. Address: $(grep -o 'https://[^ ]*workers.dev' deploy.log | head -1)" >> "$GITHUB_STEP_SUMMARY"

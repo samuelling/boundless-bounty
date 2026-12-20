@@ -1,0 +1,7 @@
+{
+  "name": "boundless-drop",
+  "private": true,
+  "type": "module",
+  "dependencies": { "qrcode-generator": "^1.4.4" },
+  "devDependencies": { "wrangler": "^4" }
+}
